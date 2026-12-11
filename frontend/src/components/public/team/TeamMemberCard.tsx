@@ -1,0 +1,66 @@
+import Link from "next/link";
+
+import { getTechOverflow } from "@/components/public/projects/project-utils";
+import type { TeamMember } from "@/types/models";
+import { MemberAvatar } from "./MemberAvatar";
+import { MemberSocialLinks } from "./MemberSocialLinks";
+
+const MAX_SKILLS = 5;
+
+const PILL_CLASS =
+  "rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs text-slate-700";
+
+export function TeamMemberCard({
+  member,
+  index,
+}: {
+  member: TeamMember;
+  index: number;
+}) {
+  const { visible, overflow } = getTechOverflow(member.skills, MAX_SKILLS);
+
+  return (
+    <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300">
+      <div className="flex items-center gap-4">
+        <MemberAvatar member={member} size="md" index={index} />
+        <div className="min-w-0">
+          <h3 className="text-lg font-bold text-[#0F172A]">
+            {member.full_name}
+          </h3>
+          <p className="text-sm font-medium text-[#1D4ED8]">{member.role}</p>
+        </div>
+      </div>
+
+      <p className="mt-4 line-clamp-4 text-sm text-slate-600">
+        {member.short_bio}
+      </p>
+
+      {visible.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Skills">
+          {visible.map((skill) => (
+            <li key={skill} className={PILL_CLASS}>
+              {skill}
+            </li>
+          ))}
+          {overflow > 0 && (
+            <li className={PILL_CLASS}>
+              <span aria-hidden="true">+{overflow}</span>
+              <span className="sr-only">and {overflow} more</span>
+            </li>
+          )}
+        </ul>
+      )}
+
+      <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+        <MemberSocialLinks member={member} variant="icons" />
+        <Link
+          href={`/team/${member.slug}`}
+          className="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-[#1D4ED8] outline-none transition-colors hover:text-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+        >
+          <span aria-hidden="true">View Full Profile →</span>
+          <span className="sr-only">View Full Profile: {member.full_name}</span>
+        </Link>
+      </div>
+    </article>
+  );
+}

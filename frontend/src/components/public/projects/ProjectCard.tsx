@@ -1,0 +1,116 @@
+import Link from "next/link";
+import { ExternalLink } from "lucide-react";
+
+import type { Project } from "@/types/models";
+import { ProgressBar } from "./ProgressBar";
+import { ProjectMedia } from "./ProjectMedia";
+import { ProjectStatusBadge } from "./ProjectStatusBadge";
+import { getTechOverflow } from "./project-utils";
+
+const MAX_TECH = 4;
+
+const ICON_LINK_CLASS =
+  "inline-flex size-11 items-center justify-center rounded-md text-slate-600 outline-none transition-colors hover:text-[#1D4ED8] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+
+function GithubMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
+}
+
+export function ProjectCard({ project }: { project: Project }) {
+  const { visible, overflow } = getTechOverflow(project.technologies, MAX_TECH);
+
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300">
+      <ProjectMedia
+        project={project}
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+      />
+
+      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center gap-2">
+          <ProjectStatusBadge status={project.status} />
+          {project.is_featured && (
+            <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-[#1D4ED8]">
+              Featured
+            </span>
+          )}
+          <span className="text-xs text-slate-600">{project.category}</span>
+        </div>
+
+        <h3 className="text-lg font-bold text-slate-900">{project.title}</h3>
+
+        <p className="line-clamp-3 text-sm text-slate-600">
+          {project.short_description}
+        </p>
+
+        {visible.length > 0 && (
+          <ul className="flex flex-wrap gap-1.5" aria-label="Technologies">
+            {visible.map((tech) => (
+              <li
+                key={tech}
+                className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs text-slate-700"
+              >
+                {tech}
+              </li>
+            ))}
+            {overflow > 0 && (
+              <li className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs text-slate-700">
+                <span aria-hidden="true">+{overflow}</span>
+                <span className="sr-only">and {overflow} more</span>
+              </li>
+            )}
+          </ul>
+        )}
+
+        {project.status === "Ongoing" && (
+          <ProgressBar value={project.progress} />
+        )}
+
+        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-[#1D4ED8] outline-none transition-colors hover:text-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+          >
+            <span aria-hidden="true">View Details →</span>
+            <span className="sr-only">View Details: {project.title}</span>
+          </Link>
+
+          <div className="flex items-center">
+            {project.live_demo_url && (
+              <a
+                href={project.live_demo_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open live demo of ${project.title}`}
+                className={ICON_LINK_CLASS}
+              >
+                <ExternalLink className="size-5" aria-hidden="true" />
+              </a>
+            )}
+            {project.github_url && (
+              <a
+                href={project.github_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${project.title} on GitHub`}
+                className={ICON_LINK_CLASS}
+              >
+                <GithubMark className="size-5" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
