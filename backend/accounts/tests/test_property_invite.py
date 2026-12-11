@@ -12,7 +12,7 @@ from accounts.models import Role, User
 
 _local = st.text(
     alphabet="abcdefghijklmnopqrstuvwxyz0123456789._-", min_size=1, max_size=15
-).filter(lambda s: s[0].isalnum() and s[-1].isalnum())
+).filter(lambda s: s[0].isalnum() and s[-1].isalnum() and ".." not in s)
 _domain = st.text(alphabet="abcdefghijklmnopqrstuvwxyz0123456789", min_size=1, max_size=10)
 _email = st.builds(lambda a, b, c: f"{a}@{b}.{c}", _local, _domain, st.sampled_from(["com", "org", "io"]))
 _full_name = st.text(
