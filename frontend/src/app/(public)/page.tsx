@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-surface-alt py-16">
+    <div className="min-h-screen bg-surface-alt py-16">
       <div className="container-page space-y-12">
         <header className="space-y-3">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -40,6 +40,6 @@ export default function HomePage() {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
