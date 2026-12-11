@@ -14,7 +14,8 @@ const nextConfig: NextConfig = {
     ],
   },
   cacheComponents: true,
-  partialPrefetching: true,
+  // Disabled so unknown dynamic slugs return a real HTTP 404 on first request.
+  partialPrefetching: false,
   turbopack: {
     rules: {
       "*.css": {
