@@ -4,6 +4,8 @@ from django.core.validators import FileExtensionValidator
 from django.db import transaction
 from rest_framework import serializers
 
+from projects.serializers import PublicProjectListSerializer
+
 from .validators import ALLOWED_EXTENSIONS, validate_profile_photo
 from .models import MemberProfile, Skill, SocialLink
 
@@ -132,8 +134,12 @@ class PublicTeamListSerializer(serializers.ModelSerializer):
 class PublicTeamDetailSerializer(serializers.ModelSerializer):
     skills = serializers.SlugRelatedField(many=True, read_only=True, slug_field="name")
     social_links = PublicSocialLinkSerializer(many=True, read_only=True)
+    # Set by the view's Prefetch(to_attr="public_projects"): published, unarchived only.
+    projects = PublicProjectListSerializer(many=True, read_only=True, source="public_projects")
 
     class Meta:
         model = MemberProfile
-        fields = ["slug", "full_name", "title", "bio", "photo", "skills", "social_links"]
+        fields = [
+            "slug", "full_name", "title", "bio", "photo", "skills", "social_links", "projects",
+        ]
         read_only_fields = fields

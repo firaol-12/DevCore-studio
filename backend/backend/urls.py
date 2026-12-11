@@ -7,8 +7,12 @@ urlpatterns = [
     path("api/auth/", include("accounts.urls.auth")),
     path("api/admin/", include("accounts.urls.admin")),
     path("api/admin/", include("profiles.urls.admin")),
+    path("api/admin/", include("projects.urls.admin")),
+    path("api/admin/", include("content.urls.admin")),
     path("api/public/", include("accounts.urls.public")),
     path("api/public/", include("profiles.urls.public")),
+    path("api/public/", include("projects.urls.public")),
+    path("api/public/", include("content.urls.public")),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
 ]

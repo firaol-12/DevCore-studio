@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "accounts",
     "profiles",
+    "projects",
+    "content",
 ]
 
 MIDDLEWARE = [
@@ -96,7 +98,11 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticated",
     ],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
-    "DEFAULT_THROTTLE_RATES": {"password_reset": "5/hour"},
+    "DEFAULT_THROTTLE_RATES": {
+        "password_reset": "5/hour",
+        "contact": "5/hour",
+        "contact_burst": "2/minute",
+    },
     "EXCEPTION_HANDLER": "backend.exceptions.api_exception_handler",
 }
 
@@ -118,6 +124,10 @@ SPECTACULAR_SETTINGS = {
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "COMPONENT_SPLIT_REQUEST": True,
+    "ENUM_NAME_OVERRIDES": {
+        "ContentSocialPlatformEnum": [(p, p) for p in ["github", "linkedin", "twitter", "facebook", "instagram", "youtube", "other"]],
+        "ProfileSocialPlatformEnum": "profiles.models.SocialLink.Platform",
+    },
 }
 
 # CORS -----------------------------------------------------------------------
@@ -134,6 +144,11 @@ EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
 EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@example.com")
+
+# Content ----------------------------------------------------------------------
+CONTACT_NOTIFICATION_EMAILS = env.list("CONTACT_NOTIFICATION_EMAILS", default=[])
+CONTENT_HOME_CACHE_SECONDS = env.int("CONTENT_HOME_CACHE_SECONDS", default=30)
+LOGO_MAX_BYTES = env.int("LOGO_MAX_BYTES", default=2 * 1024 * 1024)
 
 # Internationalization -------------------------------------------------------
 LANGUAGE_CODE = "en-us"

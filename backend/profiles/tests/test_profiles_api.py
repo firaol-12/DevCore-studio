@@ -16,7 +16,7 @@ User = get_user_model()
 MEDIA_DIR = tempfile.mkdtemp(prefix="lp-test-media-")
 
 PUBLIC_LIST_KEYS = {"slug", "full_name", "title", "photo"}
-PUBLIC_DETAIL_KEYS = {"slug", "full_name", "title", "bio", "photo", "skills", "social_links"}
+PUBLIC_DETAIL_KEYS = {"slug", "full_name", "title", "bio", "photo", "skills", "social_links", "projects"}
 
 
 def image_file(fmt="PNG", name="photo.png", size=(10, 10)):
