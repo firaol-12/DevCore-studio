@@ -1,0 +1,651 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for password hashing": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999260147
+    },
+    "2.2 Write property test for email normalization": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999268867
+    },
+    "3.2 Write property test for IsAdmin and CanPublish": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999333975
+    },
+    "3.3 Write property test for IsOwnerOrAdmin": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999346109
+    },
+    "8.2 Write property test for revoked refresh tokens": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999738471
+    },
+    "8.3 Write property test for password reset request": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999740660
+    },
+    "8.1 Write property test for login": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999741855
+    },
+    "8.6 Write property test for role validation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999803359
+    },
+    "8.7 Write property test for admin endpoint access matrix": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999807198
+    },
+    "8.8 Write property test for invite": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999809374
+    },
+    "8.10 Write property test for deactivation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999812233
+    },
+    "8.9 Write property test for rejected invites": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999827619
+    },
+    "8.13 Write property test for unknown paths": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999883127
+    }
+  },
+  "executionHistory": {
+    "1.1 Create project skeleton and supporting files": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998964643
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998974130
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999057632
+      }
+    ],
+    "1.2 Implement `backend/settings.py` and `backend/wsgi.py`": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965043
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999060231
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999117318
+      }
+    ],
+    "1.3 Write smoke and settings tests": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965369
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999120053
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999220527
+      }
+    ],
+    "2.1 Create `User`, `Role`, and `UserManager` with initial migration": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965459
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999120514
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999221317
+      }
+    ],
+    "2.2 Write property test for email normalization": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965563
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999225058
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999289673
+      }
+    ],
+    "2.3 Write property test for password hashing": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965662
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999225552
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999290503
+      }
+    ],
+    "2.4 Write unit tests for the User model and manager": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965754
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999226205
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999291010
+      }
+    ],
+    "3.1 Implement `accounts/tokens.py` and `accounts/permissions.py`": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965860
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999226601
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999291808
+      }
+    ],
+    "3.2 Write property test for IsAdmin and CanPublish": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998965947
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999294979
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999362947
+      }
+    ],
+    "3.3 Write property test for IsOwnerOrAdmin": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966043
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999296005
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999362440
+      }
+    ],
+    "3.4 Implement `accounts/services.py`": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966146
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999296166
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999361642
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966228
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999365825
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999392031
+      }
+    ],
+    "5.1 Implement auth serializers and throttle": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966346
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999394862
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999496760
+      }
+    ],
+    "5.2 Implement auth views and URLs": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966479
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999499787
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999549163
+      }
+    ],
+    "6.1 Implement admin serializers": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966561
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999500092
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999549665
+      }
+    ],
+    "6.2 Implement admin views and URLs": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966656
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999552739
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999631199
+      }
+    ],
+    "7.1 Implement public view, root URLs, and error handlers": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966741
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999633918
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999692873
+      }
+    ],
+    "8.1 Write property test for login": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966840
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999695887
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999759459
+      }
+    ],
+    "8.2 Write property test for revoked refresh tokens": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998966950
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999696469
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999760326
+      }
+    ],
+    "8.3 Write property test for password reset request": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967040
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999697175
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999760804
+      }
+    ],
+    "8.4 Write property test for reset token use": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967129
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999697787
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999761325
+      }
+    ],
+    "8.5 Write unit tests for login, refresh, logout, and password reset": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967228
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999698443
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999761982
+      }
+    ],
+    "8.6 Write property test for role validation": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967310
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999765180
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999836827
+      }
+    ],
+    "8.7 Write property test for admin endpoint access matrix": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967419
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999765977
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999837338
+      }
+    ],
+    "8.8 Write property test for invite": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967550
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999766510
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999838151
+      }
+    ],
+    "8.9 Write property test for rejected invites": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967626
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999767288
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999838953
+      }
+    ],
+    "8.10 Write property test for deactivation": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967726
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999767671
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999839370
+      }
+    ],
+    "8.11 Write unit tests for permissions, invite, and deactivate": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998967866
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999842433
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999934376
+      }
+    ],
+    "8.12 Write property test for CORS allow-list": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998968095
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999843272
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999935176
+      }
+    ],
+    "8.13 Write property test for unknown paths": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998968204
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999843789
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999935937
+      }
+    ],
+    "8.14 Write smoke tests for docs, health, static files, and CORS preflight": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998968291
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999844324
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999936610
+      }
+    ],
+    "9. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796998968395
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999939741
+      },
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999990892
+      }
+    ],
+    "1. Scaffold the Django project and configuration": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999220635
+      }
+    ],
+    "2. Implement the custom User model": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999291111
+      }
+    ],
+    "3. Implement tokens, permissions, and services": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999363059
+      }
+    ],
+    "5. Implement the Auth API": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999549413
+      }
+    ],
+    "6. Implement the Admin API": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999631326
+      }
+    ],
+    "7. Wire URLs, error handling, public API, and docs": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999692993
+      }
+    ],
+    "8. Write tests for the API layers": [
+      {
+        "executionId": "c3c8681f-5325-4b4d-b6ac-dfdf0768bc4c",
+        "chatSessionId": "sess_bcf862bb-ba17-4b96-bfa6-ebe86cd043f6",
+        "timestamp": 1796999936736
+      }
+    ]
+  }
+}
