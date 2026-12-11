@@ -31,3 +31,5 @@ STORAGES = {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     },
 }
+# Disable the public home response cache so tests see fresh data.
+CONTENT_HOME_CACHE_SECONDS = 0
