@@ -130,7 +130,10 @@ export function ProjectsDirectory({ projects }: { projects: Project[] }) {
               type="button"
               aria-pressed={status === option}
               onClick={() => setStatus(option)}
-              className={filterButtonClass(status === option)}
+              className={cn(
+                filterButtonClass(status === option),
+                "min-h-[36px] rounded-full px-3.5 text-xs",
+              )}
             >
               {option} ({counts[option]})
             </button>

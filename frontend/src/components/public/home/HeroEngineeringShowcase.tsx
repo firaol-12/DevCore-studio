@@ -48,7 +48,7 @@ const PILLARS: readonly Pillar[] = [
       "Clean state management & REST API sync",
       "Smooth 60fps UI & release-ready builds",
     ],
-    tech: ["Flutter", "Dart", "REST APIs", "Firebase"],
+    tech: ["Flutter", "Dart", "iOS & Android", "REST API Sync"],
   },
   {
     id: "web",
@@ -80,7 +80,7 @@ const PILLARS: readonly Pillar[] = [
       "Custom machine learning models & data pipelines",
       "Safe backend integration with clear guardrails",
     ],
-    tech: ["Python", "PyTorch", "LLM APIs", "scikit-learn"],
+    tech: ["Python", "LLM Integration", "Machine Learning", "Data Pipelines"],
   },
   {
     id: "security",
@@ -96,7 +96,7 @@ const PILLARS: readonly Pillar[] = [
       "OWASP-aligned API & input validation",
       "Pre-launch security reviews & vulnerability fixes",
     ],
-    tech: ["OWASP ASVS", "JWT/OAuth", "Django security", "HTTPS/TLS"],
+    tech: ["Auth & RBAC", "OWASP Standards", "API Hardening", "Security Reviews"],
   },
 ];
 
