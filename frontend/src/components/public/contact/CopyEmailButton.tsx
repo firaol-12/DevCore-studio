@@ -34,7 +34,7 @@ export function CopyEmailButton({ email }: { email: string }) {
         variant="outline"
         onClick={handleCopy}
         aria-label={copied ? "Email address copied" : "Copy email address"}
-        className="size-11 shrink-0 border-ah-frost/70 text-ah-muted-text hover:bg-ah-ice hover:text-ah-midnight focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 sm:size-9"
+        className="size-11 shrink-0 border-pub-line-strong bg-pub-card text-pub-muted hover:bg-pub-alt hover:text-pub-fg focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 focus-visible:ring-offset-pub-card sm:size-9"
       >
         {copied ? (
           <Check className="size-4 text-emerald-600" aria-hidden="true" />

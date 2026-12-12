@@ -6,11 +6,11 @@ import { QuickInquiryForm } from "./QuickInquiryForm";
 import { Reveal } from "./motion";
 
 const DARK_FOCUS =
-  "outline-none focus-visible:ring-2 focus-visible:ring-ah-frost focus-visible:ring-offset-2 focus-visible:ring-offset-ah-midnight";
+  "outline-none focus-visible:ring-2 focus-visible:ring-ah-frost focus-visible:ring-offset-2 focus-visible:ring-offset-pub-band";
 
 export function BottomCtaSection() {
   return (
-    <section className="relative overflow-hidden bg-ah-midnight text-white">
+    <section className="relative overflow-hidden bg-pub-band text-white">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.30),transparent_65%)]"
@@ -30,7 +30,7 @@ export function BottomCtaSection() {
                 Tell us what you are trying to build. We will review it and reply
                 with a clear next step.
               </p>
-              <div className="mt-8 rounded-xl border border-ah-frost/20 bg-ah-steel/70 p-5">
+              <div className="mt-8 rounded-xl border border-ah-frost/20 bg-pub-band-elev/70 p-5">
                 <p className="text-xs text-ah-frost">Email us directly</p>
                 <a
                   href={`mailto:${SITE_INFO.contactEmail}`}

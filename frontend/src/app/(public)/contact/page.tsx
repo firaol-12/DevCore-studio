@@ -17,35 +17,35 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-ah-frost/50 bg-ah-ice py-14 lg:py-20">
+      <section className="border-b border-pub-line bg-pub-alt py-14 lg:py-20">
         <div className="container-page">
           <nav aria-label="Breadcrumb">
-            <ol className="flex items-center gap-2 text-sm text-ah-muted-text">
+            <ol className="flex items-center gap-2 text-sm text-pub-muted">
               <li>
                 <Link
                   href="/"
-                  className="rounded-md outline-none transition-colors hover:text-ah-midnight focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+                  className="rounded-md outline-none transition-colors hover:text-pub-fg focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 focus-visible:ring-offset-pub-alt"
                 >
                   Home
                 </Link>
               </li>
               <li aria-hidden="true" className="flex items-center">
-                <ChevronRight className="size-4 text-ah-muted" />
+                <ChevronRight className="size-4 text-pub-icon" />
               </li>
-              <li aria-current="page" className="font-medium text-ah-midnight">
+              <li aria-current="page" className="font-medium text-pub-fg">
                 Contact
               </li>
             </ol>
           </nav>
 
-          <span className="mt-8 inline-flex items-center rounded-full border border-ah-frost/50 bg-ah-ice px-3 py-1 text-xs font-semibold text-ah-marine">
+          <span className="mt-8 inline-flex items-center rounded-full border border-pub-line bg-pub-alt px-3 py-1 text-xs font-semibold text-pub-fg-2">
             Contact Us
           </span>
-          <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-ah-midnight sm:text-4xl lg:text-5xl">
-            <span className="block text-ah-midnight">Let&apos;s build</span>
-            <span className="block text-cobalt">something together.</span>
+          <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-pub-fg sm:text-4xl lg:text-5xl">
+            <span className="block text-pub-fg">Let&apos;s build</span>
+            <span className="block text-pub-accent">something together.</span>
           </h1>
-          <p className="mt-6 max-w-3xl text-lg text-ah-marine">
+          <p className="mt-6 max-w-3xl text-lg text-pub-fg-2">
             Share what you&apos;re planning—whether it&apos;s a web platform,
             Flutter mobile app, AI integration, or security review—and our team
             will respond with clear next steps.
@@ -58,9 +58,9 @@ export default function ContactPage() {
           <div className="lg:col-span-5">
             <ContactInfoPanel />
           </div>
-          <div className="rounded-2xl border border-ah-frost/50 bg-white p-6 sm:p-8 lg:col-span-7">
-            <h2 className="text-xl font-bold text-ah-midnight">Send us a message</h2>
-            <p className="mb-6 mt-2 text-ah-marine">
+          <div className="rounded-2xl border border-pub-line bg-pub-card p-6 sm:p-8 lg:col-span-7">
+            <h2 className="text-xl font-bold text-pub-fg">Send us a message</h2>
+            <p className="mb-6 mt-2 text-pub-fg-2">
               Tell us about your scope, timeline, or goals and we&apos;ll follow
               up within 1–2 business days.
             </p>

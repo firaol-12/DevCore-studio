@@ -6,10 +6,10 @@ import type { TeamMember } from "@/types/models";
 import { getMemberLinks, type MemberLinkKind } from "./social-links";
 
 const ICON_LINK_CLASS =
-  "inline-flex size-11 items-center justify-center rounded-md text-ah-muted-text outline-none transition-colors hover:bg-ah-ice hover:text-ah-midnight focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2";
+  "inline-flex size-11 items-center justify-center rounded-md text-pub-muted outline-none transition-colors hover:bg-pub-alt hover:text-pub-fg focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2";
 
 const BUTTON_CLASS =
-  "inline-flex h-10 items-center gap-2 rounded-full border border-ah-frost/70 bg-white px-4 text-sm font-medium text-ah-midnight outline-none transition-colors hover:bg-ah-ice focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2";
+  "inline-flex h-10 items-center gap-2 rounded-full border border-pub-line-strong bg-pub-card px-4 text-sm font-medium text-pub-fg outline-none transition-colors hover:bg-pub-alt focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2";
 
 function GithubMark({ className }: { className?: string }) {
   return (

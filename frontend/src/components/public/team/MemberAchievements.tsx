@@ -8,20 +8,20 @@ export function MemberAchievements({ member }: { member: TeamMember }) {
   return (
     <section
       aria-labelledby="member-achievements-heading"
-      className="rounded-2xl border border-ah-frost/50 bg-white p-6 sm:p-8"
+      className="rounded-2xl border border-pub-line bg-pub-card p-6 sm:p-8"
     >
       <h2
         id="member-achievements-heading"
-        className="text-2xl font-bold tracking-tight text-ah-midnight"
+        className="text-2xl font-bold tracking-tight text-pub-fg"
       >
         Achievements &amp; Highlights
       </h2>
       <ul className="mt-5 space-y-3">
         {member.achievements.map((item, i) => (
-          <li key={`${i}-${item}`} className="flex gap-3 text-ah-marine">
+          <li key={`${i}-${item}`} className="flex gap-3 text-pub-fg-2">
             <Award
               aria-hidden="true"
-              className="mt-0.5 size-5 shrink-0 text-ah-marine"
+              className="mt-0.5 size-5 shrink-0 text-pub-fg-2"
             />
             <span>{item}</span>
           </li>

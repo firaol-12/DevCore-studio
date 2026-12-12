@@ -33,7 +33,7 @@ import {
 } from "./chat-utils";
 
 const ICON_BTN =
-  "inline-flex items-center justify-center rounded-md transition-colors hover:bg-ah-ice hover:text-ah-midnight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt disabled:pointer-events-none disabled:opacity-40";
+  "inline-flex items-center justify-center rounded-md transition-colors hover:bg-pub-alt hover:text-pub-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 focus-visible:ring-offset-pub-page disabled:pointer-events-none disabled:opacity-40";
 
 function useCopy() {
   const [copied, setCopied] = useState(false);
@@ -64,14 +64,14 @@ function ReplyActions({ content }: { content: string }) {
   const [vote, setVote] = useState<"up" | "down" | null>(null);
   const btn = `${ICON_BTN} size-7`;
   return (
-    <div className="mt-2 flex items-center gap-1 text-ah-muted">
+    <div className="mt-2 flex items-center gap-1 text-pub-icon">
       <button
         type="button"
         aria-label="Helpful"
         title="Helpful"
         aria-pressed={vote === "up"}
         onClick={() => setVote((v) => (v === "up" ? null : "up"))}
-        className={`${btn} ${vote === "up" ? "text-cobalt" : "text-ah-muted"}`}
+        className={`${btn} ${vote === "up" ? "text-pub-accent" : "text-pub-icon"}`}
       >
         <ThumbsUp className="size-3.5" aria-hidden="true" />
       </button>
@@ -81,7 +81,7 @@ function ReplyActions({ content }: { content: string }) {
         title="Not helpful"
         aria-pressed={vote === "down"}
         onClick={() => setVote((v) => (v === "down" ? null : "down"))}
-        className={`${btn} ${vote === "down" ? "text-cobalt" : "text-ah-muted"}`}
+        className={`${btn} ${vote === "down" ? "text-pub-accent" : "text-pub-icon"}`}
       >
         <ThumbsDown className="size-3.5" aria-hidden="true" />
       </button>
@@ -104,12 +104,12 @@ function ReplyActions({ content }: { content: string }) {
 
 function ShortcutTip({ label }: { label: string }) {
   return (
-    <p className="mt-4 text-xs text-ah-muted-text">
+    <p className="mt-4 text-xs text-pub-muted">
       Tip: You can open and close chat with{" "}
       {label.split(" ").map((part, i) => (
         <kbd
           key={i}
-          className="mr-1 rounded border border-ah-frost/50 bg-ah-ice px-1.5 py-0.5 font-mono text-[11px] text-ah-marine"
+          className="mr-1 rounded border border-pub-line bg-pub-alt px-1.5 py-0.5 font-mono text-[11px] text-pub-fg-2"
         >
           {part}
         </kbd>
@@ -325,12 +325,12 @@ export function AskAiDrawer() {
             duration: reduceMotion ? 0 : 0.28,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-ah-frost/50 bg-white shadow-2xl ${
+          className={`fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l border-pub-line bg-pub-page shadow-2xl ${
             expanded ? "sm:w-[540px]" : "sm:w-[400px]"
           }`}
         >
-          <header className="flex h-14 shrink-0 items-center justify-between border-b border-ah-frost/50 px-4">
-            <h2 className="text-sm font-semibold text-ah-midnight">Ask AI</h2>
+          <header className="flex h-14 shrink-0 items-center justify-between border-b border-pub-line px-4">
+            <h2 className="text-sm font-semibold text-pub-fg">Ask AI</h2>
             <div className="flex items-center gap-1">
               <button
                 type="button"
@@ -338,7 +338,7 @@ export function AskAiDrawer() {
                 aria-label="Copy conversation"
                 disabled={!hasMessages}
                 onClick={() => void copy(conversationToText(messages))}
-                className={`${ICON_BTN} size-8 text-ah-muted-text`}
+                className={`${ICON_BTN} size-8 text-pub-muted`}
               >
                 {copied ? (
                   <Check className="size-4" aria-hidden="true" />
@@ -352,7 +352,7 @@ export function AskAiDrawer() {
                 aria-label={expanded ? "Collapse width" : "Expand width"}
                 aria-pressed={expanded}
                 onClick={() => setExpanded((v) => !v)}
-                className={`${ICON_BTN} hidden size-8 text-ah-muted-text sm:inline-flex`}
+                className={`${ICON_BTN} hidden size-8 text-pub-muted sm:inline-flex`}
               >
                 {expanded ? (
                   <Minimize2 className="size-4" aria-hidden="true" />
@@ -366,7 +366,7 @@ export function AskAiDrawer() {
                 aria-label="Clear conversation"
                 disabled={!hasMessages}
                 onClick={clear}
-                className={`${ICON_BTN} size-8 text-ah-muted-text`}
+                className={`${ICON_BTN} size-8 text-pub-muted`}
               >
                 <Trash2 className="size-4" aria-hidden="true" />
               </button>
@@ -375,7 +375,7 @@ export function AskAiDrawer() {
                 title="Close Ask AI"
                 aria-label="Close Ask AI"
                 onClick={closeChat}
-                className={`${ICON_BTN} size-8 text-ah-muted-text`}
+                className={`${ICON_BTN} size-8 text-pub-muted`}
               >
                 <ChevronsRight className="size-4" aria-hidden="true" />
               </button>
@@ -399,7 +399,7 @@ export function AskAiDrawer() {
                         key={prompt}
                         type="button"
                         onClick={() => void send(prompt)}
-                        className="block w-full py-1.5 text-left text-sm text-ah-marine transition-colors hover:text-ah-midnight"
+                        className="block w-full py-1.5 text-left text-sm text-pub-fg-2 transition-colors hover:text-pub-fg"
                       >
                         {prompt}
                       </button>
@@ -413,14 +413,14 @@ export function AskAiDrawer() {
                     m.role === "user" ? (
                       <div
                         key={m.id}
-                        className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-ah-midnight px-4 py-2.5 text-sm break-words whitespace-pre-wrap text-white"
+                        className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-pub-inverse px-4 py-2.5 text-sm break-words whitespace-pre-wrap text-pub-on-inverse"
                       >
                         {m.content}
                       </div>
                     ) : (
                       <div
                         key={m.id}
-                        className="max-w-full text-sm leading-relaxed text-ah-marine"
+                        className="max-w-full text-sm leading-relaxed text-pub-fg-2"
                       >
                         {m.isError ? (
                           <p>
@@ -429,7 +429,7 @@ export function AskAiDrawer() {
                             <Link
                               href="/contact"
                               onClick={closeChat}
-                              className="text-ah-midnight underline underline-offset-2 hover:text-cobalt"
+                              className="text-pub-fg underline underline-offset-2 hover:text-pub-accent"
                             >
                               contact page
                             </Link>
@@ -452,7 +452,7 @@ export function AskAiDrawer() {
                 type="button"
                 aria-label="Scroll to latest message"
                 onClick={scrollToBottom}
-                className="absolute bottom-3 left-1/2 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-ah-midnight text-white shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+                className="absolute bottom-3 left-1/2 grid size-9 -translate-x-1/2 place-items-center rounded-full bg-pub-inverse text-pub-on-inverse shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 focus-visible:ring-offset-pub-page"
               >
                 <ArrowDown className="size-4" aria-hidden="true" />
               </button>
@@ -462,25 +462,25 @@ export function AskAiDrawer() {
           {isLoading && (
             <div
               role="status"
-              className="flex items-center gap-2 px-4 pb-2 text-xs text-ah-muted-text"
+              className="flex items-center gap-2 px-4 pb-2 text-xs text-pub-muted"
             >
               <span
                 aria-hidden="true"
                 className="grid grid-cols-2 gap-0.5 motion-safe:animate-pulse"
               >
-                <span className="size-1 rounded-full bg-ah-muted" />
-                <span className="size-1 rounded-full bg-ah-muted" />
-                <span className="size-1 rounded-full bg-ah-muted" />
-                <span className="size-1 rounded-full bg-ah-muted" />
+                <span className="size-1 rounded-full bg-pub-icon" />
+                <span className="size-1 rounded-full bg-pub-icon" />
+                <span className="size-1 rounded-full bg-pub-icon" />
+                <span className="size-1 rounded-full bg-pub-icon" />
               </span>
               Searching...
             </div>
           )}
 
-          <div className="shrink-0 border-t border-ah-frost/50 p-3">
+          <div className="shrink-0 border-t border-pub-line p-3">
             <form
               onSubmit={onSubmit}
-              className="rounded-2xl border border-ah-frost/50 bg-white p-3 focus-within:border-cobalt focus-within:ring-2 focus-within:ring-cobalt/15"
+              className="rounded-2xl border border-pub-line bg-pub-card p-3 focus-within:border-pub-accent focus-within:ring-2 focus-within:ring-pub-accent/15"
             >
               <textarea
                 ref={textareaRef}
@@ -494,7 +494,7 @@ export function AskAiDrawer() {
                 maxLength={MAX_INPUT_LENGTH}
                 aria-label="Ask a question"
                 placeholder="Ask a question..."
-                className="w-full resize-none bg-transparent text-sm text-ah-midnight outline-none placeholder:text-ah-muted-text"
+                className="w-full resize-none bg-transparent text-sm text-pub-fg outline-none placeholder:text-pub-muted"
               />
               <div className="mt-2 flex items-center justify-end">
                 {isLoading ? (
@@ -502,7 +502,7 @@ export function AskAiDrawer() {
                     type="button"
                     aria-label="Stop generating"
                     onClick={stop}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-ah-midnight px-3 py-1.5 text-xs font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-pub-inverse px-3 py-1.5 text-xs font-medium text-pub-on-inverse focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 focus-visible:ring-offset-pub-page"
                   >
                     <Square className="size-3 fill-current" aria-hidden="true" />
                     Stop
@@ -512,10 +512,10 @@ export function AskAiDrawer() {
                     type="submit"
                     aria-label="Send message"
                     disabled={!canSend}
-                    className={`grid size-8 place-items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 ${
+                    className={`grid size-8 place-items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 focus-visible:ring-offset-pub-page ${
                       canSend
-                        ? "bg-ah-midnight text-white hover:bg-ah-steel"
-                        : "bg-ah-ice text-ah-muted"
+                        ? "bg-pub-inverse text-pub-on-inverse hover:bg-pub-inverse-hover"
+                        : "bg-pub-alt text-pub-icon"
                     }`}
                   >
                     <ArrowUp className="size-4" aria-hidden="true" />

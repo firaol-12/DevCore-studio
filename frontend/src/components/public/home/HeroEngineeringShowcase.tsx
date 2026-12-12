@@ -180,7 +180,7 @@ export function HeroEngineeringShowcase() {
       <div ref={containerRef}>
         <motion.div
           style={reduceMotion ? { scale: 1, y: 0 } : { scale, y }}
-          className="relative overflow-hidden rounded-2xl border border-ah-frost/20 bg-ah-midnight text-white shadow-2xl"
+          className="relative overflow-hidden rounded-2xl border border-ah-frost/20 bg-pub-band text-white shadow-2xl"
         >
           {animateLoops ? (
             <div
@@ -198,9 +198,9 @@ export function HeroEngineeringShowcase() {
 
           <div className="flex items-center gap-3 border-b border-ah-frost/20 px-4 py-3">
             <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-ah-steel" />
-              <span className="size-2.5 rounded-full bg-ah-steel" />
-              <span className="size-2.5 rounded-full bg-ah-steel" />
+              <span className="size-2.5 rounded-full bg-pub-band-elev" />
+              <span className="size-2.5 rounded-full bg-pub-band-elev" />
+              <span className="size-2.5 rounded-full bg-pub-band-elev" />
             </div>
             <p className="min-w-0 flex-1 truncate font-mono text-xs text-ah-frost">
               devcore-studio — engineering capabilities
@@ -237,7 +237,7 @@ export function HeroEngineeringShowcase() {
                         className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ah-frost ${
                           isActive
                             ? "border-[#3B82F6]/60 bg-cobalt/15"
-                            : "border-ah-frost/20 bg-ah-steel/60 hover:border-ah-frost/40"
+                            : "border-ah-frost/20 bg-pub-band-elev/60 hover:border-ah-frost/40"
                         }`}
                       >
                         <Icon
@@ -319,7 +319,7 @@ export function HeroEngineeringShowcase() {
                       D
                     </span>
                   </div>
-                  <span className="rounded-full border border-ah-frost/30 bg-ah-steel/80 px-2 py-0.5 font-mono text-[10px] text-ah-frost">
+                  <span className="rounded-full border border-ah-frost/30 bg-pub-band-elev/80 px-2 py-0.5 font-mono text-[10px] text-ah-frost">
                     Production
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export function HeroEngineeringShowcase() {
 
             <div
               aria-live="polite"
-              className="min-h-[300px] min-w-0 bg-ah-steel/60 p-5 sm:p-7 lg:col-span-5"
+              className="min-h-[300px] min-w-0 bg-pub-band-elev/60 p-5 sm:p-7 lg:col-span-5"
             >
               {reduceMotion ? (
                 <div key={active}>{briefContent}</div>

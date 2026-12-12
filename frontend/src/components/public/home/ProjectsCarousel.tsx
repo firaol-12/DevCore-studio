@@ -121,7 +121,7 @@ export function ProjectsCarousel({
       aria-label="Featured projects"
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="relative overflow-hidden rounded-2xl border border-ah-frost/20 bg-ah-midnight text-white shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-ah-ice"
+      className="relative overflow-hidden rounded-2xl border border-ah-frost/20 bg-ah-midnight text-white shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 focus-visible:ring-offset-pub-alt"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.article

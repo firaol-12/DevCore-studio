@@ -13,7 +13,7 @@ const linkClass =
 const headingClass = "text-sm font-semibold text-white";
 
 const iconLinkClass =
-  "inline-flex size-11 items-center justify-center rounded-full text-ah-marine transition-colors hover:text-ah-midnight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
+  "inline-flex size-11 items-center justify-center rounded-full text-pub-fg-2 transition-colors hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pub-accent";
 
 function GitHubIcon() {
   return (
@@ -42,7 +42,7 @@ export default function Footer() {
 
   return (
     <footer>
-      <div className="bg-ah-midnight text-ah-frost">
+      <div className="bg-pub-band text-ah-frost">
         <div className="container-page pt-16">
           <Link
             href="/"
@@ -148,7 +148,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-ah-frost/50 bg-white py-4 text-ah-marine">
+      <div className="border-t border-pub-line bg-pub-page py-4 text-pub-fg-2">
         <div className="container-page flex flex-col items-center justify-between gap-4 pb-16 text-xs sm:flex-row sm:pb-4 sm:pr-28">
           <p>
             © <CurrentYear /> {name}. All rights reserved.

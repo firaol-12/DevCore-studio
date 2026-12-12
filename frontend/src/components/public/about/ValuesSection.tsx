@@ -3,17 +3,17 @@ import { ABOUT_CONTENT } from "@/config/site";
 export function ValuesSection() {
   return (
     <section
-      className="border-y border-ah-frost/50 bg-ah-ice py-16 lg:py-20"
+      className="border-y border-pub-line bg-pub-alt py-16 lg:py-20"
       aria-labelledby="values-heading"
     >
       <div className="container-page">
         <h2
           id="values-heading"
-          className="text-3xl font-bold tracking-tight text-ah-midnight sm:text-4xl"
+          className="text-3xl font-bold tracking-tight text-pub-fg sm:text-4xl"
         >
           How We Work &amp; What We Value
         </h2>
-        <p className="mt-3 max-w-2xl text-ah-marine">
+        <p className="mt-3 max-w-2xl text-pub-fg-2">
           {ABOUT_CONTENT.valuesIntro}
         </p>
 
@@ -21,15 +21,15 @@ export function ValuesSection() {
           {ABOUT_CONTENT.values.map((value, index) => (
             <li
               key={value.title}
-              className="rounded-xl border border-ah-frost/50 bg-white p-6"
+              className="rounded-xl border border-pub-line bg-pub-card p-6"
             >
-              <span className="inline-block rounded-md border border-ah-frost/50 bg-ah-ice px-2 py-0.5 font-mono text-xs font-medium text-ah-marine">
+              <span className="inline-block rounded-md border border-pub-line bg-pub-alt px-2 py-0.5 font-mono text-xs font-medium text-pub-fg-2">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-4 text-lg font-bold text-ah-midnight">
+              <h3 className="mt-4 text-lg font-bold text-pub-fg">
                 {value.title}
               </h3>
-              <p className="mt-2 text-sm text-ah-marine">{value.description}</p>
+              <p className="mt-2 text-sm text-pub-fg-2">{value.description}</p>
             </li>
           ))}
         </ol>

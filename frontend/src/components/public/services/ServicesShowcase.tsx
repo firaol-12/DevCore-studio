@@ -30,7 +30,7 @@ const ICONS: Record<ServiceItem["icon"], LucideIcon> = {
 };
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2";
 
 function findService(slug: string | null): ServiceItem | undefined {
   return slug ? SERVICES_LIST.find((s) => s.slug === slug) : undefined;
@@ -56,29 +56,29 @@ function ServiceDetail({
       id={panelId}
       aria-labelledby={tabId}
       tabIndex={0}
-      className={`rounded-2xl border border-ah-frost/50 bg-white p-6 sm:p-8 lg:p-10 ${focusRing}`}
+      className={`rounded-2xl border border-pub-line bg-pub-card p-6 sm:p-8 lg:p-10 ${focusRing}`}
     >
       <div className="flex items-start gap-4">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-ah-ice text-ah-midnight">
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-pub-alt text-pub-fg">
           <Icon className="size-6" aria-hidden="true" />
         </div>
         <h2
           id={headingId}
-          className="text-2xl font-bold tracking-tight text-ah-midnight sm:text-3xl"
+          className="text-2xl font-bold tracking-tight text-pub-fg sm:text-3xl"
         >
           {service.title}
         </h2>
       </div>
-      <p className="mt-4 text-ah-marine">{service.full_description}</p>
+      <p className="mt-4 text-pub-fg-2">{service.full_description}</p>
 
-      <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-ah-midnight">
+      <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-pub-fg">
         Key Deliverables
       </h3>
       <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {service.deliverables.map((item) => (
-          <li key={item} className="flex items-start gap-2 text-sm text-ah-marine">
+          <li key={item} className="flex items-start gap-2 text-sm text-pub-fg-2">
             <CheckCircle2
-              className="mt-0.5 size-4 shrink-0 text-ah-marine"
+              className="mt-0.5 size-4 shrink-0 text-pub-fg-2"
               aria-hidden="true"
             />
             <span>{item}</span>
@@ -86,30 +86,30 @@ function ServiceDetail({
         ))}
       </ul>
 
-      <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-ah-midnight">
+      <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-pub-fg">
         Technologies &amp; Practices
       </h3>
       <ul className="mt-3 flex flex-wrap gap-2">
         {service.technologies.map((tech) => (
           <li key={tech}>
-            <Badge variant="outline" className="border-ah-frost/50 bg-ah-ice font-mono text-xs text-ah-marine">
+            <Badge variant="outline" className="border-pub-line bg-pub-alt font-mono text-xs text-pub-fg-2">
               {tech}
             </Badge>
           </li>
         ))}
       </ul>
 
-      <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-ah-midnight">
+      <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-pub-fg">
         Ideal For
       </h3>
-      <p className="mt-3 rounded-xl border border-ah-frost/50 bg-ah-ice p-4 text-sm text-ah-marine">
+      <p className="mt-3 rounded-xl border border-pub-line bg-pub-alt p-4 text-sm text-pub-fg-2">
         {service.ideal_for}
       </p>
 
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Button
           asChild
-          className="h-12 w-full rounded-full bg-cobalt px-7 font-semibold text-white outline-none transition-colors hover:bg-cobalt-hover focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 sm:w-auto"
+          className="h-12 w-full rounded-full bg-cobalt px-7 font-semibold text-white outline-none transition-colors hover:bg-cobalt-hover focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 sm:w-auto"
         >
           <Link href={`/contact?service=${service.slug}`}>
             Inquire About This Service
@@ -117,7 +117,7 @@ function ServiceDetail({
         </Button>
         <Button
           asChild
-          className="h-12 w-full rounded-full border border-ah-frost/70 bg-white px-7 font-semibold text-ah-midnight outline-none transition-colors hover:bg-ah-ice focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 sm:w-auto"
+          className="h-12 w-full rounded-full border border-pub-line-strong bg-pub-card px-7 font-semibold text-pub-fg outline-none transition-colors hover:bg-pub-alt focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 sm:w-auto"
         >
           <Link href="/projects">View Our Projects</Link>
         </Button>
@@ -215,8 +215,8 @@ export function ServicesShowcase() {
                 onKeyDown={(e) => handleKeyDown(e, desktopTabRefs, true)}
                 className={`relative flex w-full items-center gap-3 rounded-xl p-4 text-left transition-colors ${focusRing} ${
                   isActive
-                    ? "border border-cobalt/30 bg-white"
-                    : "border border-transparent text-ah-marine hover:bg-ah-ice"
+                    ? "border border-cobalt/30 bg-pub-card"
+                    : "border border-transparent text-pub-fg-2 hover:bg-pub-alt"
                 }`}
               >
                 {isActive ? (
@@ -228,8 +228,8 @@ export function ServicesShowcase() {
                 <span
                   className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${
                     isActive
-                      ? "bg-cobalt/10 text-cobalt"
-                      : "bg-ah-ice text-ah-midnight"
+                      ? "bg-cobalt/10 text-pub-accent"
+                      : "bg-pub-alt text-pub-fg"
                   }`}
                 >
                   <Icon className="size-5" aria-hidden="true" />
@@ -238,21 +238,21 @@ export function ServicesShowcase() {
                   <span
                     className={`block text-sm ${
                       isActive
-                        ? "font-bold text-ah-midnight"
-                        : "font-medium text-ah-marine"
+                        ? "font-bold text-pub-fg"
+                        : "font-medium text-pub-fg-2"
                     }`}
                   >
                     {service.title}
                   </span>
                   {isActive ? null : (
-                    <span className="mt-0.5 block truncate text-xs text-ah-muted-text">
+                    <span className="mt-0.5 block truncate text-xs text-pub-muted">
                       {service.short_description}
                     </span>
                   )}
                 </span>
                 {isActive ? (
                   <ChevronRight
-                    className="size-4 shrink-0 text-cobalt"
+                    className="size-4 shrink-0 text-pub-accent"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -298,7 +298,7 @@ export function ServicesShowcase() {
                 className={`flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors ${focusRing} ${
                   isActive
                     ? "border-cobalt bg-cobalt text-white"
-                    : "border-ah-frost/70 bg-white text-ah-marine hover:bg-ah-ice"
+                    : "border-pub-line-strong bg-pub-card text-pub-fg-2 hover:bg-pub-alt"
                 }`}
               >
                 <Icon className="size-4" aria-hidden="true" />

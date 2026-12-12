@@ -31,20 +31,20 @@ export default function PublicError({
     <div className="container-page py-16">
       <div
         role="alert"
-        className="mx-auto max-w-xl rounded-2xl border border-ah-frost/50 bg-white p-8 text-center sm:p-10"
+        className="mx-auto max-w-xl rounded-2xl border border-pub-line bg-pub-card p-8 text-center sm:p-10"
       >
         <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-red-50 text-red-600">
           <AlertTriangle className="size-7" aria-hidden="true" />
         </div>
-        <h1 className="mt-6 text-2xl font-bold tracking-tight text-ah-midnight sm:text-3xl">
+        <h1 className="mt-6 text-2xl font-bold tracking-tight text-pub-fg sm:text-3xl">
           Something went wrong
         </h1>
-        <p className="mt-3 text-ah-marine">
+        <p className="mt-3 text-pub-fg-2">
           We hit an unexpected problem loading this page. Please try again, or head back to the
           home page.
         </p>
         {digest ? (
-          <p className="mt-4 font-mono text-xs text-ah-muted-text">Reference: {digest}</p>
+          <p className="mt-4 font-mono text-xs text-pub-muted">Reference: {digest}</p>
         ) : null}
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Button
@@ -54,7 +54,7 @@ export default function PublicError({
           >
             Try Again
           </Button>
-          <Button asChild variant="outline" className="h-11 rounded-full border-ah-frost/70 px-5 text-ah-midnight hover:bg-ah-ice">
+          <Button asChild variant="outline" className="h-11 rounded-full border-pub-line-strong bg-pub-card px-5 text-pub-fg hover:bg-pub-alt hover:text-pub-fg">
             <Link href="/">Back to Home</Link>
           </Button>
         </div>

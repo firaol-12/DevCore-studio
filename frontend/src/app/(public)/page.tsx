@@ -20,7 +20,7 @@ export default function HomePage() {
       <SingularityScrollHero />
       <section
         aria-label="Engineering capabilities"
-        className="bg-white py-16 lg:py-20"
+        className="bg-pub-page py-16 lg:py-20"
       >
         <div className="container-page">
           <div className="mx-auto max-w-5xl">

@@ -131,14 +131,16 @@ export function QuickInquiryForm() {
     setStatus("idle");
   }
 
-  const cardClass = "rounded-2xl bg-white p-6 text-ah-midnight shadow-xl sm:p-8";
+  const INPUT_CLASS =
+    "bg-pub-card text-pub-fg border-pub-line-strong placeholder:text-pub-muted focus-visible:border-pub-accent focus-visible:ring-pub-accent/20";
+  const cardClass = "rounded-2xl bg-pub-card p-6 text-pub-fg shadow-xl sm:p-8";
 
   if (status === "success") {
     return (
       <div role="status" className={`${cardClass} text-center`}>
         <CheckCircle2 className="mx-auto size-12 text-[#059669]" aria-hidden="true" />
         <h3 className="mt-4 text-xl font-semibold">Message sent</h3>
-        <p className="mt-2 text-ah-marine">{serverMessage}</p>
+        <p className="mt-2 text-pub-fg-2">{serverMessage}</p>
         <Button
           type="button"
           variant="outline"
@@ -152,7 +154,7 @@ export function QuickInquiryForm() {
   }
 
   const submitting = status === "submitting";
-  const labelClass = "text-sm font-medium text-ah-midnight";
+  const labelClass = "text-sm font-medium text-pub-fg";
 
   function field(name: FieldName) {
     return {
@@ -183,7 +185,7 @@ export function QuickInquiryForm() {
       aria-busy={submitting}
       className={cardClass}
     >
-      <h3 className="text-xl font-semibold text-ah-midnight">
+      <h3 className="text-xl font-semibold text-pub-fg">
         What can we help you build?
       </h3>
 
@@ -209,10 +211,10 @@ export function QuickInquiryForm() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggleService(service.slug)}
-                  className={`rounded-full border px-3.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 ${
+                  className={`rounded-full border px-3.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2 ${
                     on
                       ? "border-cobalt bg-cobalt text-white"
-                      : "border-ah-frost/70 bg-white text-ah-marine hover:border-ah-muted"
+                      : "border-pub-line-strong bg-pub-card text-pub-fg-2 hover:border-pub-line-hover"
                   }`}
                 >
                   {service.title}
@@ -227,14 +229,14 @@ export function QuickInquiryForm() {
             <label htmlFor={id("name")} className={labelClass}>
               Name
             </label>
-            <Input type="text" autoComplete="name" required className="h-10" {...field("name")} />
+            <Input type="text" autoComplete="name" required className={`h-10 ${INPUT_CLASS}`} {...field("name")} />
             {renderError("name")}
           </div>
           <div className="space-y-2">
             <label htmlFor={id("email")} className={labelClass}>
               Email
             </label>
-            <Input type="email" autoComplete="email" required className="h-10" {...field("email")} />
+            <Input type="email" autoComplete="email" required className={`h-10 ${INPUT_CLASS}`} {...field("email")} />
             {renderError("email")}
           </div>
         </div>
@@ -243,7 +245,7 @@ export function QuickInquiryForm() {
           <label htmlFor={id("message")} className={labelClass}>
             Message
           </label>
-          <Textarea rows={4} required {...field("message")} />
+          <Textarea rows={4} required className={INPUT_CLASS} {...field("message")} />
           {renderError("message")}
         </div>
 

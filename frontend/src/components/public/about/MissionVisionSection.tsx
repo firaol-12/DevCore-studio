@@ -29,13 +29,13 @@ export function MissionVisionSection() {
         {ITEMS.map(({ id, title, body, Icon }) => (
           <article
             key={id}
-            className="rounded-xl border border-ah-frost/50 bg-white p-8"
+            className="rounded-xl border border-pub-line bg-pub-card p-8"
           >
-            <div className="flex size-11 items-center justify-center rounded-lg bg-ah-ice text-ah-midnight">
+            <div className="flex size-11 items-center justify-center rounded-lg bg-pub-alt text-pub-fg">
               <Icon className="size-5" aria-hidden="true" />
             </div>
-            <h2 className="mt-4 text-xl font-bold text-ah-midnight">{title}</h2>
-            <p className="mt-3 leading-relaxed text-ah-marine">{body}</p>
+            <h2 className="mt-4 text-xl font-bold text-pub-fg">{title}</h2>
+            <p className="mt-3 leading-relaxed text-pub-fg-2">{body}</p>
           </article>
         ))}
       </div>

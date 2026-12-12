@@ -34,6 +34,24 @@
   --color-ah-ice: var(--ah-ice);
   --color-cobalt: var(--accent-cobalt);
   --color-cobalt-hover: var(--accent-cobalt-hover);
+  --color-pub-page: var(--surface-page);
+  --color-pub-alt: var(--surface-alt);
+  --color-pub-card: var(--surface-card);
+  --color-pub-line: var(--border-subtle);
+  --color-pub-line-strong: var(--border-strong);
+  --color-pub-line-hover: var(--border-hover);
+  --color-pub-fg: var(--text-primary);
+  --color-pub-fg-2: var(--text-secondary);
+  --color-pub-muted: var(--text-muted);
+  --color-pub-icon: var(--icon-muted);
+  --color-pub-accent: var(--accent-text);
+  --color-pub-band: var(--band-dark);
+  --color-pub-band-elev: var(--band-dark-elev);
+  --color-pub-inverse: var(--inverse-bg);
+  --color-pub-on-inverse: var(--inverse-fg);
+  --color-pub-inverse-hover: var(--inverse-hover);
+  --color-pub-nav: var(--nav-surface);
+  --color-pub-nav-line: var(--nav-border);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-sans);
@@ -145,9 +163,73 @@
   --sidebar-ring: var(--brand);
 }
 
+/* Public-site light/dark theme tokens.
+   Scoped to [data-public-root] (set on the (public) layout wrapper and on
+   portaled public UI such as the navbar Sheet) so admin, login and the root
+   404 keep the :root values above. The theme itself is `data-theme` on <html>
+   (not the `.dark` class, which shadcn/admin use via @custom-variant dark).
+   Names such as --surface-alt and --text-* intentionally shadow the :root
+   values inside this scope only.
+   Contrast deviations from the original brief: #5F7F98 fails AA for small
+   text (4.2:1 on white), so small muted text is #4F6E86 (light) / #8EA8BC
+   (dark); #5F7F98 stays for icons. Cobalt #1D4ED8 is 2.8:1 on #08131F, so
+   text accents and focus rings use --accent-text (#60A5FA in dark, 7.4:1).
+   Filled cobalt buttons with white text are unchanged in both themes. */
+[data-public-root] {
+  color-scheme: light;
+  --surface-page: #FFFFFF;
+  --surface-alt: #E8EFF3;
+  --surface-card: #FFFFFF;
+  --border-subtle: rgba(169, 189, 201, 0.5);
+  --border-strong: rgba(169, 189, 201, 0.7);
+  --border-hover: rgba(95, 127, 152, 0.6);
+  --text-primary: #08131F;
+  --text-secondary: #2E4F6B;
+  --text-muted: #4F6E86;
+  --icon-muted: #5F7F98;
+  --accent-text: #1D4ED8;
+  --band-dark: #08131F;
+  --band-dark-elev: #16314A;
+  --inverse-bg: #08131F;
+  --inverse-fg: #FFFFFF;
+  --inverse-hover: #16314A;
+  --nav-surface: rgba(255, 255, 255, 0.9);
+  --nav-border: rgba(169, 189, 201, 0.45);
+}
+
+html[data-theme="dark"] [data-public-root] {
+  color-scheme: dark;
+  --surface-page: #08131F;
+  --surface-alt: #0D1C2E;
+  --surface-card: #16314A;
+  --border-subtle: rgba(169, 189, 201, 0.2);
+  --border-strong: rgba(169, 189, 201, 0.35);
+  --border-hover: rgba(169, 189, 201, 0.45);
+  --text-primary: #E8EFF3;
+  --text-secondary: #A9BDC9;
+  --text-muted: #8EA8BC;
+  --icon-muted: #8EA8BC;
+  --accent-text: #60A5FA;
+  --band-dark: #050C14;
+  --band-dark-elev: #16314A;
+  --inverse-bg: #E8EFF3;
+  --inverse-fg: #08131F;
+  --inverse-hover: #FFFFFF;
+  --nav-surface: rgba(8, 19, 31, 0.85);
+  --nav-border: rgba(169, 189, 201, 0.2);
+  --accent-cobalt-hover: #2563EB;
+}
+
 @layer base {
   * {
     border-color: var(--border);
+  }
+  /* Tailwind registers --tw-ring-offset-color with inherits:false and a white
+     initial value, so it must be set on every element in the public scope.
+     ring-offset-* utilities (utilities layer) still override it. */
+  [data-public-root],
+  [data-public-root] * {
+    --tw-ring-offset-color: var(--surface-page);
   }
   html {
     scroll-behavior: smooth;

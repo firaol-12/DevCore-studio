@@ -4,10 +4,10 @@ import type { TeamMember } from "@/types/models";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
-const LABEL = "text-xs font-semibold uppercase tracking-wide text-ah-muted-text";
+const LABEL = "text-xs font-semibold uppercase tracking-wide text-pub-muted";
 
 const PILL =
-  "rounded-md border border-ah-frost/50 bg-ah-ice px-2 py-1 font-mono text-xs text-ah-marine";
+  "rounded-md border border-pub-line bg-pub-alt px-2 py-1 font-mono text-xs text-pub-fg-2";
 
 export function MemberSidebar({ member }: { member: TeamMember }) {
   const hasAny =
@@ -18,7 +18,7 @@ export function MemberSidebar({ member }: { member: TeamMember }) {
   return (
     <div className="space-y-6">
       {hasAny && (
-        <div className="space-y-6 rounded-2xl border border-ah-frost/50 bg-white p-6">
+        <div className="space-y-6 rounded-2xl border border-pub-line bg-pub-card p-6">
           {member.skills.length > 0 && (
             <section aria-labelledby="member-skills-heading" className="space-y-3">
               <h2 id="member-skills-heading" className={LABEL}>
@@ -60,7 +60,7 @@ export function MemberSidebar({ member }: { member: TeamMember }) {
               <ul className="flex flex-wrap gap-2">
                 {member.expertise.map((e, i) => (
                   <li key={`${i}-${e}`}>
-                    <Badge className="h-auto bg-ah-ice py-1 text-ah-marine">
+                    <Badge className="h-auto bg-pub-alt py-1 text-pub-fg-2">
                       {e}
                     </Badge>
                   </li>
@@ -73,14 +73,14 @@ export function MemberSidebar({ member }: { member: TeamMember }) {
 
       <section
         aria-labelledby="member-cta-heading"
-        className="rounded-2xl border border-ah-frost/20 bg-ah-midnight p-6 text-white"
+        className="rounded-2xl border border-ah-frost/20 bg-pub-band p-6 text-white"
       >
         <h2 id="member-cta-heading" className="text-lg font-semibold">
           Have a project in mind? Talk to our team
         </h2>
         <Button
           asChild
-          className="mt-4 h-11 rounded-full bg-cobalt px-6 font-semibold text-white outline-none transition-colors hover:bg-cobalt-hover focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-ah-midnight"
+          className="mt-4 h-11 rounded-full bg-cobalt px-6 font-semibold text-white outline-none transition-colors hover:bg-cobalt-hover focus-visible:ring-2 focus-visible:ring-ah-frost focus-visible:ring-offset-2 focus-visible:ring-offset-pub-band"
         >
           <Link href="/contact">Contact Us</Link>
         </Button>

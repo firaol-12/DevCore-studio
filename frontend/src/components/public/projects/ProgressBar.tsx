@@ -20,7 +20,7 @@ export function ProgressBar({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={`Project progress: ${pct}%`}
-        className="h-1.5 flex-1 overflow-hidden rounded-full bg-ah-ice"
+        className="h-1.5 flex-1 overflow-hidden rounded-full bg-pub-alt"
       >
         <div
           className="h-full rounded-full bg-cobalt"
@@ -30,7 +30,7 @@ export function ProgressBar({
       {label && (
         <span
           aria-hidden="true"
-          className="text-xs font-medium tabular-nums text-ah-muted-text"
+          className="text-xs font-medium tabular-nums text-pub-muted"
         >
           {pct}%
         </span>

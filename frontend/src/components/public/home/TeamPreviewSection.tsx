@@ -10,7 +10,7 @@ const AVATAR_RING =
   "ring-0 ring-cobalt/0 transition-shadow duration-200 group-hover:ring-4 group-hover:ring-cobalt/20";
 
 const FOCUS_RING =
-  "outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2";
 
 const ARROW =
   "inline-block transition-transform duration-200 group-hover/link:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover/link:translate-x-0";
@@ -52,20 +52,20 @@ export function TeamPreviewSection({ members }: { members: TeamMember[] }) {
   const activeMembers = (members ?? []).filter((m) => m.is_active === true);
 
   return (
-    <section className="bg-white py-20 lg:py-24">
+    <section className="bg-pub-page py-20 lg:py-24">
       <div className="container-page">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-ah-muted-text">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pub-muted">
               THE PEOPLE BEHIND THE CODE
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-ah-midnight sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-pub-fg sm:text-4xl">
               Meet our team.
             </h2>
           </div>
           <Link
             href="/team"
-            className={`group/link rounded-md text-sm font-semibold text-ah-midnight hover:text-cobalt ${FOCUS_RING}`}
+            className={`group/link rounded-md text-sm font-semibold text-pub-fg hover:text-pub-accent ${FOCUS_RING}`}
           >
             View Full Team{" "}
             <span aria-hidden="true" className={ARROW}>
@@ -75,7 +75,7 @@ export function TeamPreviewSection({ members }: { members: TeamMember[] }) {
         </div>
 
         {activeMembers.length === 0 ? (
-          <p className="mt-12 rounded-xl border border-dashed border-ah-frost/50 p-10 text-center text-ah-marine">
+          <p className="mt-12 rounded-xl border border-dashed border-pub-line p-10 text-center text-pub-fg-2">
             Team profiles will appear here soon.
           </p>
         ) : (
@@ -86,13 +86,13 @@ export function TeamPreviewSection({ members }: { members: TeamMember[] }) {
           >
             {activeMembers.map((member, index) => (
               <StaggerItem as="li" key={member.id} className="flex">
-                <article className="group flex w-full flex-col rounded-2xl border border-ah-frost/50 bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-ah-muted/60 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <article className="group flex w-full flex-col rounded-2xl border border-pub-line bg-pub-card p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-pub-line-hover hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <Avatar member={member} index={index} />
-                  <h3 className="mt-4 font-semibold text-ah-midnight">
+                  <h3 className="mt-4 font-semibold text-pub-fg">
                     {member.full_name}
                   </h3>
-                  <p className="text-sm font-medium text-ah-marine">{member.role}</p>
-                  <p className="mt-3 line-clamp-3 text-sm text-ah-marine">
+                  <p className="text-sm font-medium text-pub-fg-2">{member.role}</p>
+                  <p className="mt-3 line-clamp-3 text-sm text-pub-fg-2">
                     {member.short_bio}
                   </p>
                   {member.skills.length > 0 && (
@@ -101,7 +101,7 @@ export function TeamPreviewSection({ members }: { members: TeamMember[] }) {
                         <li key={skill}>
                           <Badge
                             variant="outline"
-                            className="border-ah-frost/50 font-mono text-xs text-ah-marine"
+                            className="border-pub-line font-mono text-xs text-pub-fg-2"
                           >
                             {skill}
                           </Badge>
@@ -111,7 +111,7 @@ export function TeamPreviewSection({ members }: { members: TeamMember[] }) {
                   )}
                   <Link
                     href={`/team/${member.slug}`}
-                    className={`group/link mt-auto inline-block self-start rounded-md pt-5 text-sm font-semibold text-ah-midnight hover:text-cobalt ${FOCUS_RING}`}
+                    className={`group/link mt-auto inline-block self-start rounded-md pt-5 text-sm font-semibold text-pub-fg hover:text-pub-accent ${FOCUS_RING}`}
                   >
                     View Profile{" "}
                     <span aria-hidden="true" className={ARROW}>
