@@ -1,14 +1,19 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import type { Project } from "@/types/models";
 import { cn } from "@/lib/utils";
-import { ProjectIllustration } from "./ProjectIllustration";
+import { AnimatedProjectPreview } from "./AnimatedProjectPreview";
 
 export type CarouselProject = Pick<
   Project,
@@ -59,6 +64,8 @@ export function ProjectsCarousel({
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const reduceMotion = useReducedMotion() ?? false;
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef);
 
   const total = projects.length;
   if (total === 0) return null;
@@ -90,6 +97,7 @@ export function ProjectsCarousel({
 
   return (
     <div
+      ref={rootRef}
       role="region"
       aria-roledescription="carousel"
       aria-label="Featured projects"
@@ -119,18 +127,19 @@ export function ProjectsCarousel({
                 className="object-cover"
               />
             ) : (
-              <>
-                <ProjectIllustration
-                  category={project.category}
-                  className="absolute inset-0 size-full"
-                />
+              <div className="relative flex h-full min-h-[240px] items-center justify-center p-6 pt-12 sm:p-8 sm:pt-12 md:min-h-[320px]">
                 <span
                   aria-hidden="true"
                   className="absolute left-3 top-3 rounded border border-slate-600 bg-[#0B1120]/80 px-2 py-0.5 font-mono text-xs text-slate-300"
                 >
                   {project.category}
                 </span>
-              </>
+                <AnimatedProjectPreview
+                  category={project.category}
+                  title={project.title}
+                  active={inView}
+                />
+              </div>
             )}
           </div>
 

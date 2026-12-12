@@ -52,6 +52,12 @@ export async function apiFetch<T>(
   const { timeoutMs = DEFAULT_TIMEOUT_MS, headers, ...init } = options;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const callerSignal = init.signal ?? undefined;
+  const onCallerAbort = () => controller.abort();
+  if (callerSignal) {
+    if (callerSignal.aborted) controller.abort();
+    else callerSignal.addEventListener("abort", onCallerAbort, { once: true });
+  }
   const url = `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
 
   try {
@@ -79,6 +85,7 @@ export async function apiFetch<T>(
     );
   } finally {
     clearTimeout(timer);
+    callerSignal?.removeEventListener("abort", onCallerAbort);
   }
 }
 
@@ -88,6 +95,24 @@ export async function apiFetch<T>(
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function waitAbortable(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
 }
 
 function publishedOnly(projects: Project[]): Project[] {
@@ -160,14 +185,18 @@ export async function submitContactInquiry(payload: ContactPayload): Promise<Con
   });
 }
 
-export async function sendChatMessage(payload: ChatRequest): Promise<ChatResponse> {
+export async function sendChatMessage(
+  payload: ChatRequest,
+  options: { signal?: AbortSignal } = {},
+): Promise<ChatResponse> {
   if (USE_MOCK_DATA) {
-    await wait(600);
+    await waitAbortable(600, options.signal);
     return buildMockChatReply(payload.message);
   }
   return apiFetch<ChatResponse>("/api/chat/", {
     method: "POST",
     body: JSON.stringify(payload),
+    signal: options.signal,
   });
 }
 

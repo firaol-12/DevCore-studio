@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { HERO_CONTENT } from "@/config/site";
 import { Button } from "@/components/ui/button";
+import { HeroEngineeringShowcase } from "./HeroEngineeringShowcase";
 import { HeroEntrance, HeroEntranceItem } from "./HeroEntrance";
 
 // The hero headline is design copy split into two lines for two-tone styling.
@@ -91,6 +92,10 @@ export function HeroSection() {
             </ul>
           </HeroEntranceItem>
         </HeroEntrance>
+
+        <div className="mt-12 mx-auto max-w-5xl text-left">
+          <HeroEngineeringShowcase />
+        </div>
       </div>
     </section>
   );
