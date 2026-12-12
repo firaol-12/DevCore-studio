@@ -10,6 +10,7 @@ import {
   Globe,
   Palette,
   Server,
+  ShieldCheck,
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
@@ -25,6 +26,7 @@ const ICONS: Record<ServiceItem["icon"], LucideIcon> = {
   smartphone: Smartphone,
   bot: Bot,
   palette: Palette,
+  shield: ShieldCheck,
 };
 
 const focusRing =
@@ -85,7 +87,7 @@ function ServiceDetail({
       </ul>
 
       <h3 className="mt-8 text-sm font-semibold uppercase tracking-wide text-[#0F172A]">
-        Technologies &amp; Tools
+        Technologies &amp; Practices
       </h3>
       <ul className="mt-3 flex flex-wrap gap-2">
         {service.technologies.map((tech) => (
@@ -107,13 +109,16 @@ function ServiceDetail({
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Button
           asChild
-          className="h-10 bg-[#1D4ED8] px-5 text-white hover:bg-[#1E40AF]"
+          className="h-12 w-full rounded-full bg-[#1D4ED8] px-7 font-semibold text-white outline-none transition-colors hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 sm:w-auto"
         >
           <Link href={`/contact?service=${service.slug}`}>
             Inquire About This Service
           </Link>
         </Button>
-        <Button asChild variant="outline" className="h-10 px-5">
+        <Button
+          asChild
+          className="h-12 w-full rounded-full border border-slate-300 bg-white px-7 font-semibold text-slate-900 outline-none transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 sm:w-auto"
+        >
           <Link href="/projects">View Our Projects</Link>
         </Button>
       </div>

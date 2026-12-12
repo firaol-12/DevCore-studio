@@ -1,9 +1,14 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { useInView } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 
 import type { Project } from "@/types/models";
+import { AnimatedProjectPreview } from "@/components/public/home/AnimatedProjectPreview";
 import { ProgressBar } from "./ProgressBar";
-import { ProjectMedia } from "./ProjectMedia";
 import { ProjectStatusBadge } from "./ProjectStatusBadge";
 import { getTechOverflow } from "./project-utils";
 
@@ -26,15 +31,64 @@ function GithubMark({ className }: { className?: string }) {
   );
 }
 
+/** Hostname of the live demo URL (http/https only), else a devcore.studio path. */
+function previewLabel(project: Pick<Project, "slug" | "live_demo_url">): string {
+  if (project.live_demo_url) {
+    try {
+      const url = new URL(project.live_demo_url);
+      if (url.protocol === "http:" || url.protocol === "https:") {
+        return url.hostname.replace(/^www\./, "");
+      }
+    } catch {
+      // Not a valid URL; use the fallback below.
+    }
+  }
+  return `devcore.studio/${project.slug}`;
+}
+
+const HOVER_SCALE =
+  "transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100";
+
 export function ProjectCard({ project }: { project: Project }) {
   const { visible, overflow } = getTechOverflow(project.technologies, MAX_TECH);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(frameRef, { margin: "0px 0px -10% 0px" });
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-colors hover:border-slate-300">
-      <ProjectMedia
-        project={project}
-        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-      />
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <div
+        ref={frameRef}
+        className="relative aspect-[16/10] overflow-hidden bg-[#0B1120]"
+      >
+        {project.thumbnail_url ? (
+          <div className={`absolute inset-0 ${HOVER_SCALE}`}>
+            <Image
+              src={project.thumbnail_url}
+              alt={project.title}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <div
+            className={`absolute inset-0 flex items-center justify-center p-5 pt-10 ${HOVER_SCALE}`}
+          >
+            <AnimatedProjectPreview
+              category={project.category}
+              title={project.title}
+              urlLabel={previewLabel(project)}
+              active={inView}
+            />
+          </div>
+        )}
+        <span
+          aria-hidden="true"
+          className="absolute left-3 top-3 z-10 rounded-full bg-[#0B1120]/80 px-2.5 py-0.5 font-mono text-[11px] text-slate-200"
+        >
+          {project.category}
+        </span>
+      </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">

@@ -22,7 +22,7 @@ export function MemberProfileHeader({ member }: { member: TeamMember }) {
         </Link>
 
         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-          <MemberAvatar member={member} size="xl" index={0} />
+          <MemberAvatar member={member} size="xl" index={0} seed={member.id} />
           <div className="min-w-0">
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
               {member.full_name}

@@ -4,13 +4,15 @@ import {
   Globe,
   Palette,
   Server,
+  ShieldCheck,
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
 
 import { SERVICES_LIST } from "@/config/site";
 import type { ServiceItem } from "@/types/models";
-import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { StaggerGroup, StaggerItem } from "./motion";
 
 const ICONS: Record<ServiceItem["icon"], LucideIcon> = {
   globe: Globe,
@@ -18,49 +20,63 @@ const ICONS: Record<ServiceItem["icon"], LucideIcon> = {
   smartphone: Smartphone,
   bot: Bot,
   palette: Palette,
+  shield: ShieldCheck,
 };
 
 const focusRing =
   "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
 
 export function ServicesPreview() {
+  const count = SERVICES_LIST.length;
+
   return (
-    <section className="bg-white py-20" aria-labelledby="services-preview-heading">
+    <section
+      className="bg-white py-20 lg:py-24"
+      aria-labelledby="services-preview-heading"
+    >
       <div className="container-page">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#1D4ED8] sm:text-sm">
-              What We Do
-            </p>
-            <h2
-              id="services-preview-heading"
-              className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
-            >
-              Services built for real products
-            </h2>
-            <p className="mt-3 text-slate-600">
-              From interface to API to AI features, we cover the full path from
-              idea to production.
-            </p>
-          </div>
-          <Link
-            href="/services"
-            className={`shrink-0 rounded-md font-semibold text-[#1D4ED8] hover:underline ${focusRing}`}
+        <div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+            WHAT WE OFFER
+          </p>
+          <h2
+            id="services-preview-heading"
+            className="mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl"
           >
-            Explore All Services →
-          </Link>
+            <span className="block text-slate-900">Full-cycle engineering</span>
+            <span className="block text-[#1D4ED8]">
+              from first commit to production.
+            </span>
+          </h2>
         </div>
 
-        <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {SERVICES_LIST.map((service) => {
+        <StaggerGroup
+          as="ul"
+          stagger={0.08}
+          className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6"
+        >
+          {SERVICES_LIST.map((service, index) => {
             const Icon = ICONS[service.icon];
+            const lgSpan =
+              count === 5 && index >= 3 ? "lg:col-span-3" : "lg:col-span-2";
+            const orphan = count % 2 === 1 && index === count - 1;
+            const spanClass = orphan ? `md:col-span-2 ${lgSpan}` : lgSpan;
             return (
-              <li key={service.slug} className="flex">
-                <article className="flex w-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300">
-                  <div className="flex size-11 items-center justify-center rounded-lg bg-slate-100 text-[#1D4ED8]">
-                    <Icon className="size-5" aria-hidden="true" />
+              <StaggerItem
+                as="li"
+                key={service.slug}
+                className={`flex ${spanClass}`}
+              >
+                <article className="group flex w-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/40 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <div className="flex items-start justify-between">
+                    <span className="font-mono text-sm font-bold text-[#1D4ED8]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="flex size-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </div>
                   </div>
-                  <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                  <h3 className="mt-6 text-lg font-semibold text-slate-900">
                     {service.title}
                   </h3>
                   <p className="mt-2 text-sm text-slate-600">
@@ -71,10 +87,11 @@ export function ServicesPreview() {
                     aria-label="Technologies"
                   >
                     {service.technologies.slice(0, 3).map((tech) => (
-                      <li key={tech}>
-                        <Badge variant="outline" className="font-mono text-xs">
-                          {tech}
-                        </Badge>
+                      <li
+                        key={tech}
+                        className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-xs text-slate-700"
+                      >
+                        {tech}
                       </li>
                     ))}
                   </ul>
@@ -82,13 +99,29 @@ export function ServicesPreview() {
                     href={`/services?service=${service.slug}`}
                     className={`mt-auto inline-block self-start rounded-md pt-6 text-sm font-semibold text-[#1D4ED8] hover:underline ${focusRing}`}
                   >
-                    Learn more →
+                    Learn more
+                    <span className="sr-only"> about {service.title}</span>{" "}
+                    <span
+                      aria-hidden="true"
+                      className="inline-block transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none"
+                    >
+                      →
+                    </span>
                   </Link>
                 </article>
-              </li>
+              </StaggerItem>
             );
           })}
-        </ul>
+        </StaggerGroup>
+
+        <div className="mt-12 flex justify-center">
+          <Button
+            asChild
+            className={`h-12 rounded-full bg-[#1D4ED8] px-7 font-semibold text-white hover:bg-[#1E40AF] ${focusRing}`}
+          >
+            <Link href="/services">View All Services</Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

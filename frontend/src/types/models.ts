@@ -42,6 +42,8 @@ export interface TeamMember {
   github_url: string | null;
   linkedin_url: string | null;
   portfolio_url: string | null;
+  telegram_url?: string | null;
+  social_links?: { label: string; url: string }[];
   is_active: boolean;
 }
 
@@ -110,5 +112,5 @@ export interface ServiceItem {
   deliverables: string[];
   technologies: string[];
   ideal_for: string;
-  icon: "globe" | "server" | "smartphone" | "bot" | "palette";
+  icon: "globe" | "server" | "smartphone" | "bot" | "palette" | "shield";
 }

@@ -4,7 +4,7 @@ import { ABOUT_CONTENT } from "@/config/site";
 import { FadeUp } from "@/components/public/home/FadeUp";
 
 export function AboutHeader() {
-  const { intro } = ABOUT_CONTENT;
+  const { intro, headline } = ABOUT_CONTENT;
 
   return (
     <section className="border-b border-slate-200 bg-slate-50 py-14 lg:py-20">
@@ -33,7 +33,8 @@ export function AboutHeader() {
             About Us
           </span>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            A small team of engineers building real products, together.
+            <span className="block text-slate-900">{headline.lead}</span>
+            <span className="block text-[#1D4ED8]">{headline.accent}</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-slate-600">{intro}</p>
         </FadeUp>

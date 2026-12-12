@@ -14,8 +14,7 @@ export function ValuesSection() {
           How We Work &amp; What We Value
         </h2>
         <p className="mt-3 max-w-2xl text-slate-600">
-          These principles shape how we plan, build, and collaborate on every
-          project.
+          {ABOUT_CONTENT.valuesIntro}
         </p>
 
         <ol className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

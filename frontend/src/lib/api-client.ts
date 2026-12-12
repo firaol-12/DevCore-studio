@@ -52,6 +52,12 @@ export async function apiFetch<T>(
   const { timeoutMs = DEFAULT_TIMEOUT_MS, headers, ...init } = options;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const callerSignal = init.signal ?? undefined;
+  const onCallerAbort = () => controller.abort();
+  if (callerSignal) {
+    if (callerSignal.aborted) controller.abort();
+    else callerSignal.addEventListener("abort", onCallerAbort, { once: true });
+  }
   const url = `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`;
 
   try {
@@ -79,6 +85,7 @@ export async function apiFetch<T>(
     );
   } finally {
     clearTimeout(timer);
+    callerSignal?.removeEventListener("abort", onCallerAbort);
   }
 }
 
@@ -88,6 +95,24 @@ export async function apiFetch<T>(
 
 function wait(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function waitAbortable(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Aborted", "AbortError"));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
 }
 
 function publishedOnly(projects: Project[]): Project[] {
@@ -160,14 +185,18 @@ export async function submitContactInquiry(payload: ContactPayload): Promise<Con
   });
 }
 
-export async function sendChatMessage(payload: ChatRequest): Promise<ChatResponse> {
+export async function sendChatMessage(
+  payload: ChatRequest,
+  options: { signal?: AbortSignal } = {},
+): Promise<ChatResponse> {
   if (USE_MOCK_DATA) {
-    await wait(600);
+    await waitAbortable(600, options.signal);
     return buildMockChatReply(payload.message);
   }
   return apiFetch<ChatResponse>("/api/chat/", {
     method: "POST",
     body: JSON.stringify(payload),
+    signal: options.signal,
   });
 }
 
@@ -201,21 +230,30 @@ function replyService(text: string): ChatResponse | null {
     (s) => text.includes(s.slug.replace(/-/g, " ")) || text.includes(s.title.toLowerCase()),
   ) ?? matchServiceByKeyword(text);
   if (!service) return null;
+  const path = `/services?service=${service.slug}`;
   return {
-    reply: `${service.title}: ${service.full_description}\nDeliverables: ${service.deliverables.join(", ")}.\nTechnologies: ${service.technologies.join(", ")}.\nIdeal for: ${service.ideal_for}`,
-    sources: ["/services"],
+    reply: `${service.title}: ${service.full_description}\nDeliverables: ${service.deliverables.join(", ")}.\nTechnologies: ${service.technologies.join(", ")}.\nIdeal for: ${service.ideal_for}\nLearn more: ${path}`,
+    sources: [path],
   };
 }
 
+// Checked in priority order so specific topics win over broad ones
+// (e.g. "web app security" is a security question, not a web question).
+const SERVICE_KEYWORDS: ReadonlyArray<readonly [string, RegExp]> = [
+  ["cybersecurity", /\b(security|cybersecurity|cyber|owasp|auth|authentication|authorization|rbac|vulnerability|vulnerabilities|penetration|pentest|hardening)\b/],
+  ["mobile-development", /\b(flutter|dart|mobile|android|ios|app store|play store)\b/],
+  ["ai-integration", /\b(ai|ml|machine learning|chatbot|chatbots|llm|llms|model|models)\b/],
+  ["ui-ux-design", /\b(ui|ux|design|figma|prototype|prototyping|wireframe|wireframes)\b/],
+  ["web-development", /\b(web|website|websites|web app|web apps|frontend|backend|django|api|apis|rest|database|databases|postgres|postgresql|next\.js|nextjs)\b/],
+];
+
 function matchServiceByKeyword(text: string) {
-  const keywords: Record<string, RegExp> = {
-    "web-development": /\b(web|website|websites)\b/,
-    "backend-api": /\b(backend|api|apis)\b/,
-    "mobile-development": /\b(mobile|android|ios|app|apps)\b/,
-    "ai-integration": /\b(ai|chatbot|chatbots|llm)\b/,
-    "ui-ux-design": /\b(ui|ux|design|prototype|prototyping)\b/,
-  };
-  return SERVICES_LIST.find((s) => keywords[s.slug]?.test(text));
+  for (const [slug, pattern] of SERVICE_KEYWORDS) {
+    if (!pattern.test(text)) continue;
+    const service = SERVICES_LIST.find((s) => s.slug === slug);
+    if (service) return service;
+  }
+  return undefined;
 }
 
 function replyProjects(): ChatResponse {
@@ -292,11 +330,11 @@ function buildMockChatReply(message: string): ChatResponse {
   if (hasAny(text, [/\b(project|projects|portfolio|product|products|work)\b/])) {
     return replyProjects();
   }
+  const service = replyService(text);
+  if (service) return service;
   if (hasAny(text, [/\b(service|services|offer|offers|do you do|what do you do)\b/])) {
     return replyServices();
   }
-  const service = replyService(text);
-  if (service) return service;
   if (hasAny(text, [/^(hi|hello|hey|greetings|good (morning|afternoon|evening))\b/])) {
     return replyGreeting();
   }

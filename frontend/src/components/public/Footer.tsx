@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { Lock } from "lucide-react";
 
 import {
-  ABOUT_CONTENT,
   PUBLIC_NAV_ITEMS,
   SERVICES_LIST,
   SITE_INFO,
@@ -10,7 +10,10 @@ import {
 const linkClass =
   "text-slate-300 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 rounded-sm";
 
-const headingClass = "text-sm font-semibold uppercase tracking-wider text-white";
+const headingClass = "text-sm font-semibold text-white";
+
+const iconLinkClass =
+  "inline-flex size-11 items-center justify-center rounded-full text-slate-700 transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]";
 
 function GitHubIcon() {
   return (
@@ -38,104 +41,138 @@ export default function Footer() {
   const companyLinks = PUBLIC_NAV_ITEMS.filter((i) => i.href !== "/services");
 
   return (
-    <footer className="bg-[#0B1120] text-slate-300 border-t border-slate-800">
-      <div className="container-page py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
-            >
-              <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
-                <rect width="32" height="32" rx="7" fill="#1D4ED8" />
-                <path
-                  d="M10 9h6a7 7 0 0 1 0 14h-6V9Zm4 4v6h2a3 3 0 0 0 0-6h-2Z"
-                  fill="#fff"
-                  fillRule="evenodd"
-                />
-              </svg>
-              <span className="text-lg font-semibold text-white">{name}</span>
-            </Link>
-            <p className="mt-4 text-sm text-slate-300">{tagline}</p>
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
-              {ABOUT_CONTENT.guidingPrinciple}
-            </p>
-          </div>
+    <footer>
+      <div className="bg-[#0B1120] text-slate-300">
+        <div className="container-page pt-16">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+          >
+            <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#1D4ED8" />
+              <path
+                d="M10 9h6a7 7 0 0 1 0 14h-6V9Zm4 4v6h2a3 3 0 0 0 0-6h-2Z"
+                fill="#fff"
+                fillRule="evenodd"
+              />
+            </svg>
+            <span className="text-lg font-semibold text-white">{name}</span>
+          </Link>
+          <p className="mt-3 text-sm text-slate-300">{tagline}</p>
 
-          <nav aria-label="Company">
-            <h2 className={headingClass}>Company</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {companyLinks.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
-                    {item.label}
-                  </Link>
+          <div className="mt-10 grid grid-cols-2 gap-10 lg:grid-cols-4">
+            <nav aria-label="Company">
+              <h2 className={headingClass}>Company</h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {companyLinks.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Services">
+              <h2 className={headingClass}>Services</h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {SERVICES_LIST.map((service) => (
+                  <li key={service.slug}>
+                    <Link
+                      href={`/services?service=${service.slug}`}
+                      className={linkClass}
+                    >
+                      {service.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Connect">
+              <h2 className={headingClass}>Connect</h2>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                <li>
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className={`${linkClass} break-all`}
+                  >
+                    {contactEmail}
+                  </a>
                 </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Services">
-            <h2 className={headingClass}>Services</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {SERVICES_LIST.map((service) => (
-                <li key={service.slug}>
-                  <Link
-                    href={`/services?service=${service.slug}`}
+                <li className="text-slate-400">{location}</li>
+                <li>
+                  <a
+                    href={social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={linkClass}
                   >
-                    {service.title}
-                  </Link>
+                    GitHub
+                  </a>
                 </li>
-              ))}
-            </ul>
-          </nav>
+                <li>
+                  <a
+                    href={social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              </ul>
+            </nav>
 
-          <div>
-            <h2 className={headingClass}>Connect</h2>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a href={`mailto:${contactEmail}`} className={linkClass}>
-                  {contactEmail}
-                </a>
-              </li>
-              <li className="text-slate-400">{location}</li>
-              <li className="flex items-center gap-4 pt-1">
-                <a
-                  href={social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${name} on GitHub`}
-                  className={linkClass}
-                >
-                  <GitHubIcon />
-                </a>
-                <a
-                  href={social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${name} on LinkedIn`}
-                  className={linkClass}
-                >
-                  <LinkedInIcon />
-                </a>
-              </li>
-              <li className="pt-2">
-                <Link
-                  href="/login"
-                  className="text-xs text-slate-400 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 rounded-sm"
-                >
-                  Admin / Team Portal
-                </Link>
-              </li>
-            </ul>
+            <nav aria-label="Team Portal">
+              <h2 className={headingClass}>Team Portal</h2>
+              <p className="mt-4 text-sm text-slate-400">
+                For {name} team members.
+              </p>
+              <Link
+                href="/login"
+                className={`${linkClass} mt-3 inline-flex items-center gap-1.5 text-sm`}
+              >
+                <Lock className="size-3.5" aria-hidden="true" />
+                Admin / Team Portal
+              </Link>
+            </nav>
+          </div>
+
+          <div aria-hidden="true" className="mt-14 select-none overflow-hidden">
+            <p className="translate-y-[18%] whitespace-nowrap text-5xl font-extrabold leading-none tracking-tighter text-white/10 sm:text-7xl lg:text-[7rem]">
+              {name.toUpperCase()}
+            </p>
           </div>
         </div>
+      </div>
 
-        <div className="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div className="border-t border-slate-200 bg-white py-4 text-slate-600">
+        <div className="container-page flex flex-col items-center justify-between gap-4 pb-16 text-xs sm:flex-row sm:pb-4 sm:pr-28">
           <p>
             © <CurrentYear /> {name}. All rights reserved.
           </p>
+          <div className="flex items-center gap-2">
+            <a
+              href={social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} on GitHub`}
+              className={iconLinkClass}
+            >
+              <GitHubIcon />
+            </a>
+            <a
+              href={social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} on LinkedIn`}
+              className={iconLinkClass}
+            >
+              <LinkedInIcon />
+            </a>
+          </div>
           <p>Built with Next.js &amp; Django DRF</p>
         </div>
       </div>

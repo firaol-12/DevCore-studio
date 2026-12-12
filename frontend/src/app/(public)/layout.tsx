@@ -1,6 +1,8 @@
 import type React from "react";
 import { Navbar } from "@/components/public/Navbar";
 import Footer from "@/components/public/Footer";
+import { ChatbotProvider } from "@/components/chatbot/ChatbotContext";
+import { AskAiDrawer } from "@/components/chatbot/AskAiDrawer";
 
 export default function PublicLayout({
   children,
@@ -8,11 +10,13 @@ export default function PublicLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-slate-900">
-      <Navbar />
-      <main className="flex-1">{children}</main>
-      <Footer />
-      {/* Part 10: Mount <ChatbotWidget /> here */}
-    </div>
+    <ChatbotProvider>
+      <div className="flex min-h-screen flex-col bg-white text-slate-900">
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <AskAiDrawer />
+      </div>
+    </ChatbotProvider>
   );
 }

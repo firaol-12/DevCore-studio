@@ -42,10 +42,13 @@ export default function ContactPage() {
             Contact Us
           </span>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Let&apos;s Build Something Together
+            <span className="block text-[#0B1120]">Let&apos;s build</span>
+            <span className="block text-[#1D4ED8]">something together.</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-slate-600">
-            Tell us about your project or question and we will get back to you.
+            Share what you&apos;re planning—whether it&apos;s a web platform,
+            Flutter mobile app, AI integration, or security review—and our team
+            will respond with clear next steps.
           </p>
         </div>
       </section>
@@ -58,7 +61,8 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7">
             <h2 className="text-xl font-bold text-slate-900">Send us a message</h2>
             <p className="mb-6 mt-2 text-slate-600">
-              Fill in the form and we will respond to your inquiry.
+              Tell us about your scope, timeline, or goals and we&apos;ll follow
+              up within 1–2 business days.
             </p>
             <Suspense fallback={<ContactFormSkeleton />}>
               <ContactForm />

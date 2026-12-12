@@ -1,15 +1,15 @@
-import { Globe } from "lucide-react";
+import { ExternalLink, Globe, Send } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { TeamMember } from "@/types/models";
+import { getMemberLinks, type MemberLinkKind } from "./social-links";
 
 const ICON_LINK_CLASS =
   "inline-flex size-11 items-center justify-center rounded-md text-slate-600 outline-none transition-colors hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
 
 const BUTTON_CLASS =
-  "min-h-11 border-slate-300 text-slate-900 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+  "inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-900 outline-none transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
 
 function GithubMark({ className }: { className?: string }) {
   return (
@@ -39,6 +39,21 @@ function LinkedinMark({ className }: { className?: string }) {
   );
 }
 
+function iconFor(kind: MemberLinkKind, className: string): ReactNode {
+  switch (kind) {
+    case "github":
+      return <GithubMark className={className} />;
+    case "linkedin":
+      return <LinkedinMark className={className} />;
+    case "telegram":
+      return <Send className={className} aria-hidden="true" />;
+    case "portfolio":
+      return <Globe className={className} aria-hidden="true" />;
+    default:
+      return <ExternalLink className={className} aria-hidden="true" />;
+  }
+}
+
 export function MemberSocialLinks({
   member,
   variant = "icons",
@@ -46,79 +61,42 @@ export function MemberSocialLinks({
 }: {
   member: Pick<
     TeamMember,
-    "full_name" | "github_url" | "linkedin_url" | "portfolio_url"
+    | "full_name"
+    | "github_url"
+    | "linkedin_url"
+    | "portfolio_url"
+    | "telegram_url"
+    | "social_links"
   >;
   variant?: "icons" | "buttons";
   className?: string;
 }) {
-  const links: { key: string; label: string; href: string; icon: ReactNode }[] =
-    [];
-  const iconCls = variant === "icons" ? "size-5" : "size-4";
-
-  if (member.github_url) {
-    links.push({
-      key: "github",
-      label: "GitHub",
-      href: member.github_url,
-      icon: <GithubMark className={iconCls} />,
-    });
-  }
-  if (member.linkedin_url) {
-    links.push({
-      key: "linkedin",
-      label: "LinkedIn",
-      href: member.linkedin_url,
-      icon: <LinkedinMark className={iconCls} />,
-    });
-  }
-  if (member.portfolio_url) {
-    links.push({
-      key: "portfolio",
-      label: "Portfolio",
-      href: member.portfolio_url,
-      icon: <Globe className={iconCls} aria-hidden="true" />,
-    });
-  }
-
+  const links = getMemberLinks(member);
   if (links.length === 0) return null;
 
+  const iconCls = variant === "icons" ? "size-5" : "size-4 shrink-0";
+
   return (
-    <div className={cn("flex flex-wrap items-center gap-1", variant === "buttons" && "gap-2", className)}>
-      {links.map((link) => {
-        const ariaLabel = `${member.full_name} on ${link.label}`;
-        if (variant === "buttons") {
-          return (
-            <Button
-              key={link.key}
-              asChild
-              variant="outline"
-              className={BUTTON_CLASS}
-            >
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={ariaLabel}
-              >
-                {link.icon}
-                {link.label}
-              </a>
-            </Button>
-          );
-        }
-        return (
-          <a
-            key={link.key}
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={ariaLabel}
-            className={ICON_LINK_CLASS}
-          >
-            {link.icon}
-          </a>
-        );
-      })}
+    <div
+      className={cn(
+        "flex flex-wrap items-center",
+        variant === "buttons" ? "gap-2" : "gap-1",
+        className,
+      )}
+    >
+      {links.map((link) => (
+        <a
+          key={link.key}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${member.full_name} on ${link.label}`}
+          className={variant === "buttons" ? BUTTON_CLASS : ICON_LINK_CLASS}
+        >
+          {iconFor(link.kind, iconCls)}
+          {variant === "buttons" && <span>{link.label}</span>}
+        </a>
+      ))}
     </div>
   );
 }

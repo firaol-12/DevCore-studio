@@ -4,6 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Lock, Menu } from "lucide-react";
+import {
+  LayoutGroup,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 
 import { PUBLIC_NAV_ITEMS, SITE_INFO } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -43,6 +50,13 @@ export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const reduced = useReducedMotion() ?? false;
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -56,7 +70,7 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full border-b border-slate-200 bg-white/90 backdrop-blur-md transition-all duration-200",
+        "sticky top-0 z-40 w-full border-b border-slate-200 bg-white/90 backdrop-blur-md transition-shadow duration-200",
         scrolled && "shadow-sm",
       )}
     >
@@ -71,32 +85,43 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:flex lg:items-center lg:gap-1">
-          {PUBLIC_NAV_ITEMS.map((item) => {
-            const active = isActivePath(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "relative rounded-md px-3 py-2 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
-                  active
-                    ? "font-semibold text-[#1D4ED8]"
-                    : "text-slate-600 hover:text-slate-900",
-                )}
-              >
-                {item.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-[13px] h-0.5 bg-[#1D4ED8]"
-                  />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+        <LayoutGroup id="navbar">
+          <nav
+            aria-label="Primary"
+            className="hidden h-full lg:flex lg:items-stretch lg:gap-1"
+          >
+            {PUBLIC_NAV_ITEMS.map((item) => {
+              const active = isActivePath(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative flex h-full items-center px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2",
+                    active
+                      ? "font-semibold text-[#1D4ED8]"
+                      : "text-slate-600 hover:text-slate-900",
+                  )}
+                >
+                  {item.label}
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-indicator"
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[#1D4ED8]"
+                      transition={
+                        reduced
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 32 }
+                      }
+                    />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+        </LayoutGroup>
 
         <div className="hidden items-center gap-3 lg:flex">
           <Link
@@ -108,7 +133,7 @@ export function Navbar() {
           </Link>
           <Button
             asChild
-            className="h-9 bg-[#1D4ED8] px-4 text-white hover:bg-[#1E40AF]"
+            className="h-9 rounded-full bg-[#1D4ED8] px-5 font-semibold text-white hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
           >
             <Link href="/contact">Start a Project</Link>
           </Button>
@@ -126,7 +151,10 @@ export function Navbar() {
                 <Menu className="size-5" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[85%] max-w-sm bg-white">
+            <SheetContent
+              side="right"
+              className="w-[85%] max-w-sm border-slate-200 bg-white text-slate-900 backdrop-blur-none"
+            >
               <SheetHeader className="border-b border-slate-200 pr-14">
                 <SheetTitle className="text-slate-900">
                   {SITE_INFO.name}
@@ -151,7 +179,7 @@ export function Navbar() {
                       className={cn(
                         "flex min-h-[44px] items-center rounded-md border-l-2 px-3 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#1D4ED8]",
                         active
-                          ? "border-[#1D4ED8] bg-slate-50 font-semibold text-[#1D4ED8]"
+                          ? "border-[#1D4ED8] bg-[#1D4ED8]/10 font-semibold text-[#1D4ED8]"
                           : "border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-900",
                       )}
                     >
@@ -165,7 +193,7 @@ export function Navbar() {
                 <Separator className="bg-slate-200" />
                 <Button
                   asChild
-                  className="h-11 w-full bg-[#1D4ED8] text-base text-white hover:bg-[#1E40AF]"
+                  className="h-11 w-full rounded-full bg-[#1D4ED8] text-base font-semibold text-white hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
                 >
                   <Link href="/contact" onClick={closeMenu}>
                     Start a Project
@@ -184,6 +212,11 @@ export function Navbar() {
           </Sheet>
         </div>
       </div>
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-[#1D4ED8]"
+        style={{ scaleX: reduced ? scrollYProgress : scaleX }}
+      />
     </header>
   );
 }

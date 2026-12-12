@@ -1,36 +1,27 @@
 import {
-  Code,
   Monitor,
   PenTool,
   Server,
+  ShieldCheck,
   Smartphone,
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
-import { ABOUT_CONTENT } from "@/config/site";
+import { ABOUT_CONTENT, type CapabilityIconKey } from "@/config/site";
 
-const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  Frontend: Monitor,
-  Backend: Server,
-  Mobile: Smartphone,
-  "AI & Automation": Sparkles,
-  Design: PenTool,
-};
-
-const FALLBACK_ICON: LucideIcon = Code;
-
-const CATEGORY_CONTEXT: Record<string, string> = {
-  Frontend: "Interfaces for the web, built with modern frameworks.",
-  Backend: "APIs and data layers that clients can build on.",
-  Mobile: "Mobile applications for iOS and Android.",
-  "AI & Automation": "AI features added where they solve a real problem.",
-  Design: "Design work from early sketches through to prototypes.",
+const ICONS: Record<CapabilityIconKey, LucideIcon> = {
+  monitor: Monitor,
+  server: Server,
+  smartphone: Smartphone,
+  sparkles: Sparkles,
+  shield: ShieldCheck,
+  "pen-tool": PenTool,
 };
 
 export function CapabilitiesMatrix() {
-  const { capabilities } = ABOUT_CONTENT;
+  const { capabilities, capabilitiesIntro } = ABOUT_CONTENT;
 
   return (
     <section className="bg-white py-16 lg:py-20">
@@ -40,39 +31,38 @@ export function CapabilitiesMatrix() {
             Technical Capabilities
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Our team covers the interface, the API, and the data behind it, so
-            a product can move from idea to deployment within one team.
+            {capabilitiesIntro}
           </p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {capabilities.map(({ category, items }) => {
-            const Icon = CATEGORY_ICONS[category] ?? FALLBACK_ICON;
-            const context = CATEGORY_CONTEXT[category];
+        <ul className="mt-10 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map(({ category, description, icon, items }) => {
+            const Icon = ICONS[icon];
 
             return (
               <li
                 key={category}
-                className="rounded-xl border border-slate-200 p-6 transition-colors hover:border-slate-300"
+                className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/35 hover:shadow-sm motion-reduce:transition-none motion-reduce:hover:translate-y-0"
               >
                 <span
                   aria-hidden="true"
-                  className="inline-flex size-9 items-center justify-center rounded-lg bg-slate-100 text-slate-700"
+                  className="inline-flex size-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]"
                 >
                   <Icon className="size-5" />
                 </span>
                 <h3 className="mt-4 text-lg font-semibold text-slate-900">
                   {category}
                 </h3>
-                {context ? (
-                  <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                    {context}
-                  </p>
-                ) : null}
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                  {description}
+                </p>
+                <ul className="mt-auto flex flex-wrap gap-2 pt-5">
                   {items.map((item) => (
                     <li key={item}>
-                      <Badge variant="outline" className="font-mono text-xs">
+                      <Badge
+                        variant="outline"
+                        className="rounded-full font-mono text-xs"
+                      >
                         {item}
                       </Badge>
                     </li>

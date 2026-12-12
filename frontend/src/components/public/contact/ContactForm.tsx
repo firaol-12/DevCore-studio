@@ -307,7 +307,7 @@ export function ContactForm() {
           <Button
             type="submit"
             aria-busy={submitting}
-            className="h-11 w-full bg-[#1D4ED8] px-6 text-white hover:bg-[#1E40AF] sm:w-auto"
+            className="h-12 w-full rounded-full bg-[#1D4ED8] px-7 font-semibold text-white hover:bg-[#1E40AF] sm:w-auto"
           >
             {submitting ? (
               <>

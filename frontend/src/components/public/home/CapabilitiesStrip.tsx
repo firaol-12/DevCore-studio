@@ -1,65 +1,74 @@
-import { Globe, Server, Smartphone, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { Blocks, Code, Layers, ShieldCheck, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-interface Capability {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-}
+import { HERO_CONTENT } from "@/config/site";
+import { Button } from "@/components/ui/button";
+import { StaggerGroup, StaggerItem } from "./motion";
 
-const CAPABILITIES: readonly Capability[] = [
-  {
-    title: "Full-Stack Web",
-    description:
-      "Responsive web applications built with Next.js, React, and TypeScript.",
-    icon: Globe,
-  },
-  {
-    title: "Backend & APIs",
-    description:
-      "Secure, documented REST APIs and data layers with Django and PostgreSQL.",
-    icon: Server,
-  },
-  {
-    title: "Mobile Apps",
-    description:
-      "Cross-platform apps for Android and iOS using React Native or Flutter.",
-    icon: Smartphone,
-  },
-  {
-    title: "AI Integration",
-    description:
-      "Practical LLM features and chat assistants, with sensible limits and fallbacks.",
-    icon: Sparkles,
-  },
+const PILLAR_ICONS: readonly LucideIcon[] = [
+  Blocks,
+  Layers,
+  Sparkles,
+  ShieldCheck,
 ];
 
 export function CapabilitiesStrip() {
   return (
     <section
       aria-labelledby="capabilities-heading"
-      className="border-y border-slate-200 bg-slate-50 py-10"
+      className="border-y border-slate-200 bg-[#F8FAFC] py-20 lg:py-24"
     >
       <div className="container-page">
-        <h2 id="capabilities-heading" className="sr-only">
-          What we build
-        </h2>
-        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {CAPABILITIES.map(({ title, description, icon: Icon }) => (
-            <li key={title} className="flex items-start gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white">
-                <Icon
-                  className="size-5 text-[#1D4ED8]"
-                  aria-hidden="true"
-                />
-              </span>
-              <div>
-                <h3 className="font-semibold text-slate-900">{title}</h3>
-                <p className="mt-1 text-sm text-slate-600">{description}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+              Engineering from day one
+            </p>
+            <h2
+              id="capabilities-heading"
+              className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl"
+            >
+              <span className="block text-slate-900">Why teams trust</span>
+              <span className="block text-[#1D4ED8]">our craft.</span>
+            </h2>
+            <Button
+              asChild
+              variant="outline"
+              className="mt-6 h-11 rounded-full border border-slate-300 bg-white px-6 font-semibold text-slate-900 transition-colors hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            >
+              <Link href="/about">About Us</Link>
+            </Button>
+          </div>
+          <div className="lg:col-span-6">
+            <p className="text-lg text-slate-600">
+              We plan before we build, keep our code readable and tested, and
+              stay in close contact with clients through each milestone.
+            </p>
+          </div>
+        </div>
+
+        <StaggerGroup
+          as="ul"
+          stagger={0.08}
+          amount={0.2}
+          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {HERO_CONTENT.pillars.map(({ title, description }, index) => {
+            const Icon = PILLAR_ICONS[index] ?? Code;
+            return (
+              <StaggerItem as="li" key={title} className="flex">
+                <div className="group w-full rounded-2xl border border-slate-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/35 hover:shadow-sm motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <span className="grid size-11 place-items-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 font-semibold text-slate-900">{title}</h3>
+                  <p className="mt-2 text-sm text-slate-600">{description}</p>
+                </div>
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
       </div>
     </section>
   );
