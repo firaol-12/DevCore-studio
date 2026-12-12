@@ -212,19 +212,19 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "web-development",
     title: "Web Application Development",
     short_description:
-      "Responsive web applications with a Django REST API and PostgreSQL behind them.",
+      "Responsive web apps with a documented Django API and PostgreSQL behind them.",
     full_description:
-      "We build web applications from public websites to authenticated dashboards, including the backend. The front end is built with Next.js and TypeScript, and the API and database are built with Django REST Framework and PostgreSQL.",
+      "We build web applications from public websites to authenticated dashboards, including the backend. The front end runs on Next.js and TypeScript, backed by Django REST Framework and PostgreSQL.",
     deliverables: [
-      "Responsive front-end implementation",
-      "Django REST APIs with documentation",
-      "PostgreSQL schema design and migrations",
-      "Deployment-ready build",
+      "Responsive Next.js frontend",
+      "Documented Django REST APIs",
+      "Relational PostgreSQL schema & migrations",
+      "Production deployment & handover",
     ],
     technologies: [
       "Next.js",
+      "React",
       "TypeScript",
-      "Tailwind CSS",
       "Django REST Framework",
       "PostgreSQL",
     ],
@@ -236,16 +236,22 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "mobile-development",
     title: "Mobile Application Development (Flutter)",
     short_description:
-      "Android and iOS apps from a single Flutter codebase that connect to your API.",
+      "iOS and Android apps from a single Flutter codebase, synced to your API.",
     full_description:
-      "We build mobile applications in Flutter and Dart that run on both Android and iOS from one codebase. The apps connect to your backend over REST APIs and handle local data carefully.",
+      "We build Flutter and Dart apps that ship to iOS and Android from one codebase. They sync with your backend over REST and keep state predictable.",
     deliverables: [
-      "Flutter app for Android and iOS",
-      "REST API integration",
-      "Secure local data handling",
-      "Release build preparation",
+      "Single-codebase iOS & Android build",
+      "Clean state & offline-aware API integration",
+      "Responsive 60fps UI",
+      "Store-ready release packaging",
     ],
-    technologies: ["Flutter", "Dart", "REST APIs", "Firebase"],
+    technologies: [
+      "Flutter",
+      "Dart",
+      "iOS & Android",
+      "REST API Sync",
+      "State Management",
+    ],
     ideal_for:
       "Businesses that want a mobile companion to their web platform or a new mobile-first product.",
     icon: "smartphone",
@@ -254,16 +260,22 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "ai-integration",
     title: "AI & Machine Learning Integration",
     short_description:
-      "Add chat assistants and custom machine learning models to your product.",
+      "Domain-grounded AI assistants and custom ML workflows for your product.",
     full_description:
-      "We build LLM assistants that answer from your own company data, and train custom machine learning models with the data pipelines they need. We connect both to your backend with input checks, usage limits, and fallbacks.",
+      "We build assistants that answer from your own curated data, and ML workflows with the data pipelines they depend on. Both connect to your backend with input checks, guardrails, and fallbacks.",
     deliverables: [
-      "LLM assistant grounded in company data",
-      "Custom ML model training and evaluation",
-      "Data pipelines for training and inference",
-      "Backend integration with guardrails",
+      "Curated, domain-grounded AI assistants",
+      "Custom ML workflows & model integration",
+      "Backend API guardrails & fallbacks",
+      "Evaluation & latency tuning",
     ],
-    technologies: ["Python", "scikit-learn", "PyTorch", "LLM APIs", "Django"],
+    technologies: [
+      "Python",
+      "LLM Integration",
+      "Machine Learning",
+      "AI Assistants",
+      "Data Pipelines",
+    ],
     ideal_for:
       "Teams that want to add assistants, search, or predictions to an existing product.",
     icon: "bot",
@@ -272,16 +284,22 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "cybersecurity",
     title: "Cybersecurity & Application Hardening",
     short_description:
-      "Review and strengthen the security of your web and API applications.",
+      "Security reviews and hardening for your web and API applications.",
     full_description:
-      "We harden authentication, access control, and sessions, and validate API inputs following OWASP guidance. We also review applications before launch and fix the vulnerabilities we find.",
+      "We harden authentication, access control, and sessions, and validate API inputs against OWASP guidance. We review applications before launch and report what needs fixing.",
     deliverables: [
-      "Authentication, RBAC, and session hardening",
-      "OWASP-aligned API and input validation",
-      "Pre-launch security review",
-      "Vulnerability fixes and a written report",
+      "Authentication, session & RBAC hardening",
+      "OWASP-aligned input & API validation",
+      "Pre-launch code & configuration review",
+      "Actionable remediation report",
     ],
-    technologies: ["OWASP guidelines", "Django", "JWT", "OAuth 2.0"],
+    technologies: [
+      "Auth & RBAC",
+      "OWASP Standards",
+      "API Hardening",
+      "Security Reviews",
+      "Data Protection",
+    ],
     ideal_for:
       "Teams preparing to launch, or running an application that has not had a security review.",
     icon: "shield",
@@ -290,18 +308,47 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "ui-ux-design",
     title: "UI/UX Design & Prototyping",
     short_description:
-      "Clear interfaces and interactive prototypes before development starts.",
+      "Clear interfaces and clickable prototypes before development starts.",
     full_description:
-      "We turn requirements into user flows, wireframes, and interactive prototypes, so ideas can be reviewed and refined before they are built.",
+      "We turn requirements into user flows, wireframes, and a reusable design system. Clickable Figma prototypes let you review ideas before they are built.",
     deliverables: [
-      "User flows and wireframes",
-      "High-fidelity interface designs",
-      "Interactive prototype",
-      "Design handoff for development",
+      "User flows & information architecture",
+      "Reusable component design system",
+      "Clickable Figma prototypes",
+      "Developer-ready handoff specs",
     ],
-    technologies: ["Figma", "Tailwind CSS", "shadcn/ui"],
+    technologies: [
+      "UI/UX Design",
+      "Design Systems",
+      "Wireframing",
+      "Interactive Prototypes",
+      "Figma",
+    ],
     ideal_for:
       "Teams validating a product idea or preparing a clear brief for development.",
     icon: "palette",
+  },
+];
+
+export const DELIVERY_STAGES: readonly TitleDescription[] = [
+  {
+    title: "Discovery & Scope",
+    description:
+      "We align on business goals, user workflows, and technical constraints before defining a focused build plan.",
+  },
+  {
+    title: "Architecture & Design",
+    description:
+      "We finalize data models, API contracts, and UI prototypes so engineering starts with zero ambiguity.",
+  },
+  {
+    title: "Iterative Engineering",
+    description:
+      "We ship in reviewable milestones with peer code review and automated checks at every step.",
+  },
+  {
+    title: "Security Review & Launch",
+    description:
+      "We run pre-launch security hardening, deploy cleanly to production, and hand over clear documentation.",
   },
 ];

@@ -1,35 +1,4 @@
-interface ProcessStep {
-  number: string;
-  title: string;
-  description: string;
-}
-
-const PROCESS_STEPS: readonly ProcessStep[] = [
-  {
-    number: "01",
-    title: "Discovery & Scope",
-    description:
-      "We learn your goals, users, and constraints, then agree on what to build first.",
-  },
-  {
-    number: "02",
-    title: "Architecture & Specs",
-    description:
-      "We turn the scope into clear requirements, a system design, and a technical plan.",
-  },
-  {
-    number: "03",
-    title: "Iterative Build",
-    description:
-      "We build in small increments, share working software often, and adjust based on feedback.",
-  },
-  {
-    number: "04",
-    title: "Launch & Support",
-    description:
-      "We deploy to production, hand over documentation, and stay available for ongoing improvements.",
-  },
-];
+import { DELIVERY_STAGES } from "@/config/site";
 
 export function EngagementProcess() {
   return (
@@ -38,7 +7,7 @@ export function EngagementProcess() {
       aria-labelledby="engagement-process-heading"
     >
       <div className="container-page">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#1D4ED8]">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
           How We Deliver
         </p>
         <h2
@@ -53,21 +22,21 @@ export function EngagementProcess() {
         </p>
 
         <ol className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((step) => (
+          {DELIVERY_STAGES.map((stage, index) => (
             <li
-              key={step.number}
+              key={stage.title}
               className="rounded-xl border border-slate-200 bg-white p-6"
             >
               <div className="flex items-center gap-3">
                 <span className="font-mono text-sm font-medium text-[#1D4ED8]">
-                  {step.number}
+                  {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="h-px flex-1 bg-slate-200" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-lg font-bold text-slate-900">
-                {step.title}
+                {stage.title}
               </h3>
-              <p className="mt-2 text-sm text-slate-600">{step.description}</p>
+              <p className="mt-2 text-sm text-slate-600">{stage.description}</p>
             </li>
           ))}
         </ol>

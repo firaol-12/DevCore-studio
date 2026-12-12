@@ -43,11 +43,13 @@ export default function ServicesPage() {
             Services
           </span>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Engineering services for products that need to last.
+            <span className="block text-[#0B1120]">Engineering services</span>
+            <span className="block text-[#1D4ED8]">built for production.</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-slate-600">
-            Browse what we build and how we work with clients, from the first
-            conversation through delivery.
+            End-to-end capabilities across web, Flutter mobile, applied AI,
+            cybersecurity, and UI/UX—delivered in-house by one cohesive
+            engineering team.
           </p>
         </div>
       </section>
@@ -63,20 +65,28 @@ export default function ServicesPage() {
       <section>
         <div className="container-page py-16">
           <div className="rounded-2xl border border-slate-800 bg-[#0B1120] p-8 sm:p-12 lg:p-16">
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Not sure which service fits your project?
-              </h2>
-              <p className="mt-3 text-slate-300">
-                Tell us what you are trying to build and we will help you work
-                out where to start.
-              </p>
-              <div className="mt-6">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-2xl">
+                <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Not sure which service fits your product?
+                </h2>
+                <p className="mt-3 text-slate-300">
+                  Share your goals and constraints—we&apos;ll recommend the
+                  cleanest technical path forward.
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
                 <Button
                   asChild
-                  className="h-11 bg-[#1D4ED8] px-6 text-base text-white hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+                  className="h-12 rounded-full bg-[#1D4ED8] px-7 font-semibold text-white outline-none transition-colors hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
                 >
-                  <Link href="/contact">Talk to Our Team</Link>
+                  <Link href="/contact">Start a Project</Link>
+                </Button>
+                <Button
+                  asChild
+                  className="h-12 rounded-full border border-slate-600 bg-transparent px-7 font-semibold text-white outline-none transition-colors hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+                >
+                  <Link href="/projects">See Our Work</Link>
                 </Button>
               </div>
             </div>
