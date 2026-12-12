@@ -16,14 +16,21 @@ type PageProps = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() {
   try {
     const members = await getPublicTeam();
-    return members.filter((m) => m.is_active === true).map((m) => ({ slug: m.slug }));
+    const params = members.filter((m) => m.is_active === true).map((m) => ({ slug: m.slug }));
+    return params.length > 0 ? params : [{ slug: "__placeholder__" }];
   } catch {
-    return [];
+    return [{ slug: "__placeholder__" }];
   }
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "__placeholder__") {
+    return {
+      title: `Team Member Not Found | ${SITE_INFO.name}`,
+      robots: { index: false },
+    };
+  }
   const member = await getPublicTeamMemberBySlug(slug);
   if (!member || member.is_active !== true) {
     return {
@@ -40,6 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function TeamMemberPage({ params }: PageProps) {
   // Resolved before any streaming starts so unknown slugs get a real 404 status.
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const profile = await loadMemberProfile(slug);
   if (!profile) notFound();
   const { member, projects } = profile;

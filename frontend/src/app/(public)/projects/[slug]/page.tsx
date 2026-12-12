@@ -14,14 +14,21 @@ type PageProps = { params: Promise<{ slug: string }> };
 export async function generateStaticParams() {
   try {
     const projects = await getPublicProjects();
-    return projects.map((p) => ({ slug: p.slug }));
+    const params = projects.map((p) => ({ slug: p.slug }));
+    return params.length > 0 ? params : [{ slug: "__placeholder__" }];
   } catch {
-    return [];
+    return [{ slug: "__placeholder__" }];
   }
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (slug === "__placeholder__") {
+    return {
+      title: `Project Not Found | ${SITE_INFO.name}`,
+      robots: { index: false },
+    };
+  }
   const project = await getPublicProjectBySlug(slug);
   if (!project || project.is_published !== true) {
     return {
@@ -38,6 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ProjectDetailPage({ params }: PageProps) {
   // Resolved before any streaming starts so unknown slugs get a real 404 status.
   const { slug } = await params;
+  if (slug === "__placeholder__") notFound();
   const detail = await loadProjectDetail(slug);
   if (!detail) notFound();
   const { project, involved } = detail;
