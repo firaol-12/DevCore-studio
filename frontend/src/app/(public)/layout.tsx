@@ -1,6 +1,7 @@
 import type React from "react";
 import { Navbar } from "@/components/public/Navbar";
 import Footer from "@/components/public/Footer";
+import { ChatbotWidget } from "@/components/chatbot/ChatbotWidget";
 
 export default function PublicLayout({
   children,
@@ -12,7 +13,7 @@ export default function PublicLayout({
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />
-      {/* Part 10: Mount <ChatbotWidget /> here */}
+      <ChatbotWidget />
     </div>
   );
 }
