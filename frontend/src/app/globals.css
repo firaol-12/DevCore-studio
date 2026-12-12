@@ -219,6 +219,39 @@ html[data-theme="dark"] [data-public-root] {
   --nav-border: rgba(169, 189, 201, 0.2);
   --accent-cobalt-hover: #2563EB;
 }
+.dark {
+  --background: #08131f;
+  --foreground: #e8eff3;
+  --card: #16314a;
+  --card-foreground: #e8eff3;
+  --popover: #16314a;
+  --popover-foreground: #e8eff3;
+  --primary: #a9bdc9;
+  --primary-foreground: #08131f;
+  --secondary: #2e4f6b;
+  --secondary-foreground: #e8eff3;
+  --muted: #1b3854;
+  --muted-foreground: #a9bdc9;
+  --accent: #2e4f6b;
+  --accent-foreground: #e8eff3;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #2e4f6b;
+  --input: #2e4f6b;
+  --ring: #5f7f98;
+  --chart-1: #a9bdc9;
+  --chart-2: #5f7f98;
+  --chart-3: #2e4f6b;
+  --chart-4: #e8eff3;
+  --chart-5: #16314a;
+  --sidebar: #0d1d2d;
+  --sidebar-foreground: #e8eff3;
+  --sidebar-primary: #5f7f98;
+  --sidebar-primary-foreground: #e8eff3;
+  --sidebar-accent: #16314a;
+  --sidebar-accent-foreground: #e8eff3;
+  --sidebar-border: #2e4f6b;
+  --sidebar-ring: #5f7f98;
+}
 
 @layer base {
   * {
