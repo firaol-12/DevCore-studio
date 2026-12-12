@@ -79,80 +79,130 @@ export const HERO_CONTENT: HeroContent = {
   ],
 };
 
+export type CapabilityIconKey =
+  | "monitor"
+  | "server"
+  | "smartphone"
+  | "sparkles"
+  | "shield"
+  | "pen-tool";
+
 export interface CapabilityCategory {
   category: string;
+  description: string;
+  icon: CapabilityIconKey;
   items: readonly string[];
 }
 
 export interface AboutContent {
+  headline: { lead: string; accent: string };
   intro: string;
+  principleLabel: string;
+  engineeringPrinciple: string;
   mission: string;
   vision: string;
+  valuesIntro: string;
   values: readonly TitleDescription[];
+  capabilitiesIntro: string;
   capabilities: readonly CapabilityCategory[];
+  cta: { heading: string; body: string };
+  /** Team motto from the SRS. Not currently rendered on the About page. */
   guidingPrinciple: string;
 }
 
 export const ABOUT_CONTENT: AboutContent = {
+  headline: {
+    lead: "Built in Ethiopia.",
+    accent: "Engineered for production.",
+  },
   intro:
-    "We are a small team of software engineers based in Ethiopia. We work together on real products, review each other's code, and share what we learn. Our work spans web, backend, mobile, AI, and design.",
+    "DevCore Studio is a multidisciplinary software engineering studio based in Ethiopia, partnering with startups, businesses, and organizations locally and worldwide. Our four-person team owns the full product lifecycle in-house—from UI/UX design and cross-platform Flutter apps to Next.js web platforms, Django APIs, applied machine learning, and security hardening.",
+  principleLabel: "OUR ENGINEERING PRINCIPLE",
+  engineeringPrinciple:
+    "Great software isn't just shipped—it's architected for clarity, hardened for security, and built to outlast its first release.",
   mission:
-    "To deliver dependable, well-engineered software that solves real problems for our clients while continuously strengthening the skills of our team.",
+    "To partner with startups, businesses, and organizations to design, build, and secure production-grade web, mobile, and AI software—delivering measurable value without hand-off friction.",
   vision:
-    "To be a trusted engineering team known for quality work, honest communication, and a culture of shared growth.",
+    "To set a benchmark for modern software engineering from Ethiopia—recognized globally for clean architecture, dependable delivery, and resilient digital products.",
+  valuesIntro:
+    "The engineering standards that guide how we scope, build, and ship every product.",
   values: [
     {
-      title: "Understand First",
+      title: "Architecture Before Code",
       description:
-        "We start by learning the problem, the users, and the constraints before choosing a solution.",
+        "We map domain requirements, data models, and system boundaries before writing the first line, preventing costly rewrites later.",
     },
     {
-      title: "Build Iteratively",
+      title: "End-to-End Ownership",
       description:
-        "We ship in small, reviewable increments and gather feedback early and often.",
+        "One cohesive team handles interface design, web, Flutter mobile, backend APIs, and deployment—no fragmented hand-offs.",
     },
     {
-      title: "Review Together",
+      title: "Peer-Reviewed & Secure",
       description:
-        "Every change is reviewed by a teammate, which raises quality and spreads knowledge.",
+        "Every feature goes through structured code review, automated checks, and security-first defaults before reaching production.",
     },
     {
-      title: "Communicate Clearly",
+      title: "Transparent Milestones",
       description:
-        "We share progress, risks, and decisions openly so there are no surprises.",
+        "Clients stay in the loop with clear scopes, predictable demos, and direct communication with the engineers building their product.",
     },
   ],
+  capabilitiesIntro:
+    "Full-lifecycle engineering under one roof—from interface systems and mobile apps to backend APIs, machine learning, and security.",
   capabilities: [
     {
       category: "Frontend",
+      description:
+        "Fast, accessible web interfaces engineered for clarity and maintainability.",
+      icon: "monitor",
       items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     },
     {
-      category: "Backend",
+      category: "Backend & APIs",
+      description:
+        "Scalable REST services, relational schemas, and dependable business logic.",
+      icon: "server",
       items: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
     },
     {
-      category: "Mobile",
-      items: ["Flutter", "Dart"],
+      category: "Mobile (Flutter)",
+      description:
+        "Cross-platform iOS and Android apps built from a single, high-performance codebase.",
+      icon: "smartphone",
+      items: ["Flutter", "Dart", "REST API Sync", "State Management"],
     },
     {
-      category: "AI & Automation",
+      category: "AI & Machine Learning",
+      description:
+        "Practical LLM assistants and ML workflows grounded in real operational data.",
+      icon: "sparkles",
       items: [
-        "Machine learning",
-        "LLM integration",
-        "Chatbots",
-        "Retrieval-augmented generation",
+        "Machine Learning",
+        "LLM Integration",
+        "AI Chatbots",
+        "Data Pipelines",
       ],
     },
     {
-      category: "Security",
-      items: ["Auth & RBAC", "OWASP practices", "API hardening", "Security reviews"],
+      category: "Cybersecurity",
+      description:
+        "Proactive application hardening, access control, and pre-launch security reviews.",
+      icon: "shield",
+      items: ["Auth & RBAC", "OWASP Practices", "API Hardening", "Security Audits"],
     },
     {
-      category: "Design",
-      items: ["UI/UX design", "Wireframing", "Prototyping", "Figma"],
+      category: "UI/UX Design",
+      description:
+        "Structured design systems and interactive prototypes built for real users.",
+      icon: "pen-tool",
+      items: ["UI/UX Design", "Design Systems", "Wireframing", "Figma"],
     },
   ],
+  cta: {
+    heading: `Ready to build with ${SITE_INFO.name}?`,
+    body: "Meet the engineers behind the work, or share your project scope to get started.",
+  },
   guidingPrinciple:
     "We don't just build software; we build our skills, support each other, and grow together as a team.",
 };

@@ -6,11 +6,11 @@ export function GuidingPrincipleBanner() {
       <div className="rounded-2xl border border-slate-800 bg-[#0B1120] p-8 text-white sm:p-10 lg:p-12">
         <figure className="border-l-4 border-[#1D4ED8] pl-6">
           <figcaption className="font-mono text-xs uppercase tracking-widest text-slate-400">
-            Our Guiding Principle
+            {ABOUT_CONTENT.principleLabel}
           </figcaption>
           <blockquote className="mt-4 text-xl font-semibold leading-snug text-white sm:text-2xl lg:text-3xl">
             <span aria-hidden="true">&ldquo;</span>
-            {ABOUT_CONTENT.guidingPrinciple}
+            {ABOUT_CONTENT.engineeringPrinciple}
             <span aria-hidden="true">&rdquo;</span>
           </blockquote>
         </figure>
