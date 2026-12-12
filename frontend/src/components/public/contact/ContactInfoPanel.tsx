@@ -1,15 +1,38 @@
-import { Bot, Clock, Mail, MapPin } from "lucide-react";
+import { Bot, Clock, Mail, MapPin, Send } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { Button } from "@/components/ui/button";
 import { SITE_INFO } from "@/config/site";
 
 import { CopyEmailButton } from "./CopyEmailButton";
+import { OpenAskAiButton } from "./OpenAskAiButton";
+import { safeHttpUrl } from "./safe-url";
 
 const FOCUS_RING =
   "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
 
-const SOCIAL_BUTTON_CLASS = `min-h-11 border-slate-300 text-slate-900 ${FOCUS_RING}`;
+const SOCIAL_PILL_CLASS = `inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-50 ${FOCUS_RING}`;
+
+interface SocialLink {
+  label: string;
+  href: string;
+  icon: ReactNode;
+}
+
+function getSocialLinks(): SocialLink[] {
+  const { github, linkedin, telegram } = SITE_INFO.social;
+  const entries: { label: string; url: string | null; icon: ReactNode }[] = [
+    { label: "GitHub", url: safeHttpUrl(github), icon: <GithubMark className="size-4" /> },
+    { label: "LinkedIn", url: safeHttpUrl(linkedin), icon: <LinkedinMark className="size-4" /> },
+    {
+      label: "Telegram",
+      url: safeHttpUrl(telegram),
+      icon: <Send className="size-4" aria-hidden="true" />,
+    },
+  ];
+  return entries.flatMap((e) =>
+    e.url ? [{ label: e.label, href: e.url, icon: e.icon }] : [],
+  );
+}
 
 function GithubMark({ className }: { className?: string }) {
   return (
@@ -65,6 +88,7 @@ function InfoRow({
 }
 
 export function ContactInfoPanel() {
+  const socialLinks = getSocialLinks();
   return (
     <div className="space-y-6">
       <section
@@ -102,35 +126,28 @@ export function ContactInfoPanel() {
             Typically responds within 1–2 business days
           </InfoRow>
 
-          <InfoRow
-            icon={<GithubMark className="size-5" />}
-            label="Social & Engineering Links"
-          >
-            <div className="flex flex-wrap gap-2">
-              <Button asChild variant="outline" className={SOCIAL_BUTTON_CLASS}>
-                <a
-                  href={SITE_INFO.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${SITE_INFO.name} on GitHub`}
-                >
-                  <GithubMark className="size-4" />
-                  GitHub
-                </a>
-              </Button>
-              <Button asChild variant="outline" className={SOCIAL_BUTTON_CLASS}>
-                <a
-                  href={SITE_INFO.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${SITE_INFO.name} on LinkedIn`}
-                >
-                  <LinkedinMark className="size-4" />
-                  LinkedIn
-                </a>
-              </Button>
-            </div>
-          </InfoRow>
+          {socialLinks.length > 0 && (
+            <InfoRow
+              icon={<GithubMark className="size-5" />}
+              label="Social & Engineering Links"
+            >
+              <div className="flex flex-wrap gap-2">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${SITE_INFO.name} on ${link.label}`}
+                    className={SOCIAL_PILL_CLASS}
+                  >
+                    {link.icon}
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </InfoRow>
+          )}
         </dl>
       </section>
 
@@ -145,10 +162,12 @@ export function ContactInfoPanel() {
           <div>
             <h3 className="text-lg font-semibold">Have a quick question?</h3>
             <p className="mt-2 text-slate-300">
-              Ask our AI Company Assistant in the bottom-right corner of the
-              page. It can answer questions about our services, projects, and
-              the team.
+              Get instant answers about our services, tech stack, and team
+              before sending a full brief.
             </p>
+            <div className="mt-4">
+              <OpenAskAiButton />
+            </div>
           </div>
         </div>
       </aside>

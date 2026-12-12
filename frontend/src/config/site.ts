@@ -14,6 +14,8 @@ export const SITE_INFO = {
     // Placeholder URLs, replace with real profiles.
     github: "https://github.com/your-team",
     linkedin: "https://www.linkedin.com/company/your-team",
+    // Optional: set to a https://t.me/... URL to show a Telegram link.
+    telegram: "",
   },
 } as const;
 
