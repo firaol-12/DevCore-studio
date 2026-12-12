@@ -149,7 +149,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-200 bg-white py-4 text-slate-600">
-        <div className="container-page flex flex-col items-center justify-between gap-4 pb-16 text-xs sm:flex-row sm:pb-4 sm:pr-28">
+        <div className="container-page flex flex-col items-center justify-between gap-4 text-xs sm:flex-row">
           <p>
             © <CurrentYear /> {name}. All rights reserved.
           </p>

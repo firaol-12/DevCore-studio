@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { HERO_CONTENT } from "@/config/site";
 import { Button } from "@/components/ui/button";
+import { HeroConstellationBg } from "./HeroConstellationBg";
 import { HeroEngineeringShowcase } from "./HeroEngineeringShowcase";
 import { HeroEntrance, HeroEntranceItem } from "./HeroEntrance";
 
@@ -20,26 +21,14 @@ const TECH_STACK = [
   "AI Systems",
 ] as const;
 
-const GRID_STYLE = {
-  backgroundImage: "radial-gradient(#cbd5e1 1px, transparent 1px)",
-  backgroundSize: "24px 24px",
-  maskImage: "radial-gradient(ellipse at center, #000 30%, transparent 75%)",
-  WebkitMaskImage:
-    "radial-gradient(ellipse at center, #000 30%, transparent 75%)",
-} as const;
-
 export function HeroSection() {
   const { subheadline, primaryCta } = HERO_CONTENT;
 
   return (
     <section className="relative overflow-hidden bg-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={GRID_STYLE}
-      />
+      <HeroConstellationBg />
 
-      <div className="container-page relative py-14 text-center lg:py-22">
+      <div className="container-page relative z-10 py-14 text-center lg:py-22">
         <HeroEntrance>
           <HeroEntranceItem>
             <span className="inline-flex rounded-full border border-[#1D4ED8]/20 bg-[#EFF6FF] px-3 py-1 text-xs font-semibold text-[#1D4ED8]">
