@@ -41,11 +41,12 @@ export default function TeamPage() {
             Our Team
           </span>
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            The people behind the code.
+            <span className="block text-[#0B1120]">The engineers</span>
+            <span className="block text-[#1D4ED8]">behind the code.</span>
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-slate-600">
-            Meet the team, search by name or role, and open any profile to see
-            skills and the projects they have worked on.
+            Meet the four-person studio behind DevCore Studio—search by name,
+            role, or skill, and open any profile to explore their work.
           </p>
         </div>
       </section>

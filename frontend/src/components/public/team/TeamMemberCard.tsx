@@ -20,9 +20,9 @@ export function TeamMemberCard({
   const { visible, overflow } = getTechOverflow(member.skills, MAX_SKILLS);
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-colors hover:border-slate-300">
+    <article className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="flex items-center gap-4">
-        <MemberAvatar member={member} size="md" index={index} />
+        <MemberAvatar member={member} size="md" index={index} seed={member.id} />
         <div className="min-w-0">
           <h3 className="text-lg font-bold text-[#0F172A]">
             {member.full_name}

@@ -80,7 +80,7 @@ export function MemberSidebar({ member }: { member: TeamMember }) {
         </h2>
         <Button
           asChild
-          className="mt-4 h-11 bg-[#1D4ED8] px-5 text-white outline-none hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+          className="mt-4 h-11 rounded-full bg-[#1D4ED8] px-6 font-semibold text-white outline-none transition-colors hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#60A5FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
         >
           <Link href="/contact">Contact Us</Link>
         </Button>

@@ -126,7 +126,7 @@ export const MOCK_TEAM_MEMBERS: TeamMember[] = [
       "Public API integration",
     ],
     skills: ["Next.js", "TypeScript", "React", "Flutter", "Dart", "OWASP", "Secure Coding"],
-    tools: ["Tailwind CSS", "shadcn/ui", "Git", "Android Studio", "Burp Suite"],
+    tools: ["Tailwind CSS", "shadcn/ui", "Git", "Android Studio", "Security Audits"],
     expertise: ["Public web interfaces", "Flutter mobile development", "Application security"],
     projects_worked_on: ["project-portfolio-platform", "project-ai-chatbot", "project-ui-kit"],
     achievements: [

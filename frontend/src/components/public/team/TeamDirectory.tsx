@@ -9,8 +9,67 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TeamMemberCard } from "./TeamMemberCard";
 
-const ALL_MEMBERS = "All Members";
-const MAX_AREAS = 8;
+interface Discipline {
+  id: string;
+  label: string;
+  matchers: RegExp[];
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function keywords(list: string[]): RegExp[] {
+  return list.map((k) => new RegExp(escapeRegExp(k), "i"));
+}
+
+const ALL_ID = "all";
+
+const DISCIPLINES: Discipline[] = [
+  { id: ALL_ID, label: "All Members", matchers: [] },
+  {
+    id: "frontend",
+    label: "Frontend & UI/UX",
+    matchers: keywords(["frontend", "react", "next.js", "ui/ux", "figma", "design"]),
+  },
+  {
+    id: "flutter",
+    label: "Flutter Mobile",
+    matchers: keywords(["flutter", "dart", "mobile"]),
+  },
+  {
+    id: "backend",
+    label: "Backend & Full-Stack",
+    matchers: keywords(["backend", "django", "postgresql", "full-stack", "api"]),
+  },
+  {
+    id: "ai-ml",
+    label: "AI & ML",
+    matchers: [
+      /\bai\b/i,
+      /\bml\b/i,
+      ...keywords(["machine learning", "llm", "chatbot"]),
+    ],
+  },
+  {
+    id: "security",
+    label: "Cybersecurity",
+    matchers: keywords(["security", "cybersecurity", "owasp", "hardening"]),
+  },
+];
+
+function matchesDiscipline(member: TeamMember, discipline: Discipline): boolean {
+  if (discipline.id === ALL_ID) return true;
+  const haystack = [
+    member.role,
+    ...member.skills,
+    ...member.tools,
+    ...member.expertise,
+  ]
+    .join(" ")
+    .toLowerCase();
+  return discipline.matchers.some((re) => re.test(haystack));
+}
 
 const FOCUS_RING =
   "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
@@ -39,44 +98,28 @@ function matchesQuery(member: TeamMember, needle: string): boolean {
 
 export function TeamDirectory({ members }: { members: TeamMember[] }) {
   const [query, setQuery] = useState("");
-  const [area, setArea] = useState<string>(ALL_MEMBERS);
+  const [area, setArea] = useState<string>(ALL_ID);
 
   const active = useMemo(() => members.filter((m) => m.is_active), [members]);
 
-  const areas = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const m of active) {
-      for (const a of new Set(m.expertise)) {
-        counts.set(a, (counts.get(a) ?? 0) + 1);
-      }
-    }
-    let list = Array.from(counts.keys());
-    if (list.length > MAX_AREAS) {
-      list = list
-        .sort(
-          (a, b) =>
-            (counts.get(b) ?? 0) - (counts.get(a) ?? 0) || a.localeCompare(b),
-        )
-        .slice(0, MAX_AREAS);
-    }
-    return list.sort((a, b) => a.localeCompare(b));
-  }, [active]);
-
   const needle = query.trim().toLowerCase();
+
+  const selected =
+    DISCIPLINES.find((d) => d.id === area) ?? DISCIPLINES[0];
 
   const results = useMemo(
     () =>
       active.filter(
         (m) =>
           matchesQuery(m, needle) &&
-          (area === ALL_MEMBERS || m.expertise.includes(area)),
+          matchesDiscipline(m, selected),
       ),
-    [active, needle, area],
+    [active, needle, selected],
   );
 
   function resetFilters() {
     setQuery("");
-    setArea(ALL_MEMBERS);
+    setArea(ALL_ID);
   }
 
   if (active.length === 0) {
@@ -107,18 +150,18 @@ export function TeamDirectory({ members }: { members: TeamMember[] }) {
 
         <div
           role="group"
-          aria-label="Filter by expertise"
+          aria-label="Filter by discipline"
           className="flex flex-wrap gap-2"
         >
-          {[ALL_MEMBERS, ...areas].map((option) => (
+          {DISCIPLINES.map((option) => (
             <button
-              key={option}
+              key={option.id}
               type="button"
-              aria-pressed={area === option}
-              onClick={() => setArea(option)}
-              className={chipClass(area === option)}
+              aria-pressed={area === option.id}
+              onClick={() => setArea(option.id)}
+              className={chipClass(area === option.id)}
             >
-              {option}
+              {option.label}
             </button>
           ))}
         </div>
