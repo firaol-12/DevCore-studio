@@ -139,7 +139,7 @@ export function Navbar() {
         appearance === "glass-dark" &&
           "border-white/10 bg-black/60 backdrop-blur-md",
         appearance === "light" &&
-          "border-slate-200 bg-white/90 backdrop-blur-md",
+          "border-ah-frost/45 bg-white/90 backdrop-blur-md",
         appearance === "light" && scrolled && "shadow-sm",
       )}
     >
@@ -150,14 +150,14 @@ export function Navbar() {
             "flex items-center gap-2 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
             dark
               ? "focus-visible:ring-white/80 focus-visible:ring-offset-black"
-              : "focus-visible:ring-[#1D4ED8]",
+              : "focus-visible:ring-cobalt",
           )}
         >
           <BrandMark />
           <span
             className={cn(
               "text-base font-semibold tracking-tight",
-              dark ? "text-white" : "text-slate-900",
+              dark ? "text-white" : "text-ah-midnight",
             )}
           >
             {SITE_INFO.name}
@@ -180,14 +180,14 @@ export function Navbar() {
                     "relative flex h-full items-center px-3 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2",
                     dark
                       ? "focus-visible:ring-white/80 focus-visible:ring-offset-black"
-                      : "focus-visible:ring-[#1D4ED8]",
+                      : "focus-visible:ring-cobalt",
                     active
                       ? dark
                         ? "font-semibold text-white"
-                        : "font-semibold text-[#1D4ED8]"
+                        : "font-semibold text-cobalt"
                       : dark
                         ? "text-white/75 hover:text-white"
-                        : "text-slate-600 hover:text-slate-900",
+                        : "text-ah-marine hover:text-ah-midnight",
                   )}
                 >
                   {item.label}
@@ -197,7 +197,7 @@ export function Navbar() {
                       aria-hidden="true"
                       className={cn(
                         "absolute inset-x-0 -bottom-px h-0.5 rounded-full",
-                        dark ? "bg-[#3B82F6]" : "bg-[#1D4ED8]",
+                        dark ? "bg-[#3B82F6]" : "bg-cobalt",
                       )}
                       transition={
                         reduced
@@ -219,7 +219,7 @@ export function Navbar() {
               "inline-flex items-center gap-1.5 rounded-md text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-offset-2",
               dark
                 ? "text-white/75 hover:text-white focus-visible:ring-white/80 focus-visible:ring-offset-black"
-                : "text-slate-500 hover:text-slate-900 focus-visible:ring-[#1D4ED8]",
+                : "text-ah-muted-text hover:text-ah-midnight focus-visible:ring-cobalt",
             )}
           >
             <Lock className="size-3.5" aria-hidden="true" />
@@ -227,7 +227,7 @@ export function Navbar() {
           </Link>
           <Button
             asChild
-            className="h-9 rounded-full bg-[#1D4ED8] px-5 font-semibold text-white hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            className="h-9 rounded-full bg-cobalt px-5 font-semibold text-white hover:bg-cobalt-hover focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
           >
             <Link href="/contact">Start a Project</Link>
           </Button>
@@ -243,7 +243,7 @@ export function Navbar() {
                   "size-10",
                   dark
                     ? "text-white hover:bg-white/10 hover:text-white"
-                    : "text-slate-700",
+                    : "text-ah-marine",
                 )}
                 aria-label="Open navigation menu"
               >
@@ -252,10 +252,10 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="w-[85%] max-w-sm border-slate-200 bg-white text-slate-900 backdrop-blur-none"
+              className="w-[85%] max-w-sm border-ah-frost/50 bg-white text-ah-midnight backdrop-blur-none"
             >
-              <SheetHeader className="border-b border-slate-200 pr-14">
-                <SheetTitle className="text-slate-900">
+              <SheetHeader className="border-b border-ah-frost/50 pr-14">
+                <SheetTitle className="text-ah-midnight">
                   {SITE_INFO.name}
                 </SheetTitle>
                 <SheetDescription className="sr-only">
@@ -276,10 +276,10 @@ export function Navbar() {
                       onClick={closeMenu}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex min-h-[44px] items-center rounded-md border-l-2 px-3 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#1D4ED8]",
+                        "flex min-h-[44px] items-center rounded-md border-l-2 px-3 text-base outline-none transition-colors focus-visible:ring-2 focus-visible:ring-cobalt",
                         active
-                          ? "border-[#1D4ED8] bg-[#1D4ED8]/10 font-semibold text-[#1D4ED8]"
-                          : "border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-900",
+                          ? "border-cobalt bg-cobalt/10 font-semibold text-cobalt"
+                          : "border-transparent text-ah-marine hover:bg-ah-ice hover:text-ah-midnight",
                       )}
                     >
                       {item.label}
@@ -289,10 +289,10 @@ export function Navbar() {
               </nav>
 
               <div className="mt-auto flex flex-col gap-3 px-4 pb-6">
-                <Separator className="bg-slate-200" />
+                <Separator className="bg-ah-frost/50" />
                 <Button
                   asChild
-                  className="h-11 w-full rounded-full bg-[#1D4ED8] text-base font-semibold text-white hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+                  className="h-11 w-full rounded-full bg-cobalt text-base font-semibold text-white hover:bg-cobalt-hover focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2"
                 >
                   <Link href="/contact" onClick={closeMenu}>
                     Start a Project
@@ -301,7 +301,7 @@ export function Navbar() {
                 <Link
                   href="/login"
                   onClick={closeMenu}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md text-sm text-slate-500 outline-none transition-colors hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-md text-sm text-ah-muted-text outline-none transition-colors hover:text-ah-midnight focus-visible:ring-2 focus-visible:ring-cobalt"
                 >
                   <Lock className="size-3.5" aria-hidden="true" />
                   Team Portal (Admin Login)
@@ -315,7 +315,7 @@ export function Navbar() {
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left",
-          dark ? "bg-[#3B82F6]" : "bg-[#1D4ED8]",
+          dark ? "bg-[#3B82F6]" : "bg-cobalt",
         )}
         style={{ scaleX: reduced ? scrollYProgress : scaleX }}
       />

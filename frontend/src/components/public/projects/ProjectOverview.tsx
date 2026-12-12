@@ -12,11 +12,11 @@ export function ProjectOverview({ project }: { project: Project }) {
       <section aria-labelledby="project-overview-heading">
         <h2
           id="project-overview-heading"
-          className="text-2xl font-bold tracking-tight text-slate-900"
+          className="text-2xl font-bold tracking-tight text-ah-midnight"
         >
           Project Overview
         </h2>
-        <div className="mt-5 max-w-prose space-y-4 leading-relaxed text-slate-700">
+        <div className="mt-5 max-w-prose space-y-4 leading-relaxed text-ah-marine">
           {paragraphs.length > 0 ? (
             paragraphs.map((p, i) => (
               <p key={i} className="whitespace-pre-line">
@@ -32,7 +32,7 @@ export function ProjectOverview({ project }: { project: Project }) {
       <section aria-labelledby="project-tech-heading">
         <h2
           id="project-tech-heading"
-          className="text-2xl font-bold tracking-tight text-slate-900"
+          className="text-2xl font-bold tracking-tight text-ah-midnight"
         >
           Technology Stack
         </h2>
@@ -41,14 +41,14 @@ export function ProjectOverview({ project }: { project: Project }) {
             {project.technologies.map((tech) => (
               <li
                 key={tech}
-                className="rounded-md border border-slate-200 bg-white px-3 py-1 font-mono text-sm text-slate-700"
+                className="rounded-md border border-ah-frost/50 bg-ah-ice px-3 py-1 font-mono text-sm text-ah-marine"
               >
                 {tech}
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-5 leading-relaxed text-slate-700">
+          <p className="mt-5 leading-relaxed text-ah-marine">
             Technology details will be added soon.
           </p>
         )}

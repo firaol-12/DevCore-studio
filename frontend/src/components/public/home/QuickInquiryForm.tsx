@@ -131,14 +131,14 @@ export function QuickInquiryForm() {
     setStatus("idle");
   }
 
-  const cardClass = "rounded-2xl bg-white p-6 text-slate-900 shadow-xl sm:p-8";
+  const cardClass = "rounded-2xl bg-white p-6 text-ah-midnight shadow-xl sm:p-8";
 
   if (status === "success") {
     return (
       <div role="status" className={`${cardClass} text-center`}>
         <CheckCircle2 className="mx-auto size-12 text-[#059669]" aria-hidden="true" />
         <h3 className="mt-4 text-xl font-semibold">Message sent</h3>
-        <p className="mt-2 text-slate-700">{serverMessage}</p>
+        <p className="mt-2 text-ah-marine">{serverMessage}</p>
         <Button
           type="button"
           variant="outline"
@@ -152,7 +152,7 @@ export function QuickInquiryForm() {
   }
 
   const submitting = status === "submitting";
-  const labelClass = "text-sm font-medium text-slate-900";
+  const labelClass = "text-sm font-medium text-ah-midnight";
 
   function field(name: FieldName) {
     return {
@@ -183,7 +183,7 @@ export function QuickInquiryForm() {
       aria-busy={submitting}
       className={cardClass}
     >
-      <h3 className="text-xl font-semibold text-[#0F172A]">
+      <h3 className="text-xl font-semibold text-ah-midnight">
         What can we help you build?
       </h3>
 
@@ -209,10 +209,10 @@ export function QuickInquiryForm() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => toggleService(service.slug)}
-                  className={`rounded-full border px-3.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 ${
+                  className={`rounded-full border px-3.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 ${
                     on
-                      ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
-                      : "border-slate-300 bg-white text-slate-700 hover:border-slate-400"
+                      ? "border-cobalt bg-cobalt text-white"
+                      : "border-ah-frost/70 bg-white text-ah-marine hover:border-ah-muted"
                   }`}
                 >
                   {service.title}
@@ -251,7 +251,7 @@ export function QuickInquiryForm() {
           <Button
             type="submit"
             aria-busy={submitting}
-            className="h-12 rounded-full bg-[#0B1120] px-8 font-semibold text-white hover:bg-slate-800"
+            className="h-12 rounded-full bg-cobalt px-8 font-semibold text-white hover:bg-cobalt-hover"
           >
             {submitting ? (
               <>

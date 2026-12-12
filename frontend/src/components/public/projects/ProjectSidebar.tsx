@@ -8,9 +8,9 @@ import { ProjectStatusBadge } from "./ProjectStatusBadge";
 import { formatProjectDate, getInitials } from "./project-utils";
 
 const FOCUS =
-  "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2";
 
-const LABEL = "text-xs font-semibold uppercase tracking-wide text-slate-500";
+const LABEL = "text-xs font-semibold uppercase tracking-wide text-ah-muted-text";
 
 export function ProjectSidebar({
   project,
@@ -28,7 +28,7 @@ export function ProjectSidebar({
   return (
     <aside
       aria-label="Project details"
-      className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6"
+      className="space-y-6 rounded-2xl border border-ah-frost/50 bg-white p-6"
     >
       <section className="space-y-3">
         <h3 className={LABEL}>Status &amp; Progress</h3>
@@ -40,19 +40,19 @@ export function ProjectSidebar({
         <h3 className={LABEL}>Timeline</h3>
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-600">Started</dt>
-            <dd className="font-medium text-slate-900">{started}</dd>
+            <dt className="text-ah-marine">Started</dt>
+            <dd className="font-medium text-ah-midnight">{started}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="text-slate-600">Completed</dt>
-            <dd className="font-medium text-slate-900">{completed}</dd>
+            <dt className="text-ah-marine">Completed</dt>
+            <dd className="font-medium text-ah-midnight">{completed}</dd>
           </div>
         </dl>
       </section>
 
       <section className="space-y-3">
         <h3 className={LABEL}>Category</h3>
-        <p className="text-sm font-medium text-slate-900">{project.category}</p>
+        <p className="text-sm font-medium text-ah-midnight">{project.category}</p>
       </section>
 
       <section className="space-y-3">
@@ -63,11 +63,11 @@ export function ProjectSidebar({
               <li key={member.id}>
                 <Link
                   href={`/team/${member.slug}`}
-                  className={`flex min-h-[44px] items-center gap-3 rounded-lg px-2 py-1 transition-colors hover:bg-slate-50 ${FOCUS}`}
+                  className={`flex min-h-[44px] items-center gap-3 rounded-lg px-2 py-1 transition-colors hover:bg-ah-ice ${FOCUS}`}
                 >
                   <span
                     className={`relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-semibold text-white ${
-                      index % 2 === 0 ? "bg-[#1D4ED8]" : "bg-[#0F172A]"
+                      index % 2 === 0 ? "bg-cobalt" : "bg-ah-midnight"
                     }`}
                   >
                     {member.avatar_url ? (
@@ -85,10 +85,10 @@ export function ProjectSidebar({
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-semibold text-slate-900">
+                    <span className="block truncate font-semibold text-ah-midnight">
                       {member.full_name}
                     </span>
-                    <span className="block truncate text-sm text-slate-600">
+                    <span className="block truncate text-sm text-ah-marine">
                       {member.role}
                     </span>
                   </span>
@@ -97,7 +97,7 @@ export function ProjectSidebar({
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-slate-600">Team details coming soon.</p>
+          <p className="text-sm text-ah-marine">Team details coming soon.</p>
         )}
       </section>
 
@@ -108,7 +108,7 @@ export function ProjectSidebar({
             {project.live_demo_url && (
               <Button
                 asChild
-                className={`h-11 w-full bg-[#1D4ED8] text-white hover:bg-[#1E40AF] ${FOCUS}`}
+                className={`h-11 w-full bg-cobalt text-white hover:bg-cobalt-hover ${FOCUS}`}
               >
                 <a
                   href={project.live_demo_url}
@@ -123,7 +123,7 @@ export function ProjectSidebar({
               <Button
                 asChild
                 variant="outline"
-                className={`h-11 w-full text-slate-900 ${FOCUS}`}
+                className={`h-11 w-full border-ah-frost/70 text-ah-midnight hover:bg-ah-ice ${FOCUS}`}
               >
                 <a
                   href={project.github_url}

@@ -33,27 +33,27 @@ export function FeaturedProjectsSection({
 
   return (
     <section
-      className="border-y border-slate-200 bg-[#F8FAFC]"
+      className="border-y border-ah-frost/50 bg-ah-ice"
       aria-labelledby="featured-projects-heading"
     >
       <div className="container-page grid grid-cols-1 items-center gap-10 py-20 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-4">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-ah-muted-text">
             SELECTED WORK
           </p>
           <h2
             id="featured-projects-heading"
-            className="mt-3 text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl"
+            className="mt-3 text-3xl font-bold tracking-tight text-ah-midnight sm:text-4xl"
           >
             Projects &amp; Products
           </h2>
-          <p className="mt-4 text-slate-600">
+          <p className="mt-4 text-ah-marine">
             A look at what we have built and shipped for clients and for
             ourselves.
           </p>
           <Button
             asChild
-            className="mt-8 h-11 rounded-full bg-[#0B1120] px-6 font-semibold text-white outline-none hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-[#0B1120] focus-visible:ring-offset-2"
+            className="mt-8 h-11 rounded-full bg-ah-midnight px-6 font-semibold text-white outline-none hover:bg-ah-steel focus-visible:ring-2 focus-visible:ring-ah-midnight focus-visible:ring-offset-2"
           >
             <Link href="/projects">See Them All</Link>
           </Button>
@@ -61,8 +61,8 @@ export function FeaturedProjectsSection({
 
         <div className="lg:col-span-8">
           {items.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-              <p className="text-slate-600">
+            <div className="rounded-xl border border-dashed border-ah-frost/70 bg-white px-6 py-16 text-center">
+              <p className="text-ah-marine">
                 Projects will appear here once they are published.
               </p>
             </div>

@@ -49,7 +49,7 @@ const MAX_TECH = 4;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const controlClass =
-  "grid size-11 place-items-center rounded-full border border-slate-700 text-white outline-none transition-colors hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]";
+  "grid size-11 place-items-center rounded-full border border-ah-frost/30 text-white outline-none transition-colors hover:bg-ah-steel focus-visible:ring-2 focus-visible:ring-ah-frost focus-visible:ring-offset-2 focus-visible:ring-offset-ah-midnight";
 
 function StatusBadge({ status }: { status: CarouselProject["status"] }) {
   const completed = status === "Completed";
@@ -121,7 +121,7 @@ export function ProjectsCarousel({
       aria-label="Featured projects"
       tabIndex={0}
       onKeyDown={onKeyDown}
-      className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1120] text-white shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8FAFC]"
+      className="relative overflow-hidden rounded-2xl border border-ah-frost/20 bg-ah-midnight text-white shadow-lg outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-ah-ice"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.article
@@ -148,7 +148,7 @@ export function ProjectsCarousel({
               <div className="relative flex h-full min-h-[240px] items-center justify-center p-6 pt-12 sm:p-8 sm:pt-12 md:min-h-[320px]">
                 <span
                   aria-hidden="true"
-                  className="absolute left-3 top-3 rounded border border-slate-600 bg-[#0B1120]/80 px-2 py-0.5 font-mono text-xs text-slate-300"
+                  className="absolute left-3 top-3 rounded border border-ah-frost/30 bg-ah-midnight/80 px-2 py-0.5 font-mono text-xs text-ah-frost"
                 >
                   {project.category}
                 </span>
@@ -165,10 +165,10 @@ export function ProjectsCarousel({
           <div className="flex flex-col p-6 sm:p-8">
             <div className="flex items-center gap-3">
               <StatusBadge status={project.status} />
-              <span className="text-xs text-slate-400">{project.category}</span>
+              <span className="text-xs text-ah-frost">{project.category}</span>
             </div>
             <h3 className="mt-4 text-2xl font-bold">{project.title}</h3>
-            <p className="mt-3 line-clamp-4 text-slate-300">
+            <p className="mt-3 line-clamp-4 text-ah-frost">
               {project.short_description}
             </p>
             {techs.length > 0 && (
@@ -176,13 +176,13 @@ export function ProjectsCarousel({
                 {techs.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-full border border-slate-700 px-2.5 py-0.5 font-mono text-xs text-slate-300"
+                    className="rounded-full border border-ah-frost/30 px-2.5 py-0.5 font-mono text-xs text-ah-frost"
                   >
                     {tech}
                   </li>
                 ))}
                 {extra > 0 && (
-                  <li className="rounded-full border border-slate-700 px-2.5 py-0.5 font-mono text-xs text-slate-300">
+                  <li className="rounded-full border border-ah-frost/30 px-2.5 py-0.5 font-mono text-xs text-ah-frost">
                     +{extra}
                   </li>
                 )}
@@ -190,7 +190,7 @@ export function ProjectsCarousel({
             )}
             <Link
               href={`/projects/${project.slug}`}
-              className="mt-auto self-start rounded-md pt-6 font-semibold text-blue-300 outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1120]"
+              className="mt-auto self-start rounded-md pt-6 font-semibold text-white outline-none hover:text-ah-frost focus-visible:ring-2 focus-visible:ring-ah-frost focus-visible:ring-offset-2 focus-visible:ring-offset-ah-midnight"
             >
               View Project
               <span className="sr-only">: {project.title}</span>{" "}
@@ -204,7 +204,7 @@ export function ProjectsCarousel({
         <div className="flex items-center justify-end gap-3 px-6 pb-6">
           <p
             aria-live="polite"
-            className="font-mono text-sm text-slate-400"
+            className="font-mono text-sm text-ah-frost"
           >
             <span aria-hidden="true">
               {pad(safeIndex + 1)} / {pad(total)}

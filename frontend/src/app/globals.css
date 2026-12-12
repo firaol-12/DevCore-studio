@@ -24,6 +24,16 @@
   --color-status-ongoing-text: var(--status-ongoing-text);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ah-void: var(--ah-void);
+  --color-ah-midnight: var(--ah-midnight);
+  --color-ah-steel: var(--ah-steel);
+  --color-ah-marine: var(--ah-marine);
+  --color-ah-muted: var(--ah-muted);
+  --color-ah-muted-text: var(--ah-muted-text);
+  --color-ah-frost: var(--ah-frost);
+  --color-ah-ice: var(--ah-ice);
+  --color-cobalt: var(--accent-cobalt);
+  --color-cobalt-hover: var(--accent-cobalt-hover);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-sans);
@@ -86,6 +96,21 @@
   --status-ongoing-text: #B45309;
   --destructive: #DC2626;
   --border: #E2E8F0;
+
+  /* Arctic Harbor palette + Royal Cobalt accent (public site).
+     --ah-muted-text (#4F6E86) is the text-safe muted: WCAG AA >= 4.5:1 on
+     #FFFFFF and #E8EFF3. --ah-muted (#5F7F98) is for icons, dividers and
+     large text only. */
+  --ah-void: #000000;
+  --ah-midnight: #08131F;
+  --ah-steel: #16314A;
+  --ah-marine: #2E4F6B;
+  --ah-muted: #5F7F98;
+  --ah-muted-text: #4F6E86;
+  --ah-frost: #A9BDC9;
+  --ah-ice: #E8EFF3;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-hover: #1E40AF;
 
   /* shadcn mapping */
   --background: var(--surface);

@@ -26,9 +26,9 @@ export async function TeamDataSection() {
       ) : (
         <div
           role="alert"
-          className="rounded-2xl border border-slate-200 bg-white p-8 text-center"
+          className="rounded-2xl border border-ah-frost/50 bg-white p-8 text-center"
         >
-          <p className="text-base text-slate-600">
+          <p className="text-base text-ah-marine">
             Team profiles are temporarily unavailable. Please try again shortly.
           </p>
         </div>

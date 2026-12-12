@@ -3,8 +3,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 function Field() {
   return (
     <div className="space-y-2">
-      <Skeleton className="h-4 w-24" />
-      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-4 w-24 bg-ah-ice" />
+      <Skeleton className="h-10 w-full bg-ah-ice" />
     </div>
   );
 }
@@ -22,10 +22,10 @@ export function ContactFormSkeleton() {
         <Field />
       </div>
       <div className="space-y-2">
-        <Skeleton className="h-4 w-20" />
-        <Skeleton className="h-40 w-full" />
+        <Skeleton className="h-4 w-20 bg-ah-ice" />
+        <Skeleton className="h-40 w-full bg-ah-ice" />
       </div>
-      <Skeleton className="h-11 w-full sm:w-36" />
+      <Skeleton className="h-11 w-full bg-ah-ice sm:w-36" />
     </div>
   );
 }

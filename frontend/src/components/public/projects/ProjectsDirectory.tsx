@@ -15,15 +15,15 @@ const ALL_CATEGORIES = "All Categories";
 const STATUS_OPTIONS: StatusFilter[] = ["All", "Completed", "Ongoing"];
 
 const FOCUS_RING =
-  "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2";
 
 function filterButtonClass(active: boolean): string {
   return cn(
     "inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-lg border px-4 text-sm font-medium transition-colors",
     FOCUS_RING,
     active
-      ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
-      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50",
+      ? "border-cobalt bg-cobalt text-white"
+      : "border-ah-frost/50 bg-ah-ice text-ah-muted-text hover:border-ah-muted/60 hover:text-ah-midnight",
   );
 }
 
@@ -93,8 +93,8 @@ export function ProjectsDirectory({ projects }: { projects: Project[] }) {
 
   if (published.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-        <p className="text-slate-600">
+      <div className="rounded-xl border border-dashed border-ah-frost/70 bg-white px-6 py-16 text-center">
+        <p className="text-ah-marine">
           Projects will appear here once they are published.
         </p>
       </div>
@@ -103,11 +103,11 @@ export function ProjectsDirectory({ projects }: { projects: Project[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4">
+      <div className="space-y-4 rounded-xl border border-ah-frost/50 bg-white p-4">
         <div className="relative">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-500"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ah-muted"
           />
           <Input
             type="search"
@@ -115,7 +115,7 @@ export function ProjectsDirectory({ projects }: { projects: Project[] }) {
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search projects"
             placeholder="Search projects by title, description, or technology..."
-            className="h-11 border-slate-200 bg-white pl-9 text-slate-900 placeholder:text-slate-500 focus-visible:border-[#1D4ED8] focus-visible:ring-[#1D4ED8]/30"
+            className="h-11 border-ah-frost/70 bg-white pl-9 text-ah-midnight placeholder:text-ah-muted-text focus-visible:border-cobalt focus-visible:ring-cobalt/30"
           />
         </div>
 
@@ -162,20 +162,20 @@ export function ProjectsDirectory({ projects }: { projects: Project[] }) {
         </div>
       </div>
 
-      <p aria-live="polite" className="text-sm text-slate-600">
+      <p aria-live="polite" className="text-sm text-ah-muted-text">
         Showing {results.length} of {published.length} projects
       </p>
 
       {results.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-          <p className="text-slate-600">
+        <div className="rounded-xl border border-dashed border-ah-frost/70 bg-white px-6 py-16 text-center">
+          <p className="text-ah-marine">
             No projects match your current filters.
           </p>
           <Button
             type="button"
             variant="outline"
             onClick={resetFilters}
-            className="mt-4 h-11 px-4"
+            className="mt-4 h-11 border-ah-frost/70 px-4 text-ah-midnight hover:bg-ah-ice"
           >
             Reset Filters
           </Button>

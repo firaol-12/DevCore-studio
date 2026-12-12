@@ -8,9 +8,9 @@ import { OpenAskAiButton } from "./OpenAskAiButton";
 import { safeHttpUrl } from "./safe-url";
 
 const FOCUS_RING =
-  "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2";
 
-const SOCIAL_PILL_CLASS = `inline-flex h-10 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 text-sm font-medium text-slate-900 transition-colors hover:bg-slate-50 ${FOCUS_RING}`;
+const SOCIAL_PILL_CLASS = `inline-flex h-10 items-center gap-2 rounded-full border border-ah-frost/70 bg-white px-4 text-sm font-medium text-ah-midnight transition-colors hover:bg-ah-ice ${FOCUS_RING}`;
 
 interface SocialLink {
   label: string;
@@ -74,14 +74,14 @@ function InfoRow({
   return (
     <div className="flex items-start gap-4">
       <div
-        className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] text-[#1D4ED8]"
+        className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-ah-ice text-ah-midnight"
         aria-hidden="true"
       >
         {icon}
       </div>
       <div className="min-w-0 flex-1">
-        <dt className="text-sm font-medium text-slate-600">{label}</dt>
-        <dd className="mt-1 text-slate-900">{children}</dd>
+        <dt className="text-sm font-medium text-ah-muted-text">{label}</dt>
+        <dd className="mt-1 text-ah-marine">{children}</dd>
       </div>
     </div>
   );
@@ -93,11 +93,11 @@ export function ContactInfoPanel() {
     <div className="space-y-6">
       <section
         aria-labelledby="contact-details-heading"
-        className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8"
+        className="space-y-6 rounded-2xl border border-ah-frost/50 bg-white p-6 sm:p-8"
       >
         <h2
           id="contact-details-heading"
-          className="text-xl font-semibold text-slate-900"
+          className="text-xl font-semibold text-ah-midnight"
         >
           Contact Details
         </h2>
@@ -107,7 +107,7 @@ export function ContactInfoPanel() {
             <div className="flex items-center gap-2">
               <a
                 href={`mailto:${SITE_INFO.contactEmail}`}
-                className={`break-all rounded-sm font-semibold text-[#1D4ED8] hover:underline ${FOCUS_RING}`}
+                className={`break-all rounded-sm font-semibold text-ah-midnight hover:text-cobalt ${FOCUS_RING}`}
               >
                 {SITE_INFO.contactEmail}
               </a>
@@ -151,17 +151,17 @@ export function ContactInfoPanel() {
         </dl>
       </section>
 
-      <aside className="rounded-2xl border border-slate-800 bg-[#0B1120] p-6 text-white">
+      <aside className="rounded-2xl border border-ah-frost/20 bg-ah-midnight p-6 text-white">
         <div className="flex items-start gap-4">
           <div
-            className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-white"
+            className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-ah-steel text-ah-frost"
             aria-hidden="true"
           >
             <Bot className="size-5" />
           </div>
           <div>
             <h3 className="text-lg font-semibold">Have a quick question?</h3>
-            <p className="mt-2 text-slate-300">
+            <p className="mt-2 text-ah-frost">
               Get instant answers about our services, tech stack, and team
               before sending a full brief.
             </p>

@@ -35,7 +35,7 @@ const RETRY_MESSAGE =
   "We couldn't send your message. Please check your connection and try again.";
 
 const SELECT_CLASS =
-  "h-8 w-full min-w-0 rounded-lg border border-input bg-transparent px-2.5 py-1 text-base outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm";
+  "h-8 w-full min-w-0 rounded-lg border border-ah-frost/70 bg-transparent px-2.5 py-1 text-base text-ah-midnight outline-none transition-colors focus-visible:border-cobalt focus-visible:ring-3 focus-visible:ring-cobalt/20 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm";
 
 function fieldId(name: FieldName): string {
   return `contact-${name}`;
@@ -158,8 +158,8 @@ export function ContactForm() {
         className="rounded-xl border border-[#059669]/20 bg-[#ECFDF5] p-8 text-center"
       >
         <CheckCircle2 className="mx-auto size-12 text-[#059669]" aria-hidden="true" />
-        <h2 className="mt-4 text-xl font-semibold text-slate-900">Message sent</h2>
-        <p className="mt-2 text-slate-700">{serverMessage}</p>
+        <h2 className="mt-4 text-xl font-semibold text-ah-midnight">Message sent</h2>
+        <p className="mt-2 text-ah-marine">{serverMessage}</p>
         <Button type="button" variant="outline" className="mt-6" onClick={handleReset}>
           Send Another Message
         </Button>
@@ -176,7 +176,7 @@ export function ContactForm() {
     return ids.length > 0 ? ids.join(" ") : undefined;
   }
 
-  const labelClass = "text-sm font-medium text-slate-900";
+  const labelClass = "text-sm font-medium text-ah-midnight";
 
   return (
     <form noValidate onSubmit={handleSubmit} className="space-y-6" aria-busy={submitting}>
@@ -207,7 +207,7 @@ export function ContactForm() {
               onBlur={handleBlur}
               aria-invalid={liveError("name") ? true : undefined}
               aria-describedby={describedBy("name")}
-              className="h-10"
+              className="h-10 border-ah-frost/70 text-ah-midnight placeholder:text-ah-muted-text focus-visible:border-cobalt focus-visible:ring-cobalt/20"
             />
             <ErrorText name="name" error={errors.name} />
           </div>
@@ -226,7 +226,7 @@ export function ContactForm() {
               onBlur={handleBlur}
               aria-invalid={liveError("email") ? true : undefined}
               aria-describedby={describedBy("email")}
-              className="h-10"
+              className="h-10 border-ah-frost/70 text-ah-midnight placeholder:text-ah-muted-text focus-visible:border-cobalt focus-visible:ring-cobalt/20"
             />
             <ErrorText name="email" error={errors.email} />
           </div>
@@ -235,7 +235,7 @@ export function ContactForm() {
         <div className="grid gap-6 sm:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor={fieldId("company")} className={labelClass}>
-              Company <span className="font-normal text-slate-600">(optional)</span>
+              Company <span className="font-normal text-ah-muted-text">(optional)</span>
             </label>
             <Input
               id={fieldId("company")}
@@ -247,7 +247,7 @@ export function ContactForm() {
               onBlur={handleBlur}
               aria-invalid={liveError("company") ? true : undefined}
               aria-describedby={describedBy("company")}
-              className="h-10"
+              className="h-10 border-ah-frost/70 text-ah-midnight placeholder:text-ah-muted-text focus-visible:border-cobalt focus-visible:ring-cobalt/20"
             />
             <ErrorText name="company" error={errors.company} />
           </div>
@@ -289,6 +289,7 @@ export function ContactForm() {
             onBlur={handleBlur}
             aria-invalid={liveError("message") ? true : undefined}
             aria-describedby={describedBy("message", "contact-message-count")}
+            className="border-ah-frost/70 text-ah-midnight placeholder:text-ah-muted-text focus-visible:border-cobalt focus-visible:ring-cobalt/20"
           />
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -296,7 +297,7 @@ export function ContactForm() {
             </div>
             <p
               id="contact-message-count"
-              className={`ml-auto text-xs ${overLimit ? "text-[#DC2626]" : "text-slate-600"}`}
+              className={`ml-auto text-xs ${overLimit ? "text-[#DC2626]" : "text-ah-muted-text"}`}
             >
               {messageLength} / {MESSAGE_MAX}
             </p>
@@ -307,7 +308,7 @@ export function ContactForm() {
           <Button
             type="submit"
             aria-busy={submitting}
-            className="h-12 w-full rounded-full bg-[#1D4ED8] px-7 font-semibold text-white hover:bg-[#1E40AF] sm:w-auto"
+            className="h-12 w-full rounded-full bg-cobalt px-7 font-semibold text-white hover:bg-cobalt-hover sm:w-auto"
           >
             {submitting ? (
               <>
@@ -318,7 +319,7 @@ export function ContactForm() {
               "Send Inquiry"
             )}
           </Button>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-ah-muted-text">
             We only use your details to respond to this inquiry.
           </p>
         </div>
