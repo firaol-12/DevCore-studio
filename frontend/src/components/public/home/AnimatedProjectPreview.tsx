@@ -82,7 +82,21 @@ function Label({
   );
 }
 
-function WebVariant({ animated }: { animated: boolean }) {
+const URL_LABEL_MAX = 22;
+
+function truncateLabel(label: string): string {
+  return label.length > URL_LABEL_MAX
+    ? `${label.slice(0, URL_LABEL_MAX - 1)}…`
+    : label;
+}
+
+function WebVariant({
+  animated,
+  urlLabel,
+}: {
+  animated: boolean;
+  urlLabel: string;
+}) {
   const shimmer = (i: number) =>
     drive(
       animated,
@@ -98,7 +112,7 @@ function WebVariant({ animated }: { animated: boolean }) {
       <circle cx="44" cy="22" r="3" fill={LINE} />
       <circle cx="54" cy="22" r="3" fill={SKY} />
       <rect x="70" y="16" width="130" height="12" rx="6" fill="none" stroke={LINE_SOFT} />
-      <Label x={80} y={22.5} anchor="start">acme.app</Label>
+      <Label x={80} y={22.5} anchor="start">{truncateLabel(urlLabel)}</Label>
 
       <motion.path
         d="M28 10H292"
@@ -293,10 +307,12 @@ function DefaultVariant({
 export function AnimatedProjectPreview({
   category,
   active = true,
+  urlLabel = "devcore.studio",
 }: {
   category: string;
   title: string;
   active?: boolean;
+  urlLabel?: string;
 }) {
   const reduce = useReducedMotion() ?? false;
   const animated = active && !reduce;
@@ -310,7 +326,7 @@ export function AnimatedProjectPreview({
       preserveAspectRatio="xMidYMid meet"
       className="h-auto max-h-[260px] w-full"
     >
-      {variant === "web" && <WebVariant animated={animated} />}
+      {variant === "web" && <WebVariant animated={animated} urlLabel={urlLabel} />}
       {variant === "ai" && <AiVariant animated={animated} />}
       {variant === "backend" && <BackendVariant animated={animated} />}
       {variant === "default" && (

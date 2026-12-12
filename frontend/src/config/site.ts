@@ -8,7 +8,7 @@ export const SITE_INFO = {
   tagline: "Engineering software that lasts.",
   description:
     "DevCore Studio is a team of software engineers building web, backend, mobile, and AI-powered products with clear communication and disciplined engineering.",
-  contactEmail: "hello@yourteam.dev",
+  contactEmail: "hello@devcore.studio",
   location: "Ethiopia (EAT / UTC+3)",
   social: {
     // Placeholder URLs, replace with real profiles.
@@ -59,22 +59,22 @@ export const HERO_CONTENT: HeroContent = {
     {
       title: "Clean Architecture",
       description:
-        "Maintainable codebases with clear boundaries, so products stay easy to change as they grow.",
+        "Maintainable codebases with clear boundaries, so products stay easy to evolve as they grow.",
     },
     {
-      title: "Full-Stack Delivery",
+      title: "Web & Mobile Delivery",
       description:
-        "One team covering interface, API, database, and deployment without hand-off gaps.",
+        "One team shipping Next.js web apps, Django APIs, and cross-platform Flutter mobile apps without hand-off gaps.",
     },
     {
-      title: "Practical AI",
+      title: "Applied AI & ML",
       description:
-        "AI features added where they solve a real problem, with sensible limits and fallbacks.",
+        "Practical LLM assistants and machine learning workflows grounded in real data, with clear limits and fallbacks.",
     },
     {
-      title: "Quality by Default",
+      title: "Security by Default",
       description:
-        "Code review, testing, and secure defaults built into every stage of the work.",
+        "Auth hardening, OWASP-aligned API validation, and security reviews built into every stage of delivery.",
     },
   ],
 };
@@ -133,11 +133,20 @@ export const ABOUT_CONTENT: AboutContent = {
     },
     {
       category: "Mobile",
-      items: ["React Native", "Flutter"],
+      items: ["Flutter", "Dart"],
     },
     {
       category: "AI & Automation",
-      items: ["LLM integration", "Chatbots", "Retrieval-augmented generation"],
+      items: [
+        "Machine learning",
+        "LLM integration",
+        "Chatbots",
+        "Retrieval-augmented generation",
+      ],
+    },
+    {
+      category: "Security",
+      items: ["Auth & RBAC", "OWASP practices", "API hardening", "Security reviews"],
     },
     {
       category: "Design",
@@ -153,73 +162,79 @@ export const SERVICES_LIST: ServiceItem[] = [
     slug: "web-development",
     title: "Web Application Development",
     short_description:
-      "Responsive, fast web applications built with modern frameworks.",
+      "Responsive web applications with a Django REST API and PostgreSQL behind them.",
     full_description:
-      "We build web applications ranging from public websites to authenticated dashboards. Each one is structured for maintainability, accessibility, and good performance across devices.",
+      "We build web applications from public websites to authenticated dashboards, including the backend. The front end is built with Next.js and TypeScript, and the API and database are built with Django REST Framework and PostgreSQL.",
     deliverables: [
       "Responsive front-end implementation",
-      "Authentication and role-based access",
-      "API integration",
+      "Django REST APIs with documentation",
+      "PostgreSQL schema design and migrations",
       "Deployment-ready build",
     ],
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Django REST Framework",
+      "PostgreSQL",
+    ],
     ideal_for:
-      "Organizations that need a company website, customer portal, or internal tool.",
+      "Organizations that need a company website, customer portal, or internal tool with its own backend.",
     icon: "globe",
   },
   {
-    slug: "backend-api",
-    title: "Backend & API Engineering",
-    short_description:
-      "Secure, well-documented APIs and data layers for your products.",
-    full_description:
-      "We design and implement backend services with clear data models, validated inputs, and documented endpoints, so front-end and mobile clients can integrate with confidence.",
-    deliverables: [
-      "REST API design and implementation",
-      "Database schema and migrations",
-      "Authentication and permissions",
-      "API documentation",
-    ],
-    technologies: ["Python", "Django", "Django REST Framework", "PostgreSQL"],
-    ideal_for:
-      "Teams that need a dependable backend for a new product or an existing client app.",
-    icon: "server",
-  },
-  {
     slug: "mobile-development",
-    title: "Mobile Application Development",
+    title: "Mobile Application Development (Flutter)",
     short_description:
-      "Cross-platform mobile apps that connect to your backend.",
+      "Android and iOS apps from a single Flutter codebase that connect to your API.",
     full_description:
-      "We build mobile applications for Android and iOS that share a single codebase where practical, with attention to usability, offline behavior, and API integration.",
+      "We build mobile applications in Flutter and Dart that run on both Android and iOS from one codebase. The apps connect to your backend over REST APIs and handle local data carefully.",
     deliverables: [
-      "Cross-platform app for Android and iOS",
-      "Backend and API integration",
+      "Flutter app for Android and iOS",
+      "REST API integration",
       "Secure local data handling",
       "Release build preparation",
     ],
-    technologies: ["React Native", "Flutter", "TypeScript"],
+    technologies: ["Flutter", "Dart", "REST APIs", "Firebase"],
     ideal_for:
       "Businesses that want a mobile companion to their web platform or a new mobile-first product.",
     icon: "smartphone",
   },
   {
     slug: "ai-integration",
-    title: "AI Integration & Chatbots",
+    title: "AI & Machine Learning Integration",
     short_description:
-      "Add practical AI features and chat assistants to your product.",
+      "Add chat assistants and custom machine learning models to your product.",
     full_description:
-      "We integrate language models and related services into existing products, including chat assistants grounded in your own content, with sensible limits and fallbacks.",
+      "We build LLM assistants that answer from your own company data, and train custom machine learning models with the data pipelines they need. We connect both to your backend with input checks, usage limits, and fallbacks.",
     deliverables: [
-      "Chatbot design and implementation",
-      "LLM API integration",
-      "Content-grounded responses",
-      "Usage and error handling",
+      "LLM assistant grounded in company data",
+      "Custom ML model training and evaluation",
+      "Data pipelines for training and inference",
+      "Backend integration with guardrails",
     ],
-    technologies: ["Python", "Django", "LLM APIs", "Next.js"],
+    technologies: ["Python", "scikit-learn", "PyTorch", "LLM APIs", "Django"],
     ideal_for:
-      "Teams that want to add support, search, or assistant features to an existing product.",
+      "Teams that want to add assistants, search, or predictions to an existing product.",
     icon: "bot",
+  },
+  {
+    slug: "cybersecurity",
+    title: "Cybersecurity & Application Hardening",
+    short_description:
+      "Review and strengthen the security of your web and API applications.",
+    full_description:
+      "We harden authentication, access control, and sessions, and validate API inputs following OWASP guidance. We also review applications before launch and fix the vulnerabilities we find.",
+    deliverables: [
+      "Authentication, RBAC, and session hardening",
+      "OWASP-aligned API and input validation",
+      "Pre-launch security review",
+      "Vulnerability fixes and a written report",
+    ],
+    technologies: ["OWASP guidelines", "Django", "JWT", "OAuth 2.0"],
+    ideal_for:
+      "Teams preparing to launch, or running an application that has not had a security review.",
+    icon: "shield",
   },
   {
     slug: "ui-ux-design",

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Lock, Menu, Sparkles } from "lucide-react";
+import { Lock, Menu } from "lucide-react";
 import {
   LayoutGroup,
   motion,
@@ -14,7 +14,6 @@ import {
 
 import { PUBLIC_NAV_ITEMS, SITE_INFO } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { useChatbot } from "@/components/chatbot/ChatbotContext";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -66,15 +65,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const { open: chatOpen, openChat, toggleChat, shortcutLabel } = useChatbot();
-
   const closeMenu = () => setOpen(false);
-
-  const openChatFromMenu = () => {
-    setOpen(false);
-    // Defer so the Sheet's focus restore finishes before the chat drawer takes focus.
-    requestAnimationFrame(() => openChat());
-  };
 
   return (
     <header
@@ -140,18 +131,6 @@ export function Navbar() {
             <Lock className="size-3.5" aria-hidden="true" />
             Team Portal
           </Link>
-          <button
-            type="button"
-            onClick={toggleChat}
-            aria-expanded={chatOpen}
-            aria-haspopup="dialog"
-            aria-keyshortcuts="Control+I Meta+I"
-            title={`Ask AI (${shortcutLabel})`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-50 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
-          >
-            <Sparkles className="size-3.5 text-[#1D4ED8]" aria-hidden="true" />
-            Ask AI
-          </button>
           <Button
             asChild
             className="h-9 rounded-full bg-[#1D4ED8] px-5 font-semibold text-white hover:bg-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
@@ -160,17 +139,7 @@ export function Navbar() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
-          <button
-            type="button"
-            onClick={toggleChat}
-            aria-expanded={chatOpen}
-            aria-haspopup="dialog"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-slate-900 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
-          >
-            <Sparkles className="size-3.5 text-[#1D4ED8]" aria-hidden="true" />
-            Ask AI
-          </button>
+        <div className="lg:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
@@ -218,18 +187,6 @@ export function Navbar() {
                     </Link>
                   );
                 })}
-                <button
-                  type="button"
-                  onClick={openChatFromMenu}
-                  aria-haspopup="dialog"
-                  className="flex min-h-[44px] items-center gap-2 rounded-md border-l-2 border-transparent px-3 text-left text-base text-slate-700 outline-none transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-[#1D4ED8]"
-                >
-                  <Sparkles
-                    className="size-4 text-[#1D4ED8]"
-                    aria-hidden="true"
-                  />
-                  Ask AI
-                </button>
               </nav>
 
               <div className="mt-auto flex flex-col gap-3 px-4 pb-6">

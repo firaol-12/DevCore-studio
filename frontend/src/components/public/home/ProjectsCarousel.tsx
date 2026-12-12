@@ -25,7 +25,25 @@ export type CarouselProject = Pick<
   | "status"
   | "technologies"
   | "thumbnail_url"
+  | "live_demo_url"
 >;
+
+/** Hostname of the live demo URL, else a devcore.studio path for the wireframe. */
+export function previewLabel(
+  project: Pick<CarouselProject, "slug" | "live_demo_url">,
+): string {
+  if (project.live_demo_url) {
+    try {
+      const url = new URL(project.live_demo_url);
+      if (url.protocol === "http:" || url.protocol === "https:") {
+        return url.hostname.replace(/^www\./, "");
+      }
+    } catch {
+      // Not a valid URL; use the fallback below.
+    }
+  }
+  return `devcore.studio/${project.slug}`;
+}
 
 const MAX_TECH = 4;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -117,7 +135,7 @@ export function ProjectsCarousel({
           transition={{ duration: reduceMotion ? 0.15 : 0.35, ease: EASE }}
           className="grid grid-cols-1 md:grid-cols-2"
         >
-          <div className="relative aspect-video overflow-hidden md:aspect-auto md:min-h-[320px]">
+          <div className="relative aspect-video min-h-[240px] overflow-hidden md:aspect-auto md:min-h-[320px]">
             {project.thumbnail_url ? (
               <Image
                 src={project.thumbnail_url}
@@ -138,6 +156,7 @@ export function ProjectsCarousel({
                   category={project.category}
                   title={project.title}
                   active={inView}
+                  urlLabel={previewLabel(project)}
                 />
               </div>
             )}

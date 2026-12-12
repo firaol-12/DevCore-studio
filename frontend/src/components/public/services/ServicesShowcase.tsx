@@ -10,6 +10,7 @@ import {
   Globe,
   Palette,
   Server,
+  ShieldCheck,
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
@@ -25,6 +26,7 @@ const ICONS: Record<ServiceItem["icon"], LucideIcon> = {
   smartphone: Smartphone,
   bot: Bot,
   palette: Palette,
+  shield: ShieldCheck,
 };
 
 const focusRing =

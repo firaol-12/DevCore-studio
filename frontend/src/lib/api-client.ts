@@ -230,21 +230,30 @@ function replyService(text: string): ChatResponse | null {
     (s) => text.includes(s.slug.replace(/-/g, " ")) || text.includes(s.title.toLowerCase()),
   ) ?? matchServiceByKeyword(text);
   if (!service) return null;
+  const path = `/services?service=${service.slug}`;
   return {
-    reply: `${service.title}: ${service.full_description}\nDeliverables: ${service.deliverables.join(", ")}.\nTechnologies: ${service.technologies.join(", ")}.\nIdeal for: ${service.ideal_for}`,
-    sources: ["/services"],
+    reply: `${service.title}: ${service.full_description}\nDeliverables: ${service.deliverables.join(", ")}.\nTechnologies: ${service.technologies.join(", ")}.\nIdeal for: ${service.ideal_for}\nLearn more: ${path}`,
+    sources: [path],
   };
 }
 
+// Checked in priority order so specific topics win over broad ones
+// (e.g. "web app security" is a security question, not a web question).
+const SERVICE_KEYWORDS: ReadonlyArray<readonly [string, RegExp]> = [
+  ["cybersecurity", /\b(security|cybersecurity|cyber|owasp|auth|authentication|authorization|rbac|vulnerability|vulnerabilities|penetration|pentest|hardening)\b/],
+  ["mobile-development", /\b(flutter|dart|mobile|android|ios|app store|play store)\b/],
+  ["ai-integration", /\b(ai|ml|machine learning|chatbot|chatbots|llm|llms|model|models)\b/],
+  ["ui-ux-design", /\b(ui|ux|design|figma|prototype|prototyping|wireframe|wireframes)\b/],
+  ["web-development", /\b(web|website|websites|web app|web apps|frontend|backend|django|api|apis|rest|database|databases|postgres|postgresql|next\.js|nextjs)\b/],
+];
+
 function matchServiceByKeyword(text: string) {
-  const keywords: Record<string, RegExp> = {
-    "web-development": /\b(web|website|websites)\b/,
-    "backend-api": /\b(backend|api|apis)\b/,
-    "mobile-development": /\b(mobile|android|ios|app|apps)\b/,
-    "ai-integration": /\b(ai|chatbot|chatbots|llm)\b/,
-    "ui-ux-design": /\b(ui|ux|design|prototype|prototyping)\b/,
-  };
-  return SERVICES_LIST.find((s) => keywords[s.slug]?.test(text));
+  for (const [slug, pattern] of SERVICE_KEYWORDS) {
+    if (!pattern.test(text)) continue;
+    const service = SERVICES_LIST.find((s) => s.slug === slug);
+    if (service) return service;
+  }
+  return undefined;
 }
 
 function replyProjects(): ChatResponse {
@@ -321,11 +330,11 @@ function buildMockChatReply(message: string): ChatResponse {
   if (hasAny(text, [/\b(project|projects|portfolio|product|products|work)\b/])) {
     return replyProjects();
   }
+  const service = replyService(text);
+  if (service) return service;
   if (hasAny(text, [/\b(service|services|offer|offers|do you do|what do you do)\b/])) {
     return replyServices();
   }
-  const service = replyService(text);
-  if (service) return service;
   if (hasAny(text, [/^(hi|hello|hey|greetings|good (morning|afternoon|evening))\b/])) {
     return replyGreeting();
   }

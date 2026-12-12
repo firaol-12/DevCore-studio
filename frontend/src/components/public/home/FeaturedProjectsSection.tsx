@@ -20,6 +20,7 @@ function selectProjects(projects: Project[]): CarouselProject[] {
       status: p.status,
       technologies: p.technologies,
       thumbnail_url: p.thumbnail_url,
+      live_demo_url: p.live_demo_url,
     }));
 }
 

@@ -110,5 +110,5 @@ export interface ServiceItem {
   deliverables: string[];
   technologies: string[];
   ideal_for: string;
-  icon: "globe" | "server" | "smartphone" | "bot" | "palette";
+  icon: "globe" | "server" | "smartphone" | "bot" | "palette" | "shield";
 }

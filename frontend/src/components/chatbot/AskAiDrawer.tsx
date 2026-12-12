@@ -12,6 +12,7 @@ import {
   ChevronsRight,
   Copy,
   Maximize2,
+  MessageSquare,
   Minimize2,
   Square,
   ThumbsDown,
@@ -130,7 +131,7 @@ function errorMessage(): ChatUiMessage {
 export function AskAiDrawer() {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion();
-  const { open, closeChat, shortcutLabel } = useChatbot();
+  const { open, openChat, closeChat, shortcutLabel } = useChatbot();
 
   const [messages, setMessages] = useState<ChatUiMessage[]>([]);
   const [input, setInput] = useState("");
@@ -275,6 +276,30 @@ export function AskAiDrawer() {
       };
 
   return (
+    <>
+    {/*
+      The launcher stays mounted and only fades out while the drawer is open,
+      so the provider can restore focus to it when the drawer closes.
+    */}
+    <motion.button
+      type="button"
+      onClick={openChat}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      aria-keyshortcuts="Control+I Meta+I"
+      aria-hidden={open || undefined}
+      tabIndex={open ? -1 : 0}
+      title={`Ask AI (${shortcutLabel})`}
+      initial={false}
+      animate={open ? { opacity: 0, scale: 0.9, y: 8 } : { opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed right-5 bottom-5 z-40 flex items-center gap-2 rounded-full bg-[#1D4ED8] px-4 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-[#1E40AF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 ${
+        open ? "pointer-events-none" : ""
+      }`}
+    >
+      <MessageSquare className="size-4" aria-hidden="true" />
+      Ask AI
+    </motion.button>
     <AnimatePresence>
       {open && (
         <motion.div
@@ -502,5 +527,6 @@ export function AskAiDrawer() {
         </motion.aside>
       )}
     </AnimatePresence>
+    </>
   );
 }
