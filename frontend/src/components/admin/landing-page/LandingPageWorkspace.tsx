@@ -46,14 +46,14 @@ export function LandingPageWorkspace() {
 
   return (
     <Tabs defaultValue="projects" className="space-y-5">
-      <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-slate-100 p-1">
-        <TabsTrigger value="projects">Projects</TabsTrigger>
-        <TabsTrigger value="site-settings">Site Settings</TabsTrigger>
-        <TabsTrigger value="hero">Hero</TabsTrigger>
-        <TabsTrigger value="about">About</TabsTrigger>
-        <TabsTrigger value="team-section">Team Section</TabsTrigger>
-        <TabsTrigger value="services">Services</TabsTrigger>
-        <TabsTrigger value="preview">Draft Preview</TabsTrigger>
+      <TabsList className="inline-flex h-auto flex-wrap gap-1 rounded-full border border-adm-line bg-adm-fill p-1">
+        <TabsTrigger value="projects" className="rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[active]:bg-cobalt data-[active]:text-white data-[active]:shadow-none">Projects</TabsTrigger>
+        <TabsTrigger value="site-settings" className="rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[active]:bg-cobalt data-[active]:text-white data-[active]:shadow-none">Site Settings</TabsTrigger>
+        <TabsTrigger value="hero" className="rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[active]:bg-cobalt data-[active]:text-white data-[active]:shadow-none">Hero</TabsTrigger>
+        <TabsTrigger value="about" className="rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[active]:bg-cobalt data-[active]:text-white data-[active]:shadow-none">About</TabsTrigger>
+        <TabsTrigger value="team-section" className="rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[active]:bg-cobalt data-[active]:text-white data-[active]:shadow-none">Team Section</TabsTrigger>
+        <TabsTrigger value="services" className="rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[active]:bg-cobalt data-[active]:text-white data-[active]:shadow-none">Services</TabsTrigger>
+        <TabsTrigger value="preview" className="rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[active]:bg-cobalt data-[active]:text-white data-[active]:shadow-none">Draft Preview</TabsTrigger>
       </TabsList>
 
       <TabsContent value="projects">

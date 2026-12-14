@@ -26,27 +26,29 @@ export const EVENT_TYPE_META: Record<CalendarEventType, EventTypeVisual> = {
     shortLabel: "Deadline",
     icon: AlertCircle,
     pillClasses:
-      "border-rose-200/90 bg-rose-50 text-rose-800 hover:bg-rose-100/80",
-    badgeClasses: "border-rose-200 bg-rose-50 text-rose-700",
-    dotClass: "bg-rose-600",
+      "border-red-500/30 bg-red-500/15 text-red-700 [[data-theme=dark]_&]:text-red-300 hover:bg-red-500/20",
+    badgeClasses:
+      "border-red-500/30 bg-red-500/15 text-red-700 [[data-theme=dark]_&]:text-red-300",
+    dotClass: "bg-red-500",
   },
   event: {
     label: "Team Event",
     shortLabel: "Event",
     icon: CalendarDays,
     pillClasses:
-      "border-sky-200/90 bg-sky-50 text-sky-800 hover:bg-sky-100/80",
-    badgeClasses: "border-sky-200 bg-sky-50 text-sky-700",
-    dotClass: "bg-sky-600",
+      "border-cobalt/30 bg-cobalt/10 text-adm-accent hover:bg-cobalt/15",
+    badgeClasses: "border-cobalt/30 bg-cobalt/10 text-adm-accent",
+    dotClass: "bg-cobalt",
   },
   milestone: {
     label: "Project Milestone",
     shortLabel: "Milestone",
     icon: Flag,
     pillClasses:
-      "border-teal-200/90 bg-teal-50 text-teal-800 hover:bg-teal-100/80",
-    badgeClasses: "border-teal-200 bg-teal-50 text-teal-700",
-    dotClass: "bg-teal-600",
+      "border-amber-500/30 bg-amber-500/15 text-amber-800 [[data-theme=dark]_&]:text-amber-300 hover:bg-amber-500/20",
+    badgeClasses:
+      "border-amber-500/30 bg-amber-500/15 text-amber-800 [[data-theme=dark]_&]:text-amber-300",
+    dotClass: "bg-amber-500",
   },
 };
 

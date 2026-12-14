@@ -79,7 +79,7 @@ export function CalendarEventDetailDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent className="bg-white p-6 sm:max-w-md">
+        <DialogContent className="bg-adm-card p-6 sm:max-w-md">
           <DialogHeader className="space-y-2 pr-6">
             <div className="flex items-center gap-2">
               <Badge variant="outline" className={meta.badgeClasses}>
@@ -87,32 +87,32 @@ export function CalendarEventDetailDialog({
                 {meta.label}
               </Badge>
             </div>
-            <DialogTitle className="text-base font-semibold text-slate-900">
+            <DialogTitle className="text-base font-semibold text-adm-fg">
               {event.title}
             </DialogTitle>
-            <DialogDescription className="flex items-center gap-1.5 text-xs text-slate-500">
+            <DialogDescription className="flex items-center gap-1.5 text-xs text-adm-muted">
               <Calendar className="size-3.5" />
               {formatReadableDate(event.event_date)}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4">
-            <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 p-3.5">
-              <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+            <div className="rounded-lg border border-adm-line bg-adm-fill p-3.5">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                 Details
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-700">
+              <p className="mt-1.5 text-sm leading-relaxed text-adm-fg-2">
                 {event.description || "No description provided for this event."}
               </p>
             </div>
 
-            <div className="grid gap-2.5 text-xs text-slate-600">
+            <div className="grid gap-2.5 text-xs text-adm-fg-2">
               {linkedProject && (
-                <div className="flex items-center gap-2 rounded-lg border border-slate-200/80 px-3 py-2">
-                  <FolderKanban className="size-4 shrink-0 text-teal-700" />
+                <div className="flex items-center gap-2 rounded-lg border border-adm-line px-3 py-2">
+                  <FolderKanban className="size-4 shrink-0 text-adm-accent" />
                   <span>
                     Project:{" "}
-                    <strong className="font-medium text-slate-900">
+                    <strong className="font-medium text-adm-fg">
                       {linkedProject.title}
                     </strong>
                   </span>
@@ -120,11 +120,11 @@ export function CalendarEventDetailDialog({
               )}
 
               {event.created_by && (
-                <div className="flex items-center gap-2 rounded-lg border border-slate-200/80 px-3 py-2">
-                  <User className="size-4 shrink-0 text-slate-400" />
+                <div className="flex items-center gap-2 rounded-lg border border-adm-line px-3 py-2">
+                  <User className="size-4 shrink-0 text-adm-icon" />
                   <span>
                     Created by:{" "}
-                    <strong className="font-medium text-slate-900">
+                    <strong className="font-medium text-adm-fg">
                       {String(event.created_by)}
                     </strong>
                   </span>
@@ -161,7 +161,7 @@ export function CalendarEventDetailDialog({
                   onOpenChange(false);
                   onEdit(event);
                 }}
-                className="gap-1.5 bg-teal-700 text-white hover:bg-teal-800"
+                className="gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
               >
                 <Pencil className="size-3.5" />
                 <span>Edit</span>
@@ -172,7 +172,7 @@ export function CalendarEventDetailDialog({
       </Dialog>
 
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete calendar event?</AlertDialogTitle>
             <AlertDialogDescription>

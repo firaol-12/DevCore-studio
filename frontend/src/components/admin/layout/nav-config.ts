@@ -79,7 +79,7 @@ export function getAdminRouteMeta(pathname: string): AdminRouteMeta {
   if (!matched) {
     return {
       title: "Admin Dashboard",
-      description: "Internal company portfolio and team management workspace",
+      description: "DevCore Studio admin workspace",
       breadcrumbs: [{ label: "Admin", href: "/admin" }],
     };
   }

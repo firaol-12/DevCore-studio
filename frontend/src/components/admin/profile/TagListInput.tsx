@@ -74,14 +74,14 @@ export function TagListInput({
             <Badge
               key={item}
               variant="secondary"
-              className="gap-1 border border-slate-200/80 bg-slate-100 pr-1 text-xs font-medium text-slate-800"
+              className="gap-1 border border-adm-line bg-adm-fill pr-1 text-xs font-medium text-adm-fg-2"
             >
               <span>{item}</span>
               <button
                 type="button"
                 onClick={() => removeTag(item)}
                 aria-label={`Remove ${item}`}
-                className="rounded-sm p-0.5 text-slate-500 hover:bg-slate-200 hover:text-slate-900"
+                className="rounded-sm p-0.5 text-adm-icon hover:bg-adm-line-strong hover:text-adm-fg"
               >
                 <X className="size-3" />
               </button>

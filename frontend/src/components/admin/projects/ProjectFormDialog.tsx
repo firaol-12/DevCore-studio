@@ -246,9 +246,9 @@ export function ProjectFormDialog({
           <DialogTitle>
             {mode === "edit" ? "Edit Project" : "Create New Project"}
           </DialogTitle>
-          <DialogDescription className="text-xs">
+          <DialogDescription className="text-xs text-adm-muted">
             Matches{" "}
-            <code className="font-mono text-[11px]">
+            <code className="rounded bg-adm-fill px-1 py-0.5 font-mono text-[11px] text-adm-fg-2">
               /api/admin/projects/
             </code>{" "}
             schema. Publishing, featuring, and archiving are controlled from the
@@ -370,11 +370,11 @@ export function ProjectFormDialog({
           <div className="space-y-2">
             <Label>Contributors</Label>
             {teamMembers.length === 0 ? (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-adm-muted">
                 No team members loaded.
               </p>
             ) : (
-              <div className="grid max-h-40 gap-2 overflow-y-auto rounded-lg border border-slate-200 p-2.5 sm:grid-cols-2">
+              <div className="grid max-h-40 gap-2 overflow-y-auto rounded-lg border border-adm-line p-2.5 sm:grid-cols-2">
                 {teamMembers.map((member) => {
                   const selected = contributors.some(
                     (id) => String(id) === String(member.id)
@@ -387,8 +387,8 @@ export function ProjectFormDialog({
                       className={cn(
                         "flex items-center justify-between rounded-md border px-2.5 py-1.5 text-left text-xs transition-colors",
                         selected
-                          ? "border-teal-600 bg-teal-50 text-teal-900"
-                          : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                          ? "border-cobalt/30 bg-cobalt/10 text-adm-accent"
+                          : "border-adm-line bg-adm-card text-adm-fg-2 hover:bg-adm-fill"
                       )}
                     >
                       <span className="flex items-center gap-2 truncate">
@@ -403,7 +403,7 @@ export function ProjectFormDialog({
                         </span>
                       </span>
                       {selected ? (
-                        <Check className="size-3.5 shrink-0 text-teal-700" />
+                        <Check className="size-3.5 shrink-0 text-adm-accent" />
                       ) : null}
                     </button>
                   );
@@ -432,6 +432,7 @@ export function ProjectFormDialog({
                       size="sm"
                       disabled={isImageBusy || !onUploadImage}
                       onClick={() => imageInputRef.current?.click()}
+                      className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
                     >
                       {isImageBusy ? (
                         <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -444,7 +445,7 @@ export function ProjectFormDialog({
                 </div>
 
                 {images.length === 0 ? (
-                  <p className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <p className="flex items-center gap-1.5 text-xs text-adm-muted">
                     <ImageIcon className="size-3.5" />
                     No gallery images uploaded yet.
                   </p>
@@ -453,7 +454,7 @@ export function ProjectFormDialog({
                     {images.map((img, idx) => (
                       <div
                         key={String(img.id)}
-                        className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 p-2"
+                        className="flex items-center justify-between gap-2 rounded-lg border border-adm-line p-2"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -461,7 +462,7 @@ export function ProjectFormDialog({
                           alt={`Gallery ${idx + 1}`}
                           className="size-12 rounded object-cover"
                         />
-                        <span className="font-mono text-[11px] text-slate-500">
+                        <span className="font-mono text-[11px] text-adm-muted">
                           #{img.order}
                         </span>
                         <div className="flex items-center gap-1">
@@ -489,7 +490,7 @@ export function ProjectFormDialog({
                             size="icon"
                             disabled={isImageBusy}
                             onClick={() => void handleDeleteImage(img.id)}
-                            className="text-red-600 hover:bg-red-50"
+                            className="text-red-600 hover:bg-red-500/10"
                           >
                             <Trash2 className="size-3.5" />
                           </Button>
@@ -507,13 +508,14 @@ export function ProjectFormDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
+              className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-teal-700 text-white hover:bg-teal-800"
+              className="rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
             >
               {isSubmitting ? (
                 <Loader2 className="mr-1.5 size-4 animate-spin" />

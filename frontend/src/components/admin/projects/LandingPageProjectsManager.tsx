@@ -195,28 +195,17 @@ export function LandingPageProjectsManager({
       />
 
       {/* v1.0 Single Source of Truth Scope Banner */}
-      <div className="flex flex-col justify-between gap-3 rounded-xl border border-teal-200/80 bg-teal-50/65 px-4 py-3 text-teal-950 sm:flex-row sm:items-center">
-        <div className="flex items-start gap-2.5 sm:items-center">
-          <Info className="mt-0.5 size-4 shrink-0 text-teal-700 sm:mt-0" />
-          <p className="text-xs leading-relaxed">
-            <span className="font-semibold">
-              Shared Projects Source of Truth:
-            </span>{" "}
-            Projects marked <span className="font-semibold">Published</span>{" "}
-            appear on the public website immediately. Static Hero, About Us, and
-            Services copy live in{" "}
-            <code className="rounded bg-white/80 px-1 py-0.5 font-mono text-[11px]">
-              src/config/site.ts
-            </code>{" "}
-            for v1.0.
-          </p>
-        </div>
-
+      <div className="flex items-center gap-2 rounded-xl border border-adm-line bg-adm-fill px-3.5 py-2 text-xs text-adm-fg-2">
+        <Info className="size-4 shrink-0 text-adm-icon" />
+        <p className="flex-1">
+          <span className="font-semibold text-adm-fg">Shared Projects Source of Truth:</span>{" "}
+          Projects marked <span className="font-semibold">Published</span> appear on the public website immediately.
+        </p>
         <Button
           type="button"
           size="sm"
           onClick={openCreateModal}
-          className="shrink-0 gap-1.5 bg-teal-700 text-xs text-white hover:bg-teal-800"
+          className="shrink-0 gap-1.5 rounded-full bg-cobalt text-xs text-white hover:bg-cobalt-hover"
         >
           <Plus className="size-3.5" />
           <span>Add Project</span>
@@ -229,17 +218,17 @@ export function LandingPageProjectsManager({
           {
             label: "All Projects",
             value: summary.total,
-            tone: "text-slate-900",
+            tone: "text-adm-fg",
           },
           {
             label: "Published Live",
             value: summary.published,
-            tone: "text-teal-700",
+            tone: "text-adm-accent",
           },
           {
             label: "Unpublished Drafts",
             value: summary.unpublished,
-            tone: "text-slate-600",
+            tone: "text-adm-fg-2",
           },
           {
             label: "Featured",
@@ -249,10 +238,10 @@ export function LandingPageProjectsManager({
         ].map((metric) => (
           <Card
             key={metric.label}
-            className="border border-slate-200/90 bg-white shadow-xs ring-0"
+            className="rounded-2xl border border-adm-line bg-adm-card ring-0"
           >
             <CardContent className="py-1">
-              <p className="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+              <p className="font-mono text-[11px] font-semibold tracking-wider text-adm-muted uppercase">
                 {metric.label}
               </p>
               {isLoading ? (
@@ -273,20 +262,20 @@ export function LandingPageProjectsManager({
       </div>
 
       {/* Search & Filter Toolbar */}
-      <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-        <CardHeader className="border-b border-slate-100 pb-4">
+      <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+        <CardHeader className="border-b border-adm-line pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <Globe className="size-4 text-teal-700" />
+              <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+                <Globe className="size-4 text-adm-accent" />
                 <span>Projects & Products</span>
               </CardTitle>
-              <CardDescription className="text-xs text-slate-500">
+              <CardDescription className="text-xs text-adm-muted">
                 Manage all published and unpublished projects synced with the
                 public portfolio
               </CardDescription>
             </div>
-            <span className="text-xs text-slate-500 tabular-nums">
+            <span className="text-xs text-adm-muted tabular-nums">
               {isLoading
                 ? "Loading..."
                 : `${filteredProjects.length} of ${projects.length} projects`}
@@ -297,7 +286,7 @@ export function LandingPageProjectsManager({
         <CardContent className="pt-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-adm-icon" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -310,7 +299,7 @@ export function LandingPageProjectsManager({
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear project search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-adm-muted hover:bg-adm-fill hover:text-adm-fg"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -382,7 +371,7 @@ export function LandingPageProjectsManager({
                   variant="ghost"
                   size="sm"
                   onClick={clearFilters}
-                  className="text-xs text-slate-600"
+                  className="rounded-full border border-adm-line-strong text-xs text-adm-fg hover:bg-adm-fill"
                 >
                   Clear
                 </Button>
@@ -398,7 +387,7 @@ export function LandingPageProjectsManager({
           {Array.from({ length: 4 }).map((_, idx) => (
             <Card
               key={idx}
-              className="border border-slate-200/90 bg-white shadow-xs ring-0"
+              className="rounded-2xl border border-adm-line bg-adm-card ring-0"
             >
               <CardContent className="space-y-4 py-2">
                 <Skeleton className="h-36 w-full rounded-lg" />
@@ -409,13 +398,13 @@ export function LandingPageProjectsManager({
           ))}
         </div>
       ) : projectsError && projects.length === 0 ? (
-        <Card className="border border-dashed border-slate-200 bg-white shadow-xs ring-0">
+        <Card className="rounded-2xl border border-dashed border-adm-line bg-adm-card ring-0">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <AlertCircle className="size-8 text-slate-400" />
-            <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <AlertCircle className="size-8 text-adm-muted" />
+            <p className="mt-2.5 text-sm font-medium text-adm-fg">
               Unable to load projects from `/api/admin/projects/`
             </p>
-            <p className="mt-1 max-w-md text-xs text-slate-500">
+            <p className="mt-1 max-w-md text-xs text-adm-muted">
               {projectsError.message}
             </p>
             <Button
@@ -423,7 +412,7 @@ export function LandingPageProjectsManager({
               variant="outline"
               size="sm"
               onClick={refetch}
-              className="mt-4 gap-1.5"
+              className="mt-4 gap-1.5 rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
             >
               <RefreshCw className="size-3.5" />
               Retry
@@ -431,15 +420,15 @@ export function LandingPageProjectsManager({
           </CardContent>
         </Card>
       ) : filteredProjects.length === 0 ? (
-        <Card className="border border-dashed border-slate-200 bg-white shadow-xs ring-0">
+        <Card className="rounded-2xl border border-dashed border-adm-line bg-adm-card ring-0">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <FolderKanban className="size-8 text-slate-400" />
-            <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <FolderKanban className="size-8 text-adm-muted" />
+            <p className="mt-2.5 text-sm font-medium text-adm-fg">
               {hasFilters
                 ? "No projects match your filters"
                 : "No projects created yet"}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-adm-muted">
               {hasFilters
                 ? "Try clearing your search or visibility/status filters."
                 : "Add your first project to populate the admin dashboard and public portfolio."}
@@ -450,7 +439,7 @@ export function LandingPageProjectsManager({
                 variant="outline"
                 size="sm"
                 onClick={clearFilters}
-                className="mt-4"
+                className="mt-4 rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
               >
                 Reset Filters
               </Button>
@@ -459,7 +448,7 @@ export function LandingPageProjectsManager({
                 type="button"
                 size="sm"
                 onClick={openCreateModal}
-                className="mt-4 gap-1.5 bg-teal-700 text-white hover:bg-teal-800"
+                className="mt-4 gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
               >
                 <Plus className="size-3.5" />
                 Add Project
@@ -490,10 +479,10 @@ export function LandingPageProjectsManager({
                   transition={{ duration: 0.2 }}
                 >
                   <Card
-                    className="flex h-full flex-col overflow-hidden border border-slate-200/90 bg-white py-0 shadow-xs ring-0 transition-colors hover:border-slate-300"
+                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-adm-line bg-adm-card py-0 ring-0 transition-colors hover:border-adm-line-strong"
                   >
                 {/* Thumbnail Header */}
-                <div className="relative h-40 w-full border-b border-slate-100 bg-slate-100/80">
+                <div className="relative h-40 w-full border-b border-adm-line bg-adm-fill">
                   {coverUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -502,7 +491,7 @@ export function LandingPageProjectsManager({
                       className="size-full object-cover"
                     />
                   ) : (
-                    <div className="flex size-full flex-col items-center justify-center gap-1 text-slate-400">
+                    <div className="flex size-full flex-col items-center justify-center gap-1 text-adm-muted">
                       <ImageIcon className="size-7" strokeWidth={1.5} />
                       <span className="text-[11px] font-medium">
                         No thumbnail uploaded
@@ -515,10 +504,10 @@ export function LandingPageProjectsManager({
                     <Badge
                       variant="outline"
                       className={cn(
-                        "bg-white/95 text-[11px] font-medium shadow-xs",
+                        "bg-adm-card text-[11px] font-medium",
                         isPublic
-                          ? "border-teal-300 text-teal-800"
-                          : "border-slate-300 text-slate-600"
+                          ? "border-cobalt/30 text-adm-accent"
+                          : "border-adm-line-strong text-adm-muted"
                       )}
                     >
                       {isPublic ? (
@@ -532,7 +521,7 @@ export function LandingPageProjectsManager({
                     {project.is_featured && (
                       <Badge
                         variant="outline"
-                        className="border-amber-300 bg-amber-50/95 text-[11px] font-medium text-amber-800 shadow-xs"
+                        className="border-amber-300 bg-amber-50/95 text-[11px] font-medium text-amber-800"
                       >
                         <Star className="mr-1 size-3 fill-amber-500 text-amber-500" />
                         Featured
@@ -542,7 +531,7 @@ export function LandingPageProjectsManager({
                     {project.is_archived && (
                       <Badge
                         variant="outline"
-                        className="border-slate-300 bg-slate-100/95 text-[11px] font-medium text-slate-700 shadow-xs"
+                        className="border-adm-line-strong bg-adm-fill text-[11px] font-medium text-adm-muted"
                       >
                         Archived
                       </Badge>
@@ -555,13 +544,13 @@ export function LandingPageProjectsManager({
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-[11px] font-semibold tracking-wide text-teal-700 uppercase">
+                        <p className="font-mono text-[11px] font-semibold tracking-wider text-adm-accent uppercase">
                           {project.category}
                         </p>
                         <button
                           type="button"
                           onClick={() => setDetailProject(project)}
-                          className="mt-0.5 text-left text-base font-semibold text-slate-900 transition-colors hover:text-teal-700"
+                          className="mt-0.5 text-left text-base font-semibold text-adm-fg transition-colors hover:text-adm-accent"
                         >
                           {project.title}
                         </button>
@@ -580,28 +569,28 @@ export function LandingPageProjectsManager({
                       </Badge>
                     </div>
 
-                    <p className="line-clamp-2 text-xs leading-relaxed text-slate-600">
+                    <p className="line-clamp-2 text-xs leading-relaxed text-adm-fg-2">
                       {project.short_description}
                     </p>
 
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-500">Progress</span>
-                        <span className="font-semibold text-slate-800 tabular-nums">
+                        <span className="text-adm-muted">Progress</span>
+                        <span className="font-semibold tabular-nums text-adm-fg">
                           {progressValue}%
                         </span>
                       </div>
                       <Progress
                         value={progressValue}
-                        className="w-full [&_[data-slot=progress-indicator]]:bg-teal-700 [&_[data-slot=progress-track]]:h-1.5 [&_[data-slot=progress-track]]:bg-slate-100"
+                        className="w-full [&_[data-slot=progress-indicator]]:bg-cobalt [&_[data-slot=progress-track]]:h-1.5 [&_[data-slot=progress-track]]:bg-adm-fill"
                       />
                     </div>
                   </div>
 
                   {/* Quick Visibility Controls + CRUD Actions */}
-                  <div className="space-y-3 border-t border-slate-100 pt-3">
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-50/80 px-3 py-2">
-                      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+                  <div className="space-y-3 border-t border-adm-line pt-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-adm-fill px-3 py-2">
+                      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-adm-fg-2">
                         <Switch
                           size="sm"
                           checked={isPublic}
@@ -616,7 +605,7 @@ export function LandingPageProjectsManager({
                         <span>Published</span>
                       </label>
 
-                      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+                      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-adm-fg-2">
                         <Switch
                           size="sm"
                           checked={project.is_featured}
@@ -627,7 +616,7 @@ export function LandingPageProjectsManager({
                         <span>Featured</span>
                       </label>
 
-                      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+                      <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-adm-fg-2">
                         <Switch
                           size="sm"
                           checked={Boolean(project.is_archived)}
@@ -645,7 +634,7 @@ export function LandingPageProjectsManager({
                         variant="ghost"
                         size="sm"
                         onClick={() => setDetailProject(project)}
-                        className="gap-1.5 text-xs text-slate-600 hover:text-slate-900"
+                        className="gap-1.5 text-xs text-adm-fg-2 hover:text-adm-fg"
                       >
                         <Eye className="size-3.5" />
                         <span>Inspect</span>
@@ -657,7 +646,7 @@ export function LandingPageProjectsManager({
                           variant="outline"
                           size="sm"
                           onClick={() => openEditModal(project)}
-                          className="gap-1.5 text-xs"
+                          className="gap-1.5 rounded-full border-adm-line-strong text-xs text-adm-fg hover:bg-adm-fill"
                         >
                           <Pencil className="size-3.5" />
                           <span>Edit</span>
@@ -668,7 +657,7 @@ export function LandingPageProjectsManager({
                           size="sm"
                           disabled={!isAdmin && !isPreviewMode}
                           onClick={() => setDeleteTarget(project)}
-                          className="gap-1.5 text-xs"
+                          className="gap-1.5 rounded-full text-xs"
                         >
                           <Trash2 className="size-3.5" />
                           <span>Delete</span>
@@ -713,7 +702,7 @@ export function LandingPageProjectsManager({
           if (!open && !isDeleting) setDeleteTarget(null);
         }}
       >
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-adm-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete project?</AlertDialogTitle>
             <AlertDialogDescription>

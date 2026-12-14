@@ -81,13 +81,13 @@ export function RecentProjectsList({
 
   return (
     <>
-      <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-        <CardHeader className="flex flex-col gap-3 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <Card className="rounded-2xl border-adm-line bg-adm-card ring-0">
+        <CardHeader className="flex flex-col gap-3 border-b border-adm-line pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <CardTitle className="text-base font-semibold text-slate-900">
+            <CardTitle className="text-base font-semibold text-adm-fg">
               Recent & Ongoing Projects
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-adm-muted">
               Active delivery progress, timelines, and assigned team members
             </CardDescription>
           </div>
@@ -96,7 +96,7 @@ export function RecentProjectsList({
             <div
               role="group"
               aria-label="Filter projects by status"
-              className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+              className="inline-flex rounded-full border border-adm-line bg-adm-fill p-0.5"
             >
               {(["All", "Ongoing", "Completed"] as StatusFilter[]).map(
                 (tab) => (
@@ -105,10 +105,10 @@ export function RecentProjectsList({
                     type="button"
                     onClick={() => setStatusFilter(tab)}
                     className={cn(
-                      "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                      "rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
                       statusFilter === tab
-                        ? "bg-white text-slate-900 shadow-xs"
-                        : "text-slate-600 hover:text-slate-900"
+                        ? "bg-cobalt text-white"
+                        : "text-adm-fg-2 hover:text-adm-fg"
                     )}
                   >
                     {tab}
@@ -121,7 +121,7 @@ export function RecentProjectsList({
               asChild
               variant="ghost"
               size="sm"
-              className="gap-1 text-xs text-teal-700 hover:bg-teal-50 hover:text-teal-800"
+              className="gap-1 text-xs text-adm-accent hover:bg-adm-fill hover:text-adm-accent"
             >
               <Link href="/admin/landing-page">
                 <span>All Projects</span>
@@ -137,7 +137,7 @@ export function RecentProjectsList({
               {Array.from({ length: 3 }).map((_, idx) => (
                 <div
                   key={idx}
-                  className="rounded-lg border border-slate-200/80 p-4"
+                  className="rounded-2xl border border-adm-line p-4"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-2">
@@ -157,12 +157,12 @@ export function RecentProjectsList({
               ))}
             </div>
           ) : error && projects.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50/50 px-4 py-10 text-center">
-              <AlertCircle className="size-8 text-slate-400" />
-              <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-adm-line bg-adm-fill/50 px-4 py-10 text-center">
+              <AlertCircle className="size-8 text-adm-muted" />
+              <p className="mt-2.5 text-sm font-medium text-adm-fg">
                 Unable to load projects from `/api/admin/projects/`
               </p>
-              <p className="mt-1 max-w-md text-xs text-slate-500">
+              <p className="mt-1 max-w-md text-xs text-adm-muted">
                 {error.message}
               </p>
               <Button
@@ -177,13 +177,13 @@ export function RecentProjectsList({
               </Button>
             </div>
           ) : filteredProjects.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50/50 px-4 py-10 text-center">
-              <FolderOpen className="size-8 text-slate-400" />
-              <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-adm-line bg-adm-fill/50 px-4 py-10 text-center">
+              <FolderOpen className="size-8 text-adm-muted" />
+              <p className="mt-2.5 text-sm font-medium text-adm-fg">
                 No {statusFilter === "All" ? "" : `${statusFilter.toLowerCase()} `}
                 projects found
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-adm-muted">
                 {projects.length === 0
                   ? "Projects added in Update Landing Page will appear here automatically."
                   : "Try switching the status filter above to view other projects."}
@@ -211,7 +211,7 @@ export function RecentProjectsList({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.2 }}
-                      className="group rounded-xl border border-slate-200/90 bg-white p-4 transition-colors hover:border-teal-300/80 hover:bg-slate-50/40"
+                      className="group rounded-2xl border border-adm-line bg-adm-card p-4 transition-colors hover:border-adm-line-strong hover:bg-adm-fill/40"
                     >
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div className="min-w-0 space-y-1">
@@ -219,7 +219,7 @@ export function RecentProjectsList({
                           <button
                             type="button"
                             onClick={() => setSelectedProject(project)}
-                            className="text-left text-sm font-semibold text-slate-900 transition-colors hover:text-teal-700 focus-visible:underline focus-visible:outline-none"
+                            className="text-left text-sm font-semibold text-adm-fg transition-colors hover:text-adm-accent focus-visible:underline focus-visible:outline-none"
                           >
                             {project.title}
                           </button>
@@ -228,19 +228,19 @@ export function RecentProjectsList({
                             className={cn(
                               "text-[11px] font-medium",
                               project.status === "Completed"
-                                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                : "border-amber-200 bg-amber-50 text-amber-800"
+                                ? "border-emerald-500/30 bg-emerald-500/15 text-emerald-800 [[data-theme=dark]_&]:text-emerald-300"
+                                : "border-amber-500/30 bg-amber-500/15 text-amber-800 [[data-theme=dark]_&]:text-amber-300"
                             )}
                           >
                             {project.status}
                           </Badge>
                           {project.category && (
-                            <span className="text-[11px] font-medium text-slate-400">
+                            <span className="text-[11px] font-medium text-adm-muted">
                               {project.category}
                             </span>
                           )}
                         </div>
-                        <p className="line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        <p className="line-clamp-2 text-xs leading-relaxed text-adm-fg-2">
                           {project.short_description}
                         </p>
                       </div>
@@ -250,7 +250,7 @@ export function RecentProjectsList({
                         variant="outline"
                         size="sm"
                         onClick={() => setSelectedProject(project)}
-                        className="shrink-0 gap-1.5 border-slate-200 text-xs text-slate-700 hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-800"
+                        className="shrink-0 gap-1.5 border-adm-line text-xs text-adm-fg-2 hover:border-adm-line-strong hover:bg-adm-fill hover:text-adm-fg"
                       >
                         <Eye className="size-3.5" />
                         <span>Details</span>
@@ -260,35 +260,35 @@ export function RecentProjectsList({
                     {/* Progress Bar */}
                     <div className="mt-3.5 space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-medium text-slate-500">
+                        <span className="font-medium text-adm-muted">
                           Progress
                         </span>
-                        <span className="font-semibold text-slate-800 tabular-nums">
+                        <span className="font-semibold text-adm-fg tabular-nums">
                           {progressValue}%
                         </span>
                       </div>
                       <Progress
                         value={progressValue}
-                        className="w-full [&_[data-slot=progress-indicator]]:bg-teal-700 [&_[data-slot=progress-track]]:h-1.5 [&_[data-slot=progress-track]]:bg-slate-100"
+                        className="w-full [&_[data-slot=progress-indicator]]:bg-cobalt [&_[data-slot=progress-track]]:h-1.5 [&_[data-slot=progress-track]]:bg-adm-fill"
                       />
                     </div>
 
                     {/* Footer Meta: Dates & Team Members */}
-                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-adm-line pt-3">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-adm-muted">
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="size-3.5 text-slate-400" />
+                          <Calendar className="size-3.5 text-adm-icon" />
                           Start:{" "}
-                          <strong className="font-medium text-slate-700">
+                          <strong className="font-medium text-adm-fg-2">
                             {formatShortDate(project.start_date)}
                           </strong>
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="size-3.5 text-slate-400" />
+                          <Calendar className="size-3.5 text-adm-icon" />
                           {project.status === "Completed"
                             ? "Completed:"
                             : "Expected:"}{" "}
-                          <strong className="font-medium text-slate-700">
+                          <strong className="font-medium text-adm-fg-2">
                             {formatShortDate(project.completion_date)}
                           </strong>
                         </span>
@@ -296,7 +296,7 @@ export function RecentProjectsList({
 
                       <div className="flex items-center gap-2">
                         {memberIds.length === 0 ? (
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-adm-muted">
                             Unassigned
                           </span>
                         ) : (
@@ -312,7 +312,7 @@ export function RecentProjectsList({
                                     key={String(memberId)}
                                     size="sm"
                                     title={label}
-                                    className="ring-2 ring-white"
+                                    className="ring-2 ring-adm-card"
                                   >
                                     {member?.avatar_url ? (
                                       <AvatarImage
@@ -320,7 +320,7 @@ export function RecentProjectsList({
                                         alt={label}
                                       />
                                     ) : null}
-                                    <AvatarFallback className="bg-teal-700/10 text-[10px] font-semibold text-teal-800">
+                                    <AvatarFallback className="bg-cobalt text-[10px] font-semibold text-white">
                                       {member
                                         ? getInitials(member.full_name)
                                         : `#${memberId}`}
@@ -329,12 +329,12 @@ export function RecentProjectsList({
                                 );
                               })}
                               {extraMembersCount > 0 && (
-                                <span className="flex size-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600 ring-2 ring-white">
+                                <span className="flex size-6 items-center justify-center rounded-full bg-adm-fill text-[10px] font-semibold text-adm-fg-2 ring-2 ring-adm-card">
                                   +{extraMembersCount}
                                 </span>
                               )}
                             </div>
-                            <span className="hidden text-xs text-slate-500 md:inline">
+                            <span className="hidden text-xs text-adm-muted md:inline">
                               {memberIds
                                 .slice(0, 2)
                                 .map(

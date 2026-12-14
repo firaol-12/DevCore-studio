@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { BackendStatusBanner } from "@/components/admin/BackendStatusBanner";
+import { STATUS_TONE } from "@/components/admin/ui/status-tone";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -169,15 +170,15 @@ export function TeamDirectory() {
       />
 
       {/* Search, Role Filter & Layout Toolbar */}
-      <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-        <CardHeader className="border-b border-slate-100 pb-4">
+      <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+        <CardHeader className="border-b border-adm-line pb-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <Users className="size-4 text-teal-700" />
+              <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+                <Users className="size-4 text-adm-accent" />
                 <span>Team Directory</span>
               </CardTitle>
-              <CardDescription className="text-xs text-slate-500">
+              <CardDescription className="text-xs text-adm-muted">
                 Browse team members, roles, responsibilities, skills, and
                 project contributions
               </CardDescription>
@@ -189,14 +190,14 @@ export function TeamDirectory() {
                   type="button"
                   size="sm"
                   onClick={() => setInviteOpen(true)}
-                  className="gap-1.5 bg-[#16314A] text-[#E8EFF3] hover:bg-[#2E4F6B]"
+                  className="gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
                 >
                   <UserPlus className="size-3.5" />
                   <span>Invite Member</span>
                 </Button>
               )}
 
-              <span className="text-xs text-slate-500 tabular-nums">
+              <span className="text-xs text-adm-muted tabular-nums">
                 {isLoading
                   ? "Loading..."
                   : `${filteredMembers.length} of ${members.length} members`}
@@ -205,7 +206,7 @@ export function TeamDirectory() {
               <div
                 role="group"
                 aria-label="Toggle directory layout"
-                className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+                className="inline-flex rounded-lg border border-adm-line bg-adm-fill p-0.5"
               >
                 <button
                   type="button"
@@ -215,8 +216,8 @@ export function TeamDirectory() {
                   className={cn(
                     "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors",
                     viewMode === "grid"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-adm-card text-adm-fg"
+                      : "text-adm-fg-2 hover:text-adm-fg"
                   )}
                 >
                   <LayoutGrid className="size-3.5" />
@@ -230,8 +231,8 @@ export function TeamDirectory() {
                   className={cn(
                     "inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium transition-colors",
                     viewMode === "table"
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-adm-card text-adm-fg"
+                      : "text-adm-fg-2 hover:text-adm-fg"
                   )}
                 >
                   <TableIcon className="size-3.5" />
@@ -245,7 +246,7 @@ export function TeamDirectory() {
         <CardContent className="pt-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-adm-icon" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -258,7 +259,7 @@ export function TeamDirectory() {
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-adm-icon hover:bg-adm-fill hover:text-adm-fg"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -296,7 +297,7 @@ export function TeamDirectory() {
                 variant="ghost"
                 size="sm"
                 onClick={clearFilters}
-                className="shrink-0 text-xs text-slate-600 hover:text-slate-900"
+                className="shrink-0 text-xs text-adm-fg-2 hover:text-adm-fg"
               >
                 Clear filters
               </Button>
@@ -311,7 +312,7 @@ export function TeamDirectory() {
           {Array.from({ length: 4 }).map((_, idx) => (
             <Card
               key={idx}
-              className="border border-slate-200/90 bg-white shadow-xs ring-0"
+              className="rounded-2xl border border-adm-line bg-adm-card ring-0"
             >
               <CardContent className="space-y-4 py-2">
                 <div className="flex items-center gap-3">
@@ -328,13 +329,13 @@ export function TeamDirectory() {
           ))}
         </div>
       ) : teamError && members.length === 0 ? (
-        <Card className="border border-dashed border-slate-200 bg-white shadow-xs ring-0">
+        <Card className="rounded-2xl border border-dashed border-adm-line bg-adm-card ring-0">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <AlertCircle className="size-8 text-slate-400" />
-            <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <AlertCircle className="size-8 text-adm-icon" />
+            <p className="mt-2.5 text-sm font-medium text-adm-fg">
               Unable to load team members from `/api/admin/team/`
             </p>
-            <p className="mt-1 max-w-md text-xs text-slate-500">
+            <p className="mt-1 max-w-md text-xs text-adm-muted">
               {teamError.message}
             </p>
             <Button
@@ -350,13 +351,13 @@ export function TeamDirectory() {
           </CardContent>
         </Card>
       ) : filteredMembers.length === 0 ? (
-        <Card className="border border-dashed border-slate-200 bg-white shadow-xs ring-0">
+        <Card className="rounded-2xl border border-dashed border-adm-line bg-adm-card ring-0">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <Users className="size-8 text-slate-400" />
-            <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <Users className="size-8 text-adm-icon" />
+            <p className="mt-2.5 text-sm font-medium text-adm-fg">
               No matching team members found
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-adm-muted">
               {hasActiveFilters
                 ? "Try adjusting your search query or selected role filter."
                 : "No team member profiles have been returned by the backend yet."}
@@ -387,7 +388,7 @@ export function TeamDirectory() {
                 transition={{ duration: 0.2 }}
               >
                 <Card
-                  className="group flex h-full flex-col border border-slate-200/90 bg-white shadow-xs ring-0 transition-colors hover:border-teal-300/80"
+                  className="group flex h-full flex-col rounded-2xl border border-adm-line bg-adm-card ring-0 transition-colors hover:border-adm-line-strong"
                 >
               <CardContent className="flex flex-1 flex-col justify-between gap-4 py-1">
                 <div className="space-y-3.5">
@@ -395,7 +396,7 @@ export function TeamDirectory() {
                     <div className="flex min-w-0 items-center gap-3">
                       <Avatar
                         size="lg"
-                        className="size-12 shrink-0 border border-slate-200"
+                        className="size-12 shrink-0 border border-adm-line"
                       >
                         {member.avatar_url ? (
                           <AvatarImage
@@ -403,7 +404,7 @@ export function TeamDirectory() {
                             alt={member.full_name}
                           />
                         ) : null}
-                        <AvatarFallback className="bg-teal-700/10 text-sm font-semibold text-teal-800">
+                        <AvatarFallback className="bg-cobalt/10 text-sm font-semibold text-adm-accent">
                           {getInitials(member.full_name)}
                         </AvatarFallback>
                       </Avatar>
@@ -412,11 +413,11 @@ export function TeamDirectory() {
                         <button
                           type="button"
                           onClick={() => setSelectedMember(member)}
-                          className="truncate text-left text-sm font-semibold text-slate-900 transition-colors hover:text-teal-700 focus-visible:underline focus-visible:outline-none"
+                          className="truncate text-left text-sm font-semibold text-adm-fg transition-colors hover:text-adm-accent focus-visible:underline focus-visible:outline-none"
                         >
                           {member.full_name}
                         </button>
-                        <p className="truncate text-xs font-medium text-teal-800">
+                        <p className="truncate text-xs font-medium text-adm-accent">
                           {member.role}
                         </p>
                       </div>
@@ -427,43 +428,43 @@ export function TeamDirectory() {
                       className={cn(
                         "shrink-0 text-[10px]",
                         member.is_active
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                          : "border-slate-200 bg-slate-100 text-slate-500"
+                          ? STATUS_TONE.success
+                          : "border-adm-line bg-adm-fill text-adm-muted"
                       )}
                     >
                       {member.is_active ? "Active" : "Inactive"}
                     </Badge>
                   </div>
 
-                  <p className="line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <p className="line-clamp-2 text-xs leading-relaxed text-adm-fg-2">
                     {member.bio ||
                       member.short_bio ||
                       "No biography provided."}
                   </p>
 
-                  <div className="rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2">
-                    <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                  <div className="rounded-lg border border-adm-line bg-adm-fill px-3 py-2">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-adm-muted">
                       Main Responsibility
                     </p>
-                    <p className="mt-0.5 line-clamp-2 text-xs text-slate-700">
+                    <p className="mt-0.5 line-clamp-2 text-xs text-adm-fg-2">
                       {member.responsibilities || "Not specified"}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                <div className="flex items-center justify-between gap-2 border-t border-adm-line pt-3">
                   <div className="flex min-w-0 flex-wrap gap-1">
                     {member.skills.slice(0, 2).map((skill) => (
                       <Badge
                         key={skill}
                         variant="secondary"
-                        className="bg-slate-100 text-[10px] font-medium text-slate-700"
+                        className="bg-adm-fill text-[10px] font-medium text-adm-fg-2"
                       >
                         {skill}
                       </Badge>
                     ))}
                     {member.skills.length > 2 && (
-                      <span className="self-center text-[10px] font-medium text-slate-400">
+                      <span className="self-center text-[10px] font-medium text-adm-muted">
                         +{member.skills.length - 2}
                       </span>
                     )}
@@ -474,7 +475,7 @@ export function TeamDirectory() {
                     variant="outline"
                     size="sm"
                     onClick={() => setSelectedMember(member)}
-                    className="shrink-0 gap-1.5 border-slate-200 text-xs text-slate-700 hover:border-teal-300 hover:bg-teal-50/50 hover:text-teal-800"
+                    className="shrink-0 gap-1.5 border-adm-line text-xs text-adm-fg-2 hover:border-adm-line-strong hover:bg-adm-fill hover:text-adm-fg"
                   >
                     <Eye className="size-3.5" />
                     <span>View Details</span>
@@ -487,59 +488,59 @@ export function TeamDirectory() {
           </AnimatePresence>
         </div>
       ) : (
-        <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
+        <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
           <CardContent className="p-0">
             <Table>
               <TableHeader>
-                <TableRow className="bg-slate-50/80 hover:bg-slate-50/80">
-                  <TableHead className="pl-4">Member</TableHead>
-                  <TableHead>Role</TableHead>
-                  <TableHead className="hidden md:table-cell">
+                <TableRow className="bg-adm-fill hover:bg-adm-fill">
+                  <TableHead className="pl-4 font-mono text-[11px] uppercase tracking-wider text-adm-muted">Member</TableHead>
+                  <TableHead className="font-mono text-[11px] uppercase tracking-wider text-adm-muted">Role</TableHead>
+                  <TableHead className="hidden font-mono text-[11px] uppercase tracking-wider text-adm-muted md:table-cell">
                     Short Bio
                   </TableHead>
-                  <TableHead className="hidden lg:table-cell">
+                  <TableHead className="hidden font-mono text-[11px] uppercase tracking-wider text-adm-muted lg:table-cell">
                     Main Responsibility
                   </TableHead>
-                  <TableHead className="pr-4 text-right">Details</TableHead>
+                  <TableHead className="pr-4 text-right font-mono text-[11px] uppercase tracking-wider text-adm-muted">Details</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {filteredMembers.map((member) => (
                   <TableRow
                     key={String(member.id)}
-                    className="cursor-pointer hover:bg-slate-50/70"
+                    className="cursor-pointer border-adm-line hover:bg-adm-fill/60"
                     onClick={() => setSelectedMember(member)}
                   >
                     <TableCell className="pl-4">
                       <div className="flex items-center gap-3">
-                        <Avatar size="default" className="border border-slate-200">
+                        <Avatar size="default" className="border border-adm-line">
                           {member.avatar_url ? (
                             <AvatarImage
                               src={member.avatar_url}
                               alt={member.full_name}
                             />
                           ) : null}
-                          <AvatarFallback className="bg-teal-700/10 text-xs font-semibold text-teal-800">
+                          <AvatarFallback className="bg-cobalt/10 text-xs font-semibold text-adm-accent">
                             {getInitials(member.full_name)}
                           </AvatarFallback>
                         </Avatar>
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-slate-900">
+                          <p className="truncate text-sm font-medium text-adm-fg">
                             {member.full_name}
                           </p>
-                          <p className="truncate text-xs text-slate-500">
+                          <p className="truncate text-xs text-adm-muted">
                             {member.email}
                           </p>
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell className="text-xs font-medium text-teal-800">
+                    <TableCell className="text-xs font-medium text-adm-accent">
                       {member.title || member.role}
                     </TableCell>
-                    <TableCell className="hidden max-w-xs truncate text-xs text-slate-600 md:table-cell">
+                    <TableCell className="hidden max-w-xs truncate text-xs text-adm-fg-2 md:table-cell">
                       {member.bio || member.short_bio}
                     </TableCell>
-                    <TableCell className="hidden max-w-xs truncate text-xs text-slate-600 lg:table-cell">
+                    <TableCell className="hidden max-w-xs truncate text-xs text-adm-fg-2 lg:table-cell">
                       {member.responsibilities}
                     </TableCell>
                     <TableCell className="pr-4 text-right">
@@ -649,7 +650,7 @@ export function TeamDirectory() {
               <Button
                 type="submit"
                 disabled={isInviting}
-                className="bg-teal-700 text-white hover:bg-teal-800"
+                className="rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
               >
                 {isInviting ? (
                   <Loader2 className="mr-1.5 size-4 animate-spin" />

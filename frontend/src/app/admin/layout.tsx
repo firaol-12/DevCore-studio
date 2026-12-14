@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { AdminShell } from "@/components/admin/layout/AdminShell";
 
 export const metadata: Metadata = {
-  title: "Admin Dashboard | Company Portal",
-  description: "Internal company portfolio and team management dashboard.",
+  title: "Admin Dashboard | DevCore Studio",
+  description: "DevCore Studio admin workspace.",
 };
 
 export default function AdminLayout({

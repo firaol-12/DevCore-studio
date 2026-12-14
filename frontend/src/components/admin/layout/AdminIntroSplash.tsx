@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Building2 } from "lucide-react";
+
+import { AdminBrandMark } from "./AdminBrandMark";
 
 const INTRO_STORAGE_KEY = "arctic_harbor_admin_intro_v1";
 const emptySubscribe = () => () => {};
@@ -47,10 +48,11 @@ export function AdminIntroSplash() {
       {visible && (
         <motion.div
           key="admin-intro-splash"
+          data-admin-root=""
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#08131F] via-[#16314A] to-[#2E4F6B] text-[#E8EFF3]"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-adm-page text-adm-fg"
           aria-hidden="true"
         >
           <div className="flex flex-col items-center px-6 text-center">
@@ -58,9 +60,9 @@ export function AdminIntroSplash() {
               initial={{ opacity: 0, scale: 0.72, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 320, damping: 22 }}
-              className="flex size-14 items-center justify-center rounded-2xl bg-[#E8EFF3] text-[#16314A] shadow-xl"
+              className="flex items-center justify-center"
             >
-              <Building2 className="size-7" strokeWidth={2} />
+              <AdminBrandMark size={56} className="drop-shadow-xl" />
             </motion.div>
 
             <motion.div
@@ -70,7 +72,7 @@ export function AdminIntroSplash() {
               className="mt-4 space-y-1"
             >
               <p className="text-lg font-semibold tracking-tight text-[#E8EFF3]">
-                Company Portal
+                DevCore Studio
               </p>
               <p className="text-xs text-[#A9BDC9]">Admin Workspace</p>
             </motion.div>

@@ -86,15 +86,15 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: 0.1, ease: "easeOut" }}
     >
-      <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-        <CardHeader className="border-b border-slate-100 pb-3">
+      <Card className="rounded-2xl border-adm-line bg-adm-card ring-0">
+        <CardHeader className="border-b border-adm-line pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-[#08131F]">
-                <Activity className="size-4 text-[#2E4F6B]" />
+              <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+                <Activity className="size-4 text-adm-icon" />
                 <span>Project Pipeline Graph</span>
               </CardTitle>
-              <CardDescription className="text-xs text-[#5F7F98]">
+              <CardDescription className="text-xs text-adm-muted">
                 Hover any point to inspect live volume across project stages
               </CardDescription>
             </div>
@@ -107,7 +107,7 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.15 }}
-                  className="rounded-full border border-[#A9BDC9] bg-[#E8EFF3] px-3 py-1 text-xs font-medium text-[#16314A] tabular-nums"
+                  className="rounded-full border border-adm-line bg-adm-fill px-3 py-1 text-xs font-medium text-adm-fg tabular-nums"
                 >
                   {activePoint.label}: <strong>{activePoint.value}</strong> (
                   {activePoint.pct}%)
@@ -133,8 +133,8 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
                 x2="0"
                 y2="1"
               >
-                <stop offset="0%" stopColor="#2E4F6B" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#A9BDC9" stopOpacity="0.03" />
+                <stop offset="0%" stopColor="#1D4ED8" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#1D4ED8" stopOpacity="0.03" />
               </linearGradient>
             </defs>
 
@@ -148,8 +148,7 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
                   y1={y}
                   x2={width - padX}
                   y2={y}
-                  stroke="#A9BDC9"
-                  strokeOpacity={0.45}
+                  stroke="rgba(169,189,201,0.5)"
                   strokeDasharray="3 3"
                   strokeWidth="1"
                 />
@@ -165,8 +164,7 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
                   y1={padTop}
                   x2={activePoint.x}
                   y2={padTop + plotH}
-                  stroke="#16314A"
-                  strokeOpacity={0.35}
+                  stroke="rgba(169,189,201,0.6)"
                   strokeDasharray="4 4"
                   strokeWidth="1.5"
                   initial={{ opacity: 0 }}
@@ -186,11 +184,11 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
               transition={{ duration: 0.6, delay: 0.2 }}
             />
 
-            {/* Animated Line Stroke */}
+            {/* Animated Line Stroke — primary series cobalt #1D4ED8 */}
             <motion.path
               d={linePath}
               fill="none"
-              stroke="#16314A"
+              stroke="#1D4ED8"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -219,8 +217,8 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
                     cx={pt.x}
                     cy={pt.y}
                     r="4.5"
-                    fill={isHovered ? "#16314A" : "#E8EFF3"}
-                    stroke="#2E4F6B"
+                    fill={isHovered ? "#1D4ED8" : "transparent"}
+                    stroke="#1D4ED8"
                     strokeWidth="2.5"
                     initial={{ scale: 0, opacity: 0 }}
                     animate={{
@@ -235,8 +233,8 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
                     textAnchor="middle"
                     className={
                       isHovered
-                        ? "fill-[#08131F] text-[12px] font-bold tabular-nums"
-                        : "fill-[#16314A] text-[11px] font-semibold tabular-nums"
+                        ? "fill-adm-fg text-[12px] font-bold tabular-nums"
+                        : "fill-adm-fg-2 text-[11px] font-semibold tabular-nums"
                     }
                   >
                     {pt.value}
@@ -247,8 +245,8 @@ export function OverviewCharts({ overview, projects }: OverviewChartsProps) {
                     textAnchor="middle"
                     className={
                       isHovered
-                        ? "fill-[#16314A] text-[11px] font-semibold"
-                        : "fill-[#5F7F98] text-[11px]"
+                        ? "fill-adm-fg-2 text-[11px] font-semibold"
+                        : "fill-adm-muted text-[11px]"
                     }
                   >
                     {pt.label}

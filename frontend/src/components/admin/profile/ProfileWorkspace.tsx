@@ -41,10 +41,10 @@ export function ProfileWorkspace() {
       />
 
       <Tabs defaultValue="profile" className="space-y-5">
-        <TabsList className="h-10 border border-slate-200 bg-white p-1">
+        <TabsList className="inline-flex h-auto flex-wrap gap-1 rounded-full border border-adm-line bg-adm-fill p-1">
           <TabsTrigger
             value="profile"
-            className="gap-2 px-4 text-xs font-medium data-active:bg-teal-50 data-active:text-teal-800"
+            className="gap-2 rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[state=active]:bg-cobalt data-[state=active]:text-white data-[state=active]:shadow-none"
           >
             <UserCircle className="size-4" />
             <span>Personal Profile</span>
@@ -52,13 +52,13 @@ export function ProfileWorkspace() {
 
           <TabsTrigger
             value="journal"
-            className="gap-2 px-4 text-xs font-medium data-active:bg-teal-50 data-active:text-teal-800"
+            className="gap-2 rounded-full px-3.5 py-1.5 text-sm text-adm-fg-2 hover:text-adm-fg data-[state=active]:bg-cobalt data-[state=active]:text-white data-[state=active]:shadow-none"
           >
             <BookOpen className="size-4" />
             <span>Private Weekly Journal</span>
             <Badge
               variant="secondary"
-              className="ml-0.5 bg-slate-100 px-1.5 text-[10px] text-slate-700 tabular-nums"
+              className="ml-0.5 bg-adm-fill px-1.5 text-[10px] text-adm-fg-2 tabular-nums data-[state=active]:bg-white/20 data-[state=active]:text-white"
             >
               {journals.length}
             </Badge>

@@ -52,6 +52,20 @@
   --color-pub-inverse-hover: var(--inverse-hover);
   --color-pub-nav: var(--nav-surface);
   --color-pub-nav-line: var(--nav-border);
+  --color-adm-page: var(--adm-page);
+  --color-adm-chrome: var(--adm-chrome);
+  --color-adm-header: var(--adm-header);
+  --color-adm-card: var(--adm-card);
+  --color-adm-fill: var(--adm-fill);
+  --color-adm-active: var(--adm-active);
+  --color-adm-line: var(--adm-line);
+  --color-adm-line-strong: var(--adm-line-strong);
+  --color-adm-input-line: var(--adm-input-line);
+  --color-adm-fg: var(--adm-fg);
+  --color-adm-fg-2: var(--adm-fg-2);
+  --color-adm-muted: var(--adm-muted);
+  --color-adm-icon: var(--adm-icon);
+  --color-adm-accent: var(--adm-accent);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-sans);
@@ -219,6 +233,78 @@ html[data-theme="dark"] [data-public-root] {
   --nav-border: rgba(169, 189, 201, 0.2);
   --accent-cobalt-hover: #2563EB;
 }
+
+/* Admin portal (/login, /admin/*) light/dark theme tokens.
+   Handoff for Zikra: see .kiro/specs/admin-arctic-harbor/design.md.
+   Scoped with :has([data-admin-root]) on <html> rather than on a wrapper,
+   because shadcn dialogs, selects, popovers and dropdowns portal to <body>
+   and must inherit these values too. Pages without a [data-admin-root]
+   element (the public site) never match, and no existing :root value is
+   changed outside this scope. Same `data-theme` attribute and
+   "devcore-theme" storage key as the public site; the `.dark` class is not
+   used. Small muted text is #4F6E86 / #8EA8BC (AA on every admin surface);
+   #5F7F98 is for icons only. Accent text and focus rings are #60A5FA in dark
+   because cobalt is 2.8:1 on #08131F. */
+:root:has([data-admin-root]) {
+  color-scheme: light;
+  --adm-page: #F4F7F9;
+  --adm-chrome: #FFFFFF;
+  --adm-header: rgba(255, 255, 255, 0.9);
+  --adm-card: #FFFFFF;
+  --adm-fill: #E8EFF3;
+  --adm-active: #E8EFF3;
+  --adm-line: rgba(169, 189, 201, 0.5);
+  --adm-line-strong: rgba(169, 189, 201, 0.7);
+  /* Form field borders need 3:1 against the card (WCAG 1.4.11). */
+  --adm-input-line: #7E98AC;
+  --input: #7E98AC;
+  --adm-fg: #08131F;
+  --adm-fg-2: #2E4F6B;
+  --adm-muted: #4F6E86;
+  --adm-icon: #5F7F98;
+  --adm-accent: #1D4ED8;
+}
+
+html[data-theme="dark"]:has([data-admin-root]) {
+  color-scheme: dark;
+  --adm-page: #08131F;
+  --adm-chrome: #0D1C2E;
+  --adm-header: rgba(8, 19, 31, 0.9);
+  --adm-card: #16314A;
+  --adm-fill: #0D1C2E;
+  --adm-active: #16314A;
+  --adm-line: rgba(169, 189, 201, 0.2);
+  --adm-line-strong: rgba(169, 189, 201, 0.35);
+  --adm-input-line: #5F7F98;
+  --adm-fg: #E8EFF3;
+  --adm-fg-2: #A9BDC9;
+  --adm-muted: #8EA8BC;
+  --adm-icon: #8EA8BC;
+  --adm-accent: #60A5FA;
+  --accent-cobalt-hover: #2563EB;
+  /* shadcn primitives (Input, Select, Dialog, DropdownMenu, Tabs, Skeleton,
+     Sonner) read these, so they follow the admin dark theme without edits
+     to src/components/ui. */
+  --background: #08131F;
+  --foreground: #E8EFF3;
+  --card: #16314A;
+  --card-foreground: #E8EFF3;
+  --popover: #16314A;
+  --popover-foreground: #E8EFF3;
+  --primary: #1D4ED8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #0D1C2E;
+  --secondary-foreground: #E8EFF3;
+  --muted: #0D1C2E;
+  --muted-foreground: #8EA8BC;
+  --accent: #1B3854;
+  --accent-foreground: #E8EFF3;
+  --destructive: #F87171;
+  --border: rgba(169, 189, 201, 0.2);
+  --input: #5F7F98;
+  --ring: #60A5FA;
+}
+
 .dark {
   --background: #08131f;
   --foreground: #e8eff3;
@@ -263,6 +349,10 @@ html[data-theme="dark"] [data-public-root] {
   [data-public-root],
   [data-public-root] * {
     --tw-ring-offset-color: var(--surface-page);
+  }
+  /* Same fix for the admin portal, including portaled dialogs and menus. */
+  :root:has([data-admin-root]) * {
+    --tw-ring-offset-color: var(--adm-card);
   }
   html {
     scroll-behavior: smooth;

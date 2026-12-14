@@ -57,12 +57,12 @@ export function TeamSectionEditorCard({
   };
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
-        <CardTitle className="text-base font-semibold text-slate-900">
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
+        <CardTitle className="text-base font-semibold text-adm-fg">
           Team Section
         </CardTitle>
-        <CardDescription className="text-xs text-slate-500">
+        <CardDescription className="text-xs text-adm-muted">
           Heading and introduction displayed above the public team preview.
         </CardDescription>
       </CardHeader>
@@ -105,7 +105,12 @@ export function TeamSectionEditorCard({
           </div>
 
           <div className="flex justify-end">
-            <Button type="submit" disabled={isSaving}>
+            <Button
+              type="submit"
+              disabled={isSaving}
+              variant="outline"
+              className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
+            >
               {isSaving ? (
                 <Loader2 className="mr-1.5 size-4 animate-spin" />
               ) : (

@@ -51,7 +51,7 @@ export function ProjectStatsCards({
           ? "No projects loaded"
           : `${stats.completionRate}% overall completion rate`,
       icon: FolderKanban,
-      iconClasses: "border-[#A9BDC9] bg-[#E8EFF3] text-[#16314A]",
+      iconClasses: "bg-adm-fill text-adm-accent",
     },
     {
       label: "Completed Projects",
@@ -61,7 +61,7 @@ export function ProjectStatsCards({
           ? "Awaiting project data"
           : `${stats.completed} of ${stats.total} delivered`,
       icon: CheckCircle2,
-      iconClasses: "border-[#A9BDC9] bg-[#dce6ed] text-[#2E4F6B]",
+      iconClasses: "bg-emerald-500/15 text-emerald-700 [[data-theme=dark]_&]:text-emerald-300",
     },
     {
       label: "Ongoing Projects",
@@ -71,7 +71,7 @@ export function ProjectStatsCards({
           ? "No active builds in progress"
           : `${stats.ongoing} currently in active development`,
       icon: Clock3,
-      iconClasses: "border-[#A9BDC9] bg-[#E8EFF3] text-[#5F7F98]",
+      iconClasses: "bg-amber-500/15 text-amber-700 [[data-theme=dark]_&]:text-amber-300",
     },
   ];
 
@@ -81,7 +81,7 @@ export function ProjectStatsCards({
         {Array.from({ length: 3 }).map((_, idx) => (
           <Card
             key={idx}
-            className="border border-slate-200/90 bg-white shadow-xs ring-0"
+            className="rounded-2xl border-adm-line bg-adm-card ring-0"
           >
             <CardContent className="flex items-start justify-between gap-4 py-1">
               <div className="space-y-2.5">
@@ -114,22 +114,22 @@ export function ProjectStatsCards({
                 ease: "easeOut",
               }}
             >
-              <Card className="border border-slate-200/90 bg-white shadow-xs ring-0 transition-colors hover:border-slate-300/90">
+              <Card className="rounded-2xl border-adm-line bg-adm-card ring-0 transition-colors hover:border-adm-line-strong">
                 <CardContent className="flex items-start justify-between gap-4 py-1">
                   <div className="min-w-0 space-y-1">
-                    <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                       {item.label}
                     </p>
-                    <p className="text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
+                    <p className="text-3xl font-semibold tracking-tight text-adm-fg tabular-nums">
                       <AnimatedCounter value={item.value} />
                     </p>
-                    <p className="truncate text-xs text-slate-500">
+                    <p className="truncate text-xs text-adm-muted">
                       {item.caption}
                     </p>
                   </div>
 
                   <div
-                    className={`flex size-10 shrink-0 items-center justify-center rounded-lg border ${item.iconClasses}`}
+                    className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${item.iconClasses}`}
                   >
                     <Icon className="size-5" />
                   </div>

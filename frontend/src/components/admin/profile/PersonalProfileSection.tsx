@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 
+import { STATUS_TONE } from "@/components/admin/ui/status-tone";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -226,15 +227,15 @@ export function PersonalProfileSection({
     photoPreviewUrl ?? profile?.photo ?? profile?.avatar_url ?? undefined;
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-1">
-            <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-              <UserCircle className="size-4 text-teal-700" />
+            <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+              <UserCircle className="size-4 text-adm-accent" />
               <span>My Profile</span>
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-adm-muted">
               Synced with{" "}
               <code className="font-mono text-[11px]">
                 /api/admin/me/profile/
@@ -264,7 +265,7 @@ export function PersonalProfileSection({
             <Skeleton className="h-28 w-full rounded-xl" />
           </div>
         ) : error && !profile ? (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-900">
+          <div className={`flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3 text-xs ${STATUS_TONE.danger}`}>
             <div className="flex items-center gap-2">
               <AlertCircle className="size-4 shrink-0" />
               <span>{error.message}</span>
@@ -275,13 +276,13 @@ export function PersonalProfileSection({
             </Button>
           </div>
         ) : !profile ? (
-          <p className="text-xs text-slate-500">No profile loaded.</p>
+          <p className="text-xs text-adm-muted">No profile loaded.</p>
         ) : isEditing ? (
           <form onSubmit={(e) => void handleSubmit(e)} className="space-y-5">
             <div className="flex flex-wrap items-center gap-4">
-              <Avatar className="size-16 border border-slate-200">
+              <Avatar className="size-16 border border-adm-line">
                 <AvatarImage src={displayPhoto} alt={fullName} />
-                <AvatarFallback className="bg-teal-50 text-sm font-semibold text-teal-800">
+                <AvatarFallback className="bg-cobalt/10 text-sm font-semibold text-adm-accent">
                   {getInitials(fullName)}
                 </AvatarFallback>
               </Avatar>
@@ -319,7 +320,7 @@ export function PersonalProfileSection({
                 {formErrors.photo ? (
                   <p className="text-xs text-rose-600">{formErrors.photo}</p>
                 ) : (
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-adm-muted">
                     JPEG, PNG, or WebP (max 5 MB)
                   </p>
                 )}
@@ -365,12 +366,12 @@ export function PersonalProfileSection({
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 px-3.5 py-2.5">
+            <div className="flex items-center justify-between rounded-lg border border-adm-line bg-adm-fill px-3.5 py-2.5">
               <div>
-                <p className="text-xs font-medium text-slate-800">
+                <p className="text-xs font-medium text-adm-fg">
                   Public Profile Visibility
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-adm-muted">
                   Show your profile on the public team page
                 </p>
               </div>
@@ -450,7 +451,7 @@ export function PersonalProfileSection({
                       setSocialLinks((prev) => prev.filter((_, i) => i !== idx))
                     }
                   >
-                    <Trash2 className="size-4 text-slate-500" />
+                    <Trash2 className="size-4 text-adm-icon" />
                   </Button>
                 </div>
               ))}
@@ -468,7 +469,7 @@ export function PersonalProfileSection({
               <Button
                 type="submit"
                 disabled={isSaving}
-                className="bg-[#16314A] text-[#E8EFF3] hover:bg-[#2E4F6B]"
+                className="rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
               >
                 {isSaving ? (
                   <Loader2 className="mr-1.5 size-4 animate-spin" />
@@ -483,20 +484,20 @@ export function PersonalProfileSection({
           <div className="space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-4">
-                <Avatar className="size-16 border border-slate-200">
+                <Avatar className="size-16 border border-adm-line">
                   <AvatarImage src={displayPhoto} alt={profile.full_name} />
-                  <AvatarFallback className="bg-teal-50 text-sm font-semibold text-teal-800">
+                  <AvatarFallback className="bg-cobalt/10 text-sm font-semibold text-adm-accent">
                     {getInitials(profile.full_name)}
                   </AvatarFallback>
                 </Avatar>
                 <div>
-                  <h3 className="text-base font-semibold text-slate-900">
+                  <h3 className="text-base font-semibold text-adm-fg">
                     {profile.full_name}
                   </h3>
-                  <p className="text-xs font-medium text-teal-700">
+                  <p className="text-xs font-medium text-adm-accent">
                     {profile.title || profile.role}
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-adm-muted">
                     <Mail className="size-3" />
                     <span>{profile.email}</span>
                   </p>
@@ -507,8 +508,8 @@ export function PersonalProfileSection({
                 variant="outline"
                 className={
                   profile.is_public !== false
-                    ? "border-emerald-200 bg-emerald-50 text-[11px] text-emerald-800"
-                    : "border-slate-200 bg-slate-100 text-[11px] text-slate-600"
+                    ? STATUS_TONE.success
+                    : "border-adm-line bg-adm-fill text-[11px] text-adm-muted"
                 }
               >
                 <Globe className="mr-1 size-3" />
@@ -516,23 +517,23 @@ export function PersonalProfileSection({
               </Badge>
             </div>
 
-            <Separator />
+            <Separator className="bg-adm-line" />
 
             <div>
-              <p className="mb-1 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                 Bio
               </p>
-              <p className="text-xs leading-relaxed text-slate-700">
+              <p className="text-xs leading-relaxed text-adm-fg-2">
                 {profile.bio || profile.short_bio || "No bio added yet."}
               </p>
             </div>
 
             <div>
-              <p className="mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                 Skills
               </p>
               {profile.skills.length === 0 ? (
-                <p className="text-xs text-slate-400">No skills added yet.</p>
+                <p className="text-xs text-adm-muted">No skills added yet.</p>
               ) : (
                 <div className="flex flex-wrap gap-1.5">
                   {profile.skills.map((skill) => (
@@ -550,7 +551,7 @@ export function PersonalProfileSection({
 
             {(profile.social_links?.length ?? 0) > 0 && (
               <div>
-                <p className="mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                <p className="mb-1.5 font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                   Social Links
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -560,11 +561,11 @@ export function PersonalProfileSection({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-adm-line px-3 py-1.5 text-xs font-medium text-adm-fg-2 hover:bg-adm-fill"
                     >
                       <Link2 className="size-3.5" />
                       <span className="capitalize">{link.platform}</span>
-                      <ExternalLink className="size-3 text-slate-400" />
+                      <ExternalLink className="size-3 text-adm-icon" />
                     </a>
                   ))}
                 </div>

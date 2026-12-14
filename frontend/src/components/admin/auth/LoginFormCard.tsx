@@ -7,7 +7,6 @@ import { motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowLeft,
-  Building2,
   Eye,
   EyeOff,
   Loader2,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { AdminBrandMark } from "@/components/admin/layout/AdminBrandMark";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -26,6 +26,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTheme } from "@/components/providers/ThemeProvider";
+import { ThemeToggle } from "@/components/public/ThemeToggle";
 import { Toaster } from "@/components/ui/sonner";
 import { normalizeApiError } from "@/lib/admin-api-client";
 import { loginAuth, requestPasswordReset } from "@/lib/api/auth";
@@ -37,6 +39,7 @@ interface LoginErrors {
 
 export function LoginFormCard() {
   const router = useRouter();
+  const { resolved } = useTheme();
   const searchParams = useSearchParams();
   const sessionExpired = searchParams.get("reason") === "session_expired";
 
@@ -115,7 +118,22 @@ export function LoginFormCard() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#08131F] via-[#16314A] to-[#2E4F6B] px-4 py-10 text-[#08131F]">
+    <div
+      data-admin-root=""
+      className="relative flex min-h-screen flex-col items-center justify-center bg-adm-page px-4 py-10 text-adm-fg"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(29,78,216,0.08),transparent_60%)]"
+      />
+      <div
+        data-public-root
+        className="contents"
+      >
+        <div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+          <ThemeToggle tone="light" />
+        </div>
+      </div>
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -124,26 +142,24 @@ export function LoginFormCard() {
       >
         {/* Brand Identity */}
         <div className="flex flex-col items-center text-center">
-          <div className="flex size-11 items-center justify-center rounded-xl bg-[#E8EFF3] text-[#16314A] shadow-md">
-            <Building2 className="size-5" strokeWidth={2} />
-          </div>
-          <h1 className="mt-3 text-xl font-semibold tracking-tight text-[#E8EFF3]">
-            Company Portal
+          <AdminBrandMark size={44} />
+          <h1 className="mt-3 text-xl font-semibold tracking-tight text-adm-fg">
+            DevCore Studio
           </h1>
-          <p className="mt-1 text-xs text-[#A9BDC9]">
-            Internal Admin & Team Workspace
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-adm-muted">
+            Admin Workspace
           </p>
         </div>
 
-        <Card className="border border-[#A9BDC9]/40 bg-white/95 shadow-xl ring-0 backdrop-blur">
-          <CardHeader className="border-b border-[#E8EFF3] pb-4">
-            <CardTitle className="flex items-center gap-2 text-base font-semibold text-[#08131F]">
-              <Lock className="size-4 text-[#2E4F6B]" />
+        <Card className="rounded-2xl border border-adm-line bg-adm-card shadow-none ring-0">
+          <CardHeader className="border-b border-adm-line pb-4">
+            <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+              <Lock className="size-4 text-adm-icon" />
               <span>Sign in to your account</span>
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-adm-muted">
               Authenticate via{" "}
-              <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[11px]">
+              <code className="rounded bg-adm-fill px-1 py-0.5 font-mono text-[11px] text-adm-fg-2">
                 /api/auth/login/
               </code>{" "}
               to access the dashboard
@@ -154,9 +170,9 @@ export function LoginFormCard() {
             {sessionExpired && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-950"
+                className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/15 px-3.5 py-2.5 text-xs text-amber-800 [[data-theme=dark]_&]:text-amber-300"
               >
-                <AlertCircle className="mt-0.5 size-4 shrink-0 text-amber-700" />
+                <AlertCircle className="mt-0.5 size-4 shrink-0 text-amber-700 [[data-theme=dark]_&]:text-amber-400" />
                 <span>
                   Your session expired or requires authentication. Please sign
                   in again.
@@ -167,9 +183,9 @@ export function LoginFormCard() {
             {submitError && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-900"
+                className="flex items-start gap-2.5 rounded-lg border border-red-500/30 bg-red-500/15 px-3.5 py-2.5 text-xs text-red-700 [[data-theme=dark]_&]:text-red-300"
               >
-                <AlertCircle className="mt-0.5 size-4 shrink-0 text-rose-600" />
+                <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-600 [[data-theme=dark]_&]:text-red-400" />
                 <span>{submitError}</span>
               </div>
             )}
@@ -214,7 +230,7 @@ export function LoginFormCard() {
                         setSubmitError(null);
                         setErrors({});
                       }}
-                      className="text-xs font-medium text-teal-700 hover:text-teal-800"
+                      className="text-xs font-medium text-adm-accent hover:text-adm-accent/80"
                     >
                       Forgot password?
                     </button>
@@ -243,7 +259,7 @@ export function LoginFormCard() {
                       aria-label={
                         showPassword ? "Hide password" : "Show password"
                       }
-                      className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                      className="absolute top-1/2 right-2.5 -translate-y-1/2 text-adm-icon hover:text-adm-fg-2"
                     >
                       {showPassword ? (
                         <EyeOff className="size-4" />
@@ -259,7 +275,7 @@ export function LoginFormCard() {
               )}
 
               {isResetMode && resetSent && (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900">
+                <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/15 px-3.5 py-2.5 text-xs text-emerald-800 [[data-theme=dark]_&]:text-emerald-300">
                   If an account matches <strong>{email}</strong>, a reset link
                   has been sent.
                 </div>
@@ -268,7 +284,7 @@ export function LoginFormCard() {
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full gap-1.5 bg-[#16314A] text-[#E8EFF3] transition-colors hover:bg-[#2E4F6B]"
+                className="h-11 w-full gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
               >
                 {isSubmitting && <Loader2 className="size-4 animate-spin" />}
                 <span>
@@ -280,7 +296,7 @@ export function LoginFormCard() {
                 <Button
                   type="button"
                   variant="ghost"
-                  className="w-full text-xs text-slate-600"
+                  className="w-full text-xs text-adm-fg-2"
                   onClick={() => {
                     setIsResetMode(false);
                     setResetSent(false);
@@ -293,10 +309,10 @@ export function LoginFormCard() {
             </form>
           </CardContent>
 
-          <CardFooter className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-6 py-3 text-xs text-slate-500">
+          <CardFooter className="flex flex-wrap items-center justify-between gap-2 border-t border-adm-line bg-adm-fill px-6 py-3 text-xs text-adm-muted">
             <Link
               href="/"
-              className="inline-flex items-center gap-1 transition-colors hover:text-slate-900"
+              className="inline-flex items-center gap-1 transition-colors hover:text-adm-fg"
             >
               <ArrowLeft className="size-3.5" />
               <span>Public Website</span>
@@ -304,14 +320,14 @@ export function LoginFormCard() {
 
             <Link
               href="/admin"
-              className="font-medium text-teal-700 transition-colors hover:text-teal-800"
+              className="font-medium text-adm-accent transition-colors hover:text-adm-accent/80"
             >
               Dashboard Preview →
             </Link>
           </CardFooter>
         </Card>
       </motion.div>
-      <Toaster richColors position="top-right" theme="light" />
+      <Toaster richColors position="top-right" theme={resolved} />
     </div>
   );
 }
