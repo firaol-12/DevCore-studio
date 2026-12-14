@@ -130,13 +130,13 @@ export function HeroEngineeringShowcase() {
 
   const briefContent = (
     <>
-      <p className="font-mono text-[11px] uppercase tracking-widest text-[#60A5FA]">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-ah-frost">
         {activePillar.kicker}
       </p>
       <h3 className="mt-2 text-lg font-semibold text-white">
         {activePillar.label}
       </h3>
-      <p className="mt-3 text-sm leading-relaxed text-slate-300">
+      <p className="mt-3 text-sm leading-relaxed text-ah-frost">
         {activePillar.description}
       </p>
       <ul className="mt-5 space-y-2.5">
@@ -146,7 +146,7 @@ export function HeroEngineeringShowcase() {
               aria-hidden="true"
               className="mt-0.5 size-4 shrink-0 text-emerald-400"
             />
-            <span className="min-w-0 text-sm text-slate-200">{item}</span>
+            <span className="min-w-0 text-sm text-white/90">{item}</span>
           </li>
         ))}
       </ul>
@@ -154,7 +154,7 @@ export function HeroEngineeringShowcase() {
         {activePillar.tech.map((t) => (
           <span
             key={t}
-            className="rounded-full border border-slate-700 px-2.5 py-0.5 font-mono text-[11px] text-slate-300"
+            className="rounded-full border border-ah-frost/30 px-2.5 py-0.5 font-mono text-[11px] text-ah-frost"
           >
             {t}
           </span>
@@ -162,7 +162,7 @@ export function HeroEngineeringShowcase() {
       </div>
       <Link
         href={`/contact?service=${activePillar.serviceSlug}`}
-        className="group mt-6 inline-flex items-center gap-1 text-sm font-semibold text-[#60A5FA] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+        className="group mt-6 inline-flex items-center gap-1 text-sm font-semibold text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ah-frost"
       >
         Discuss a {activePillar.label} project
         <span
@@ -180,7 +180,7 @@ export function HeroEngineeringShowcase() {
       <div ref={containerRef}>
         <motion.div
           style={reduceMotion ? { scale: 1, y: 0 } : { scale, y }}
-          className="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#0B1120] text-white shadow-2xl"
+          className="relative overflow-hidden rounded-2xl border border-ah-frost/20 bg-pub-band text-white shadow-2xl"
         >
           {animateLoops ? (
             <div
@@ -196,13 +196,13 @@ export function HeroEngineeringShowcase() {
             </div>
           ) : null}
 
-          <div className="flex items-center gap-3 border-b border-slate-800/90 px-4 py-3">
+          <div className="flex items-center gap-3 border-b border-ah-frost/20 px-4 py-3">
             <div aria-hidden="true" className="flex shrink-0 items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-slate-700" />
-              <span className="size-2.5 rounded-full bg-slate-700" />
-              <span className="size-2.5 rounded-full bg-slate-700" />
+              <span className="size-2.5 rounded-full bg-pub-band-elev" />
+              <span className="size-2.5 rounded-full bg-pub-band-elev" />
+              <span className="size-2.5 rounded-full bg-pub-band-elev" />
             </div>
-            <p className="min-w-0 flex-1 truncate font-mono text-xs text-slate-400">
+            <p className="min-w-0 flex-1 truncate font-mono text-xs text-ah-frost">
               devcore-studio — engineering capabilities
             </p>
             <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
@@ -214,9 +214,9 @@ export function HeroEngineeringShowcase() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 divide-y divide-slate-800/90 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-ah-frost/20 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
             <div className="min-w-0 p-5 sm:p-7 lg:col-span-7">
-              <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-slate-400">
+              <p className="mb-4 font-mono text-[11px] uppercase tracking-widest text-ah-frost">
                 Select a layer
               </p>
               <div className="grid grid-cols-[minmax(0,1fr)_56px_auto] items-center sm:grid-cols-[minmax(0,1fr)_96px_auto]">
@@ -234,21 +234,21 @@ export function HeroEngineeringShowcase() {
                         aria-pressed={isActive}
                         onClick={() => setActive(pillar.id)}
                         style={{ height: BUTTON_H }}
-                        className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6] ${
+                        className={`flex min-w-0 items-center gap-3 rounded-xl border px-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ah-frost ${
                           isActive
-                            ? "border-[#3B82F6]/60 bg-[#1D4ED8]/15"
-                            : "border-slate-800 bg-slate-900/60 hover:border-slate-700"
+                            ? "border-[#3B82F6]/60 bg-cobalt/15"
+                            : "border-ah-frost/20 bg-pub-band-elev/60 hover:border-ah-frost/40"
                         }`}
                       >
                         <Icon
                           aria-hidden="true"
-                          className={`size-4 shrink-0 ${isActive ? "text-[#60A5FA]" : "text-slate-400"}`}
+                          className={`size-4 shrink-0 text-ah-frost`}
                         />
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold text-white">
                             {pillar.label}
                           </span>
-                          <span className="hidden truncate font-mono text-[11px] text-slate-400 sm:block">
+                          <span className="hidden truncate font-mono text-[11px] text-ah-frost sm:block">
                             {pillar.sub}
                           </span>
                         </span>
@@ -314,12 +314,12 @@ export function HeroEngineeringShowcase() {
                 </svg>
 
                 <div className="flex flex-col items-center gap-2">
-                  <div className="grid size-20 place-items-center rounded-2xl bg-[#1D4ED8] shadow-[0_0_40px_rgba(29,78,216,0.45)] sm:size-24">
+                  <div className="grid size-20 place-items-center rounded-2xl bg-cobalt shadow-[0_0_40px_rgba(29,78,216,0.45)] sm:size-24">
                     <span aria-hidden="true" className="text-3xl font-bold">
                       D
                     </span>
                   </div>
-                  <span className="rounded-full border border-slate-700 bg-slate-900/80 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                  <span className="rounded-full border border-ah-frost/30 bg-pub-band-elev/80 px-2 py-0.5 font-mono text-[10px] text-ah-frost">
                     Production
                   </span>
                 </div>
@@ -328,7 +328,7 @@ export function HeroEngineeringShowcase() {
 
             <div
               aria-live="polite"
-              className="min-h-[300px] min-w-0 bg-slate-950/75 p-5 sm:p-7 lg:col-span-5"
+              className="min-h-[300px] min-w-0 bg-pub-band-elev/60 p-5 sm:p-7 lg:col-span-5"
             >
               {reduceMotion ? (
                 <div key={active}>{briefContent}</div>

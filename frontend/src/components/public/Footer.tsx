@@ -8,12 +8,12 @@ import {
 } from "@/config/site";
 
 const linkClass =
-  "text-slate-300 transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 rounded-sm";
+  "text-ah-frost transition-colors hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ah-frost rounded-sm";
 
 const headingClass = "text-sm font-semibold text-white";
 
 const iconLinkClass =
-  "inline-flex size-11 items-center justify-center rounded-full text-slate-700 transition-colors hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]";
+  "inline-flex size-11 items-center justify-center rounded-full text-pub-fg-2 transition-colors hover:text-pub-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pub-accent";
 
 function GitHubIcon() {
   return (
@@ -42,11 +42,11 @@ export default function Footer() {
 
   return (
     <footer>
-      <div className="bg-[#0B1120] text-slate-300">
+      <div className="bg-pub-band text-ah-frost">
         <div className="container-page pt-16">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+            className="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ah-frost"
           >
             <svg viewBox="0 0 32 32" className="size-8" aria-hidden="true">
               <rect width="32" height="32" rx="7" fill="#1D4ED8" />
@@ -58,7 +58,7 @@ export default function Footer() {
             </svg>
             <span className="text-lg font-semibold text-white">{name}</span>
           </Link>
-          <p className="mt-3 text-sm text-slate-300">{tagline}</p>
+          <p className="mt-3 text-sm text-ah-frost">{tagline}</p>
 
           <div className="mt-10 grid grid-cols-2 gap-10 lg:grid-cols-4">
             <nav aria-label="Company">
@@ -101,7 +101,7 @@ export default function Footer() {
                     {contactEmail}
                   </a>
                 </li>
-                <li className="text-slate-400">{location}</li>
+                <li className="text-ah-frost">{location}</li>
                 <li>
                   <a
                     href={social.github}
@@ -127,7 +127,7 @@ export default function Footer() {
 
             <nav aria-label="Team Portal">
               <h2 className={headingClass}>Team Portal</h2>
-              <p className="mt-4 text-sm text-slate-400">
+              <p className="mt-4 text-sm text-ah-frost">
                 For {name} team members.
               </p>
               <Link
@@ -148,7 +148,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-slate-200 bg-white py-4 text-slate-600">
+      <div className="border-t border-pub-line bg-pub-page py-4 text-pub-fg-2">
         <div className="container-page flex flex-col items-center justify-between gap-4 pb-16 text-xs sm:flex-row sm:pb-4 sm:pr-28">
           <p>
             © <CurrentYear /> {name}. All rights reserved.

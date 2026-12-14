@@ -61,12 +61,12 @@ export function HeroEditorCard({
   };
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
-        <CardTitle className="text-base font-semibold text-slate-900">
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
+        <CardTitle className="text-base font-semibold text-adm-fg">
           Hero Section
         </CardTitle>
-        <CardDescription className="text-xs text-slate-500">
+        <CardDescription className="text-xs text-adm-muted">
           Main landing page headline, subheadline, and call-to-action button.
         </CardDescription>
       </CardHeader>
@@ -127,7 +127,7 @@ export function HeroEditorCard({
                 onChange={(e) => setCtaUrl(e.target.value)}
                 placeholder="#contact, /projects, or https://..."
               />
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-adm-muted">
                 Accepts http(s) URL, <code>/path</code>, or{" "}
                 <code>#anchor</code>.
               </p>
@@ -135,7 +135,12 @@ export function HeroEditorCard({
           </div>
 
           <div className="flex justify-end">
-            <Button type="submit" disabled={isSaving}>
+            <Button
+              type="submit"
+              disabled={isSaving}
+              className="rounded-full border border-adm-line-strong text-adm-fg hover:bg-adm-fill"
+              variant="outline"
+            >
               {isSaving ? (
                 <Loader2 className="mr-1.5 size-4 animate-spin" />
               ) : (

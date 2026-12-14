@@ -3,14 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import {
-  Building2,
-  LogOut,
-  PanelLeftClose,
-  PanelLeftOpen,
-} from "lucide-react";
+import { ArrowLeft, LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -19,6 +13,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { AdminBrandMark } from "./AdminBrandMark";
 import { ADMIN_NAV_ITEMS, isNavItemActive } from "./nav-config";
 import type { AdminShellUser } from "./types";
 
@@ -30,31 +25,20 @@ interface SidebarContentProps {
   onLogout?: () => void;
 }
 
-function getInitials(name?: string): string {
-  if (!name) return "AD";
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
-
 export function SidebarContent({
   collapsed = false,
   onToggleCollapse,
   onNavigate,
-  user,
   onLogout,
 }: SidebarContentProps) {
   const pathname = usePathname();
-  const displayName = user?.fullName || "Admin Session";
-  const displayRole = user?.role || "Auth pending";
-  const initials = getInitials(user?.fullName);
 
   return (
-    <div className="flex h-full flex-col bg-white text-slate-900 select-none">
+    <div className="flex h-full flex-col bg-adm-chrome text-adm-fg select-none">
       {/* Brand Header */}
       <div
         className={cn(
-          "flex h-16 shrink-0 items-center border-b border-slate-200/80 px-4",
+          "flex h-16 shrink-0 items-center border-b border-adm-line px-4",
           collapsed ? "justify-center px-2" : "justify-between"
         )}
       >
@@ -62,19 +46,17 @@ export function SidebarContent({
           href="/admin"
           onClick={onNavigate}
           className={cn(
-            "flex items-center gap-3 overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40",
+            "flex items-center gap-3 overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-adm-accent/50",
             collapsed && "justify-center"
           )}
         >
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#16314A] text-[#E8EFF3] shadow-xs">
-            <Building2 className="size-4.5" strokeWidth={2} />
-          </div>
+          <AdminBrandMark size={36} className="shrink-0" />
           {!collapsed && (
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold tracking-tight text-slate-900">
-                Company Portal
+              <p className="truncate text-sm font-semibold tracking-tight text-adm-fg">
+                DevCore Studio
               </p>
-              <p className="truncate text-[11px] font-medium text-slate-500">
+              <p className="truncate font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                 Admin Workspace
               </p>
             </div>
@@ -88,7 +70,7 @@ export function SidebarContent({
             size="icon-sm"
             onClick={onToggleCollapse}
             aria-label="Collapse sidebar"
-            className="text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="text-adm-icon hover:bg-adm-fill hover:text-adm-fg"
           >
             <PanelLeftClose className="size-4" />
           </Button>
@@ -97,7 +79,7 @@ export function SidebarContent({
 
       {/* Expand button when collapsed */}
       {onToggleCollapse && collapsed && (
-        <div className="flex justify-center border-b border-slate-200/80 py-2">
+        <div className="flex justify-center border-b border-adm-line py-2">
           <Tooltip>
             <TooltipTrigger
               render={
@@ -107,7 +89,7 @@ export function SidebarContent({
                   size="icon-sm"
                   onClick={onToggleCollapse}
                   aria-label="Expand sidebar"
-                  className="text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                  className="text-adm-icon hover:bg-adm-fill hover:text-adm-fg"
                 />
               }
             >
@@ -124,7 +106,7 @@ export function SidebarContent({
         className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
       >
         {!collapsed && (
-          <p className="mb-2 px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+          <p className="mb-2 px-2.5 font-mono text-[11px] tracking-wider text-adm-muted uppercase">
             Workspace
           </p>
         )}
@@ -140,27 +122,25 @@ export function SidebarContent({
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-[#2E4F6B]/40",
+                "group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-adm-accent/50",
                 collapsed && "justify-center px-2",
                 active
-                  ? "bg-[#E8EFF3] text-[#08131F]"
-                  : "text-[#5F7F98] hover:bg-[#E8EFF3]/60 hover:text-[#08131F]"
+                  ? "bg-adm-active font-semibold text-adm-fg"
+                  : "text-adm-fg-2 hover:bg-adm-fill hover:text-adm-fg"
               )}
             >
               {active && (
                 <motion.span
                   layoutId="admin-sidebar-active-indicator"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-r-full bg-[#16314A]"
+                  className="absolute top-1.5 bottom-1.5 left-0 w-[3px] rounded-r-full bg-cobalt"
                 />
               )}
 
               <Icon
                 className={cn(
                   "size-[18px] shrink-0 transition-colors",
-                  active
-                    ? "text-[#16314A]"
-                    : "text-[#5F7F98] group-hover:text-[#16314A]"
+                  active ? "text-adm-accent" : "text-adm-icon"
                 )}
                 strokeWidth={active ? 2.1 : 1.85}
               />
@@ -182,36 +162,38 @@ export function SidebarContent({
         })}
       </nav>
 
-      {/* Bottom User Summary & Logout */}
+      {/* Footer: public site link & logout */}
       <div className="mt-auto shrink-0 p-3">
-        <Separator className="mb-3 bg-slate-200/80" />
+        <Separator className="mb-3 bg-adm-line" />
 
-        <div
-          className={cn(
-            "flex items-center gap-3 rounded-lg border border-slate-200/80 bg-slate-50/80 p-2.5",
-            collapsed && "justify-center border-transparent bg-transparent p-1"
-          )}
-        >
-          <Avatar size="default" className="shrink-0">
-            {user?.avatarUrl ? (
-              <AvatarImage src={user.avatarUrl} alt={displayName} />
-            ) : null}
-            <AvatarFallback className="bg-teal-700/10 text-xs font-semibold text-teal-800">
-              {initials}
-            </AvatarFallback>
-          </Avatar>
-
-          {!collapsed && (
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-slate-900">
-                {displayName}
-              </p>
-              <p className="truncate text-xs text-slate-500">{displayRole}</p>
-            </div>
+        <div className="space-y-1">
+          {collapsed ? (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Link
+                    href="/"
+                    aria-label="Public site"
+                    className="flex h-9 items-center justify-center gap-2.5 rounded-lg px-3 text-sm text-adm-fg-2 outline-none hover:bg-adm-fill hover:text-adm-fg focus-visible:ring-2 focus-visible:ring-adm-accent/50"
+                  />
+                }
+              >
+                <ArrowLeft className="size-4 shrink-0" />
+              </TooltipTrigger>
+              <TooltipContent side="right">Public Site</TooltipContent>
+            </Tooltip>
+          ) : (
+            <Link
+              href="/"
+              className="flex h-9 items-center gap-2.5 rounded-lg px-3 text-sm text-adm-fg-2 outline-none hover:bg-adm-fill hover:text-adm-fg focus-visible:ring-2 focus-visible:ring-adm-accent/50"
+            >
+              <ArrowLeft className="size-4 shrink-0" />
+              <span>Public Site</span>
+            </Link>
           )}
         </div>
 
-        <div className="mt-2">
+        <div className="mt-1">
           {collapsed ? (
             <Tooltip>
               <TooltipTrigger
@@ -223,7 +205,7 @@ export function SidebarContent({
                     onClick={onLogout}
                     disabled={!onLogout}
                     aria-label="Logout"
-                    className="w-full text-slate-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+                    className="w-full text-adm-fg-2 hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
                   />
                 }
               >
@@ -242,7 +224,7 @@ export function SidebarContent({
               title={
                 onLogout ? "Sign out" : "Logout will be connected in Auth phase"
               }
-              className="w-full justify-start gap-2.5 px-3 text-slate-600 hover:bg-red-50 hover:text-red-700 disabled:opacity-55"
+              className="w-full justify-start gap-2.5 px-3 text-adm-fg-2 hover:bg-red-500/10 hover:text-red-600 disabled:opacity-55"
             >
               <LogOut className="size-4 shrink-0" />
               <span>Logout</span>

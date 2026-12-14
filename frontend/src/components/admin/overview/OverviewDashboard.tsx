@@ -34,7 +34,7 @@ export function OverviewDashboard() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="space-y-6">
+      <div className="space-y-5">
         <BackendStatusBanner
           isLoading={isLoading}
           isPreviewMode={isPreviewMode}
@@ -59,51 +59,51 @@ export function OverviewDashboard() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.2, ease: "easeOut" }}
-            className="grid gap-4 sm:grid-cols-3"
+            className="grid gap-4 sm:grid-cols-3 xl:gap-5"
           >
-            <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
+            <Card className="rounded-2xl border-adm-line bg-adm-card ring-0">
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-xs font-medium text-slate-500">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                     Team Members
                   </p>
-                  <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+                  <p className="mt-1 text-2xl font-bold text-adm-fg tabular-nums">
                     {overview.members?.total ?? 0}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-adm-muted">
                     {overview.members?.public ?? 0} public ·{" "}
                     {overview.members?.active ?? 0} active
                   </p>
                 </div>
-                <Users className="size-5 text-[#2E4F6B]" />
+                <Users className="size-5 text-adm-icon" />
               </CardContent>
             </Card>
 
-            <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
+            <Card className="rounded-2xl border-adm-line bg-adm-card ring-0">
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-xs font-medium text-slate-500">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                     Contact Messages
                   </p>
-                  <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">
+                  <p className="mt-1 text-2xl font-bold text-adm-fg tabular-nums">
                     {overview.contact_messages?.total ?? 0}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-adm-muted">
                     {overview.contact_messages?.unread ?? 0} unread ·{" "}
                     {overview.contact_messages?.notification_failed ?? 0} failed
                   </p>
                 </div>
-                <Mail className="size-5 text-[#2E4F6B]" />
+                <Mail className="size-5 text-adm-icon" />
               </CardContent>
             </Card>
 
-            <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
+            <Card className="rounded-2xl border-adm-line bg-adm-card ring-0">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs font-medium text-slate-500">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                     Landing Page Content
                   </p>
-                  <FileText className="size-4 text-[#2E4F6B]" />
+                  <FileText className="size-4 text-adm-icon" />
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {overview.content_states ? (
@@ -111,13 +111,13 @@ export function OverviewDashboard() {
                       <Badge
                         key={key}
                         variant="outline"
-                        className="text-[10px] font-normal"
+                        className="border-adm-line bg-adm-fill text-[10px] font-normal text-adm-fg-2"
                       >
                         {key}: {st}
                       </Badge>
                     ))
                   ) : (
-                    <span className="text-xs text-slate-400">No state data</span>
+                    <span className="text-xs text-adm-muted">No state data</span>
                   )}
                 </div>
               </CardContent>
@@ -126,8 +126,8 @@ export function OverviewDashboard() {
         )}
 
         {/* 4. Recent & Ongoing Projects + Interactive Team Calendar */}
-        <div className="grid gap-6 xl:grid-cols-12">
-          <div className="xl:col-span-5">
+        <div className="grid gap-5 xl:grid-cols-12 xl:items-start">
+          <div className="xl:col-span-5 xl:sticky xl:top-20">
             <RecentProjectsList
               projects={projects}
               teamById={teamById}

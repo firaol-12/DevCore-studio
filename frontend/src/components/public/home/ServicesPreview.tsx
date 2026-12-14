@@ -24,27 +24,27 @@ const ICONS: Record<ServiceItem["icon"], LucideIcon> = {
 };
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2";
 
 export function ServicesPreview() {
   const count = SERVICES_LIST.length;
 
   return (
     <section
-      className="bg-white py-20 lg:py-24"
+      className="bg-pub-page py-20 lg:py-24"
       aria-labelledby="services-preview-heading"
     >
       <div className="container-page">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pub-muted">
             WHAT WE OFFER
           </p>
           <h2
             id="services-preview-heading"
             className="mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl"
           >
-            <span className="block text-slate-900">Full-cycle engineering</span>
-            <span className="block text-[#1D4ED8]">
+            <span className="block text-pub-fg">Full-cycle engineering</span>
+            <span className="block text-pub-accent">
               from first commit to production.
             </span>
           </h2>
@@ -67,19 +67,19 @@ export function ServicesPreview() {
                 key={service.slug}
                 className={`flex ${spanClass}`}
               >
-                <article className="group flex w-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/40 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                <article className="group flex w-full flex-col rounded-2xl border border-pub-line bg-pub-card p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-pub-line-hover hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
                   <div className="flex items-start justify-between">
-                    <span className="font-mono text-sm font-bold text-[#1D4ED8]">
+                    <span className="font-mono text-sm font-bold text-pub-muted">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <div className="flex size-11 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
+                    <div className="flex size-11 items-center justify-center rounded-xl bg-pub-alt text-pub-fg">
                       <Icon className="size-5" aria-hidden="true" />
                     </div>
                   </div>
-                  <h3 className="mt-6 text-lg font-semibold text-slate-900">
+                  <h3 className="mt-6 text-lg font-semibold text-pub-fg">
                     {service.title}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-600">
+                  <p className="mt-2 text-sm text-pub-fg-2">
                     {service.short_description}
                   </p>
                   <ul
@@ -89,7 +89,7 @@ export function ServicesPreview() {
                     {service.technologies.slice(0, 3).map((tech) => (
                       <li
                         key={tech}
-                        className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-mono text-xs text-slate-700"
+                        className="rounded-full border border-pub-line bg-pub-alt px-2.5 py-0.5 font-mono text-xs text-pub-fg-2"
                       >
                         {tech}
                       </li>
@@ -97,7 +97,7 @@ export function ServicesPreview() {
                   </ul>
                   <Link
                     href={`/services?service=${service.slug}`}
-                    className={`mt-auto inline-block self-start rounded-md pt-6 text-sm font-semibold text-[#1D4ED8] hover:underline ${focusRing}`}
+                    className={`mt-auto inline-block self-start rounded-md pt-6 text-sm font-semibold text-pub-fg hover:text-pub-accent hover:underline ${focusRing}`}
                   >
                     Learn more
                     <span className="sr-only"> about {service.title}</span>{" "}
@@ -117,7 +117,7 @@ export function ServicesPreview() {
         <div className="mt-12 flex justify-center">
           <Button
             asChild
-            className={`h-12 rounded-full bg-[#1D4ED8] px-7 font-semibold text-white hover:bg-[#1E40AF] ${focusRing}`}
+            className={`h-12 rounded-full bg-cobalt px-7 font-semibold text-white hover:bg-cobalt-hover ${focusRing}`}
           >
             <Link href="/services">View All Services</Link>
           </Button>

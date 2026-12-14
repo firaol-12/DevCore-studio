@@ -129,14 +129,14 @@ export function ServicesManagerCard({
     (editing !== null && savingKey === `service:${editing.id}`);
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <CardTitle className="text-base font-semibold text-slate-900">
+            <CardTitle className="text-base font-semibold text-adm-fg">
               Services ({services.length}/50)
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-adm-muted">
               Manage service offerings, order, and live publication.
             </CardDescription>
           </div>
@@ -153,6 +153,7 @@ export function ServicesManagerCard({
                   ? "Admin role required to publish services"
                   : "Publish all changed services"
               }
+              className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
             >
               {savingKey === "services:publish-all" ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -169,7 +170,7 @@ export function ServicesManagerCard({
               size="sm"
               disabled={services.length >= 50}
               onClick={openCreate}
-              className="bg-[#16314A] text-[#E8EFF3] transition-colors hover:bg-[#2E4F6B]"
+              className="rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
             >
               <Plus className="mr-1.5 size-3.5" />
               Add Service
@@ -180,7 +181,7 @@ export function ServicesManagerCard({
 
       <CardContent className="pt-5">
         {services.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-slate-200 py-10 text-center text-xs text-slate-500">
+          <div className="rounded-lg border border-dashed border-adm-line py-10 text-center text-xs text-adm-muted">
             No services yet. Click &ldquo;Add Service&rdquo; to create your first
             service draft.
           </div>
@@ -205,22 +206,22 @@ export function ServicesManagerCard({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                    className="flex flex-col gap-3 rounded-lg border border-slate-200 bg-slate-50/40 p-4 sm:flex-row sm:items-start sm:justify-between"
+                    className="flex flex-col gap-3 rounded-lg border border-adm-line bg-adm-fill p-4 sm:flex-row sm:items-start sm:justify-between"
                   >
                   <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-semibold text-slate-900">
+                      <span className="text-sm font-semibold text-adm-fg">
                         {service.draft.title || "Untitled service"}
                       </span>
                       <Badge variant="outline" className="text-[11px]">
                         {service.state}
                       </Badge>
-                      <span className="font-mono text-[11px] text-slate-400">
+                      <span className="font-mono text-[11px] text-adm-muted">
                         rev {service.revision}
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-adm-fg-2">
                       {service.draft.description || "No description"}
                     </p>
 
@@ -268,6 +269,7 @@ export function ServicesManagerCard({
                       variant="outline"
                       size="sm"
                       onClick={() => openEdit(service)}
+                      className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
                     >
                       <Pencil className="mr-1 size-3.5" />
                       Edit
@@ -280,6 +282,7 @@ export function ServicesManagerCard({
                         size="sm"
                         disabled={!isAdmin || isBusy}
                         onClick={() => void onUnpublish(service.id)}
+                        className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
                       >
                         <EyeOff className="mr-1 size-3.5" />
                         Unpublish
@@ -294,7 +297,7 @@ export function ServicesManagerCard({
                         onClick={() =>
                           void onPublish(service.id, service.revision)
                         }
-                        className="bg-[#16314A] text-[#E8EFF3] transition-colors hover:bg-[#2E4F6B]"
+                        className="rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
                       >
                         <Send className="mr-1 size-3.5" />
                         Publish
@@ -308,7 +311,7 @@ export function ServicesManagerCard({
                       disabled={!isAdmin || isBusy}
                       onClick={() => void onDelete(service.id)}
                       aria-label="Delete service"
-                      className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                      className="text-red-600 hover:bg-red-500/10 hover:text-red-600"
                     >
                       <Trash2 className="size-4" />
                     </Button>
@@ -373,10 +376,15 @@ export function ServicesManagerCard({
                 type="button"
                 variant="outline"
                 onClick={() => setDialogOpen(false)}
+                className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={isFormBusy}>
+              <Button
+                type="submit"
+                disabled={isFormBusy}
+                className="rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
+              >
                 {isFormBusy ? (
                   <Loader2 className="mr-1.5 size-4 animate-spin" />
                 ) : null}

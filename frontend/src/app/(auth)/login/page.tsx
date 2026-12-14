@@ -5,13 +5,16 @@ import { LoginFormCard } from "@/components/admin/auth/LoginFormCard";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "Admin Sign In | Company Portal",
+  title: "Admin Sign In | DevCore Studio",
   description: "Sign in to access the internal admin dashboard.",
 };
 
 function LoginFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+    <div
+      data-admin-root=""
+      className="flex min-h-screen items-center justify-center bg-adm-page px-4"
+    >
       <Skeleton className="h-96 w-full max-w-md rounded-xl" />
     </div>
   );

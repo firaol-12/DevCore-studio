@@ -114,18 +114,18 @@ export function JournalFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto bg-white p-6 sm:max-w-2xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto bg-adm-card p-6 sm:max-w-2xl">
         <DialogHeader className="pr-6">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-teal-800">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-adm-accent">
             <Lock className="size-3.5" />
             <span>Private to your account</span>
           </div>
-          <DialogTitle className="text-base font-semibold text-slate-900">
+          <DialogTitle className="text-base font-semibold text-adm-fg">
             {mode === "edit"
               ? "Edit Weekly Journal Entry"
               : "New Weekly Journal Entry"}
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-adm-muted">
             Document your weekly progress, challenges, lessons learned, and next
             steps. Only you can view or edit your entries.
           </DialogDescription>
@@ -303,7 +303,7 @@ export function JournalFormDialog({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="gap-1.5 bg-teal-700 text-white hover:bg-teal-800"
+              className="gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
             >
               {isSubmitting && <Loader2 className="size-3.5 animate-spin" />}
               <span>{mode === "edit" ? "Save Changes" : "Save Entry"}</span>

@@ -87,12 +87,12 @@ export function AboutEditorCard({
   };
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
-        <CardTitle className="text-base font-semibold text-slate-900">
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
+        <CardTitle className="text-base font-semibold text-adm-fg">
           About Section
         </CardTitle>
-        <CardDescription className="text-xs text-slate-500">
+        <CardDescription className="text-xs text-adm-muted">
           Company introduction, mission, vision, and core values (max 12).
         </CardDescription>
       </CardHeader>
@@ -157,6 +157,7 @@ export function AboutEditorCard({
                 size="sm"
                 disabled={values.length >= 12}
                 onClick={addValue}
+                className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
               >
                 <Plus className="mr-1 size-3.5" />
                 Add Value
@@ -164,13 +165,13 @@ export function AboutEditorCard({
             </div>
 
             {values.length === 0 ? (
-              <p className="text-xs text-slate-400">No values added yet.</p>
+              <p className="text-xs text-adm-muted">No values added yet.</p>
             ) : (
               <div className="space-y-2.5">
                 {values.map((item, idx) => (
                   <div
                     key={idx}
-                    className="grid gap-2 rounded-lg border border-slate-200 bg-slate-50/50 p-3 sm:grid-cols-[1fr_2fr_auto]"
+                    className="grid gap-2 rounded-lg border border-adm-line bg-adm-fill p-3 sm:grid-cols-[1fr_2fr_auto]"
                   >
                     <Input
                       value={item.title}
@@ -193,7 +194,7 @@ export function AboutEditorCard({
                       onClick={() => removeValue(idx)}
                       aria-label="Remove value"
                     >
-                      <Trash2 className="size-4 text-slate-500" />
+                      <Trash2 className="size-4 text-adm-icon" />
                     </Button>
                   </div>
                 ))}
@@ -202,7 +203,12 @@ export function AboutEditorCard({
           </div>
 
           <div className="flex justify-end">
-            <Button type="submit" disabled={isSaving}>
+            <Button
+              type="submit"
+              disabled={isSaving}
+              variant="outline"
+              className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
+            >
               {isSaving ? (
                 <Loader2 className="mr-1.5 size-4 animate-spin" />
               ) : (

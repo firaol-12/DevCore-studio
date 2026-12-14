@@ -45,13 +45,13 @@ export function ChangePasswordCard({ email }: ChangePasswordCardProps) {
   };
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
-        <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-          <KeyRound className="size-4 text-teal-700" />
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+          <KeyRound className="size-4 text-adm-accent" />
           <span>Reset Password</span>
         </CardTitle>
-        <CardDescription className="text-xs text-slate-500">
+        <CardDescription className="text-xs text-adm-muted">
           Send a password reset link via{" "}
           <code className="font-mono text-[11px]">
             POST /api/auth/password-reset/
@@ -78,7 +78,7 @@ export function ChangePasswordCard({ email }: ChangePasswordCardProps) {
           <Button
             type="submit"
             disabled={!effectiveEmail || isSending}
-            className="w-full gap-1.5 bg-[#16314A] text-[#E8EFF3] hover:bg-[#2E4F6B]"
+            className="w-full gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
           >
             {isSending ? (
               <Loader2 className="size-4 animate-spin" />

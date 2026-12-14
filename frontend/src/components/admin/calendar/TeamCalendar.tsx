@@ -173,31 +173,32 @@ export function TeamCalendar({
 
   return (
     <>
-      <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-        <CardHeader className="space-y-4 border-b border-slate-100 pb-4">
+      <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+        <CardHeader className="space-y-4 border-b border-adm-line pb-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <CalendarIcon className="size-4 text-teal-700" />
+              <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+                <CalendarIcon className="size-4 text-adm-icon" />
                 <span>Team Calendar</span>
               </CardTitle>
-              <CardDescription className="text-xs text-slate-500">
+              <CardDescription className="text-xs text-adm-fg-2">
                 Project deadlines, team events, and delivery milestones
               </CardDescription>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center rounded-lg border border-slate-200 bg-white p-0.5">
+              <div className="flex items-center rounded-lg border border-adm-line bg-adm-card p-0.5">
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon-sm"
                   onClick={handlePrevMonth}
                   aria-label="Previous month"
+                  className="text-adm-fg-2 hover:bg-adm-fill focus-visible:ring-adm-accent/50"
                 >
                   <ChevronLeft className="size-4" />
                 </Button>
-                <span className="min-w-[128px] px-2 text-center text-xs font-semibold text-slate-900">
+                <span className="min-w-[128px] px-2 text-center text-xs font-semibold text-adm-fg">
                   {monthLabel}
                 </span>
                 <Button
@@ -206,6 +207,7 @@ export function TeamCalendar({
                   size="icon-sm"
                   onClick={handleNextMonth}
                   aria-label="Next month"
+                  className="text-adm-fg-2 hover:bg-adm-fill focus-visible:ring-adm-accent/50"
                 >
                   <ChevronRight className="size-4" />
                 </Button>
@@ -216,7 +218,7 @@ export function TeamCalendar({
                 variant="outline"
                 size="sm"
                 onClick={handleJumpToday}
-                className="text-xs"
+                className="text-xs text-adm-fg-2 hover:bg-adm-fill focus-visible:ring-adm-accent/50"
               >
                 Today
               </Button>
@@ -225,7 +227,7 @@ export function TeamCalendar({
                 type="button"
                 size="sm"
                 onClick={() => openCreateModal()}
-                className="gap-1.5 bg-teal-700 text-xs text-white hover:bg-teal-800"
+                className="gap-1.5 rounded-full bg-cobalt text-xs text-white hover:bg-cobalt-hover focus-visible:ring-adm-accent/50"
               >
                 <Plus className="size-3.5" />
                 <span>Add Event</span>
@@ -238,7 +240,7 @@ export function TeamCalendar({
             <div
               role="group"
               aria-label="Filter calendar events by type"
-              className="inline-flex flex-wrap rounded-lg border border-slate-200 bg-slate-50 p-0.5"
+              className="inline-flex flex-wrap rounded-lg border border-adm-line bg-adm-fill p-0.5"
             >
               {(
                 [
@@ -255,8 +257,8 @@ export function TeamCalendar({
                   className={cn(
                     "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
                     typeFilter === item.id
-                      ? "bg-white text-slate-900 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "border border-adm-line bg-adm-card text-adm-fg"
+                      : "text-adm-fg-2 hover:text-adm-fg"
                   )}
                 >
                   {item.label}
@@ -264,7 +266,7 @@ export function TeamCalendar({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-adm-fg-2">
               {(["deadline", "event", "milestone"] as CalendarEventType[]).map(
                 (type) => (
                   <span key={type} className="inline-flex items-center gap-1.5">
@@ -297,12 +299,12 @@ export function TeamCalendar({
               </div>
             </div>
           ) : error && events.length === 0 ? (
-            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50/50 px-4 py-10 text-center">
-              <AlertCircle className="size-8 text-slate-400" />
-              <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-adm-line bg-adm-fill px-4 py-10 text-center">
+              <AlertCircle className="size-8 text-adm-muted" />
+              <p className="mt-2.5 text-sm font-medium text-adm-fg">
                 Unable to load calendar events from `/api/admin/calendar/`
               </p>
-              <p className="mt-1 max-w-md text-xs text-slate-500">
+              <p className="mt-1 max-w-md text-xs text-adm-muted">
                 {error.message}
               </p>
               <Button
@@ -319,11 +321,11 @@ export function TeamCalendar({
           ) : (
             <div className="space-y-4">
               {/* Weekday Header */}
-              <div className="grid grid-cols-7 border-b border-slate-200/80 pb-2 text-center">
+              <div className="grid grid-cols-7 border-b border-adm-line pb-2 text-center">
                 {WEEKDAY_LABELS.map((weekday) => (
                   <span
                     key={weekday}
-                    className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase"
+                    className="font-mono text-[11px] uppercase tracking-wider text-adm-muted"
                   >
                     {weekday}
                   </span>
@@ -350,15 +352,15 @@ export function TeamCalendar({
                       }}
                       aria-label={`${cell.iso}, ${dayEvents.length} events`}
                       className={cn(
-                        "group relative flex min-h-[64px] cursor-pointer flex-col rounded-lg border p-1.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40 sm:min-h-[96px] sm:p-2",
+                        "group relative flex min-h-[56px] cursor-pointer flex-col rounded-lg border p-1.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-adm-accent/50 sm:min-h-[68px] sm:p-2",
                         cell.isCurrentMonth
-                          ? "border-slate-200/80 bg-white hover:border-slate-300"
-                          : "border-slate-100 bg-slate-50/70 text-slate-400 hover:border-slate-200",
+                          ? "border-adm-line bg-adm-card hover:border-adm-line-strong"
+                          : "border-adm-line bg-adm-fill text-adm-muted hover:border-adm-line-strong",
                         cell.isToday &&
-                          "border-teal-500/80 bg-teal-50/35 ring-1 ring-teal-500/40",
+                          "border-cobalt/40 bg-cobalt/10 ring-1 ring-cobalt/30",
                         isSelected &&
                           !cell.isToday &&
-                          "border-slate-400 bg-slate-50/80"
+                          "border-cobalt/40 bg-cobalt/10"
                       )}
                     >
                       <div className="flex items-center justify-between gap-1">
@@ -366,10 +368,10 @@ export function TeamCalendar({
                           className={cn(
                             "inline-flex size-6 items-center justify-center rounded-full text-xs font-medium tabular-nums",
                             cell.isToday
-                              ? "bg-teal-700 font-semibold text-white"
+                              ? "bg-cobalt font-semibold text-white"
                               : cell.isCurrentMonth
-                                ? "text-slate-700"
-                                : "text-slate-400"
+                                ? "text-adm-fg-2"
+                                : "text-adm-muted"
                           )}
                         >
                           {cell.dayNumber}
@@ -382,7 +384,7 @@ export function TeamCalendar({
                             openCreateModal(cell.iso);
                           }}
                           aria-label={`Add event on ${cell.iso}`}
-                          className="hidden size-5 items-center justify-center rounded text-slate-400 opacity-0 transition-opacity group-hover:opacity-100 hover:bg-slate-100 hover:text-slate-700 sm:inline-flex"
+                          className="hidden size-5 items-center justify-center rounded text-adm-muted opacity-0 transition-opacity group-hover:opacity-100 hover:bg-adm-fill hover:text-adm-fg sm:inline-flex"
                         >
                           <Plus className="size-3.5" />
                         </button>
@@ -412,7 +414,7 @@ export function TeamCalendar({
                           );
                         })}
                         {dayEvents.length > 2 && (
-                          <p className="px-1 text-[10px] font-medium text-slate-500">
+                          <p className="px-1 text-[10px] font-medium text-adm-muted">
                             +{dayEvents.length - 2} more
                           </p>
                         )}
@@ -438,13 +440,13 @@ export function TeamCalendar({
               </div>
 
               {/* Selected Day Agenda Panel (great on mobile & quick desktop inspection) */}
-              <div className="rounded-xl border border-slate-200/90 bg-slate-50/60 p-4">
+              <div className="rounded-xl border border-adm-line bg-adm-fill p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-adm-muted">
                       Selected Date
                     </p>
-                    <h3 className="text-sm font-semibold text-slate-900">
+                    <h3 className="text-sm font-semibold text-adm-fg">
                       {formatReadableDate(selectedDayIso)}
                     </h3>
                   </div>
@@ -454,7 +456,7 @@ export function TeamCalendar({
                     variant="outline"
                     size="sm"
                     onClick={() => openCreateModal(selectedDayIso)}
-                    className="gap-1.5 bg-white text-xs"
+                    className="gap-1.5 bg-adm-card text-xs"
                   >
                     <Plus className="size-3.5" />
                     <span>Schedule on this day</span>
@@ -462,7 +464,7 @@ export function TeamCalendar({
                 </div>
 
                 {selectedDayEvents.length === 0 ? (
-                  <p className="mt-3 text-xs text-slate-500">
+                  <p className="mt-3 text-xs text-adm-muted">
                     No events scheduled for this date.
                   </p>
                 ) : (
@@ -475,7 +477,7 @@ export function TeamCalendar({
                           key={String(ev.id)}
                           type="button"
                           onClick={() => setSelectedEvent(ev)}
-                          className="flex w-full items-start justify-between gap-3 rounded-lg border border-slate-200/90 bg-white p-3 text-left transition-colors hover:border-teal-300/80 hover:bg-slate-50/40"
+                          className="flex w-full items-start justify-between gap-3 rounded-lg border border-adm-line bg-adm-card p-3 text-left transition-colors hover:border-adm-line-strong hover:bg-adm-fill/60"
                         >
                           <div className="min-w-0 space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
@@ -486,17 +488,17 @@ export function TeamCalendar({
                                 <TypeIcon className="mr-1 size-3" />
                                 {meta.shortLabel}
                               </Badge>
-                              <span className="truncate text-sm font-medium text-slate-900">
+                              <span className="truncate text-sm font-medium text-adm-fg">
                                 {ev.title}
                               </span>
                             </div>
                             {ev.description && (
-                              <p className="line-clamp-1 text-xs text-slate-500">
+                              <p className="line-clamp-1 text-xs text-adm-muted">
                                 {ev.description}
                               </p>
                             )}
                           </div>
-                          <span className="shrink-0 text-xs font-medium text-teal-700">
+                          <span className="shrink-0 text-xs font-medium text-adm-accent">
                             View
                           </span>
                         </button>

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 
 const LINK_CLASS =
-  "text-[#1D4ED8] underline underline-offset-2 hover:text-[#1E40AF]";
+  "text-pub-fg underline underline-offset-2 hover:text-pub-accent";
 
 const INTERNAL_PATH =
   /(^|\s)(\/(?:services|projects|team|contact|about)(?:\/[a-z0-9-]+)?(?:\?[a-z]+=[a-z0-9-]+)?)(?=[\s.,;:!?)]|$)/gi;

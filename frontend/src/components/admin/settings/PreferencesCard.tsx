@@ -54,22 +54,22 @@ export function PreferencesCard({
   };
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-1">
-            <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-              <SlidersHorizontal className="size-4 text-teal-700" />
+            <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+              <SlidersHorizontal className="size-4 text-adm-accent" />
               <span>Account Preferences</span>
             </CardTitle>
-            <CardDescription className="text-xs text-slate-500">
+            <CardDescription className="text-xs text-adm-muted">
               Customize your local dashboard behavior and notification display
             </CardDescription>
           </div>
 
           <Badge
             variant="outline"
-            className="border-slate-200 bg-slate-50 text-[11px] text-slate-600"
+            className="border-adm-line bg-adm-fill text-[11px] text-adm-muted"
           >
             Saved Locally in Browser
           </Badge>
@@ -79,12 +79,12 @@ export function PreferencesCard({
       <CardContent className="pt-5">
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200/80 p-3.5">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-adm-line p-3.5">
               <div>
-                <p className="text-xs font-semibold text-slate-900">
+                <p className="text-xs font-semibold text-adm-fg">
                   Compact Table Rows
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-adm-muted">
                   Reduce vertical padding in team and project tables.
                 </p>
               </div>
@@ -97,12 +97,12 @@ export function PreferencesCard({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200/80 p-3.5">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-adm-line p-3.5">
               <div>
-                <p className="text-xs font-semibold text-slate-900">
+                <p className="text-xs font-semibold text-adm-fg">
                   Show Calendar Weekend Columns
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-adm-muted">
                   Include Saturday and Sunday columns on the Team Calendar.
                 </p>
               </div>
@@ -115,12 +115,12 @@ export function PreferencesCard({
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-lg border border-slate-200/80 p-3.5">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-adm-line p-3.5">
               <div>
-                <p className="text-xs font-semibold text-slate-900">
+                <p className="text-xs font-semibold text-adm-fg">
                   Action Toast Notifications
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-adm-muted">
                   Display confirmation banners after saving or deleting items.
                 </p>
               </div>
@@ -133,15 +133,15 @@ export function PreferencesCard({
               />
             </div>
 
-            <div className="flex flex-col justify-between gap-2 rounded-lg border border-slate-200/80 p-3.5 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-2 rounded-lg border border-adm-line p-3.5 sm:flex-row sm:items-center">
               <div>
                 <Label
                   htmlFor="settings-default-route"
-                  className="text-xs font-semibold text-slate-900"
+                  className="text-xs font-semibold text-adm-fg"
                 >
                   Default Workspace View
                 </Label>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-adm-muted">
                   Preferred landing section after signing in.
                 </p>
               </div>
@@ -178,13 +178,13 @@ export function PreferencesCard({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-adm-line pt-3">
             <Button
               type="button"
               variant="ghost"
               size="sm"
               onClick={onReset}
-              className="gap-1.5 text-xs text-slate-600"
+              className="gap-1.5 text-xs text-adm-fg-2"
             >
               <RotateCcw className="size-3.5" />
               <span>Reset Defaults</span>
@@ -194,7 +194,7 @@ export function PreferencesCard({
               type="submit"
               size="sm"
               disabled={!isDirty}
-              className="gap-1.5 bg-teal-700 text-xs text-white hover:bg-teal-800 disabled:opacity-50"
+              className="gap-1.5 rounded-full bg-cobalt text-xs text-white hover:bg-cobalt-hover disabled:opacity-50"
             >
               <Save className="size-3.5" />
               <span>Save Preferences</span>

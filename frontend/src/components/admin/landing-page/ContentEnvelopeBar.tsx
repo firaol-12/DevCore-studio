@@ -24,15 +24,17 @@ const STATE_BADGE_MAP: Record<
 > = {
   unpublished: {
     label: "Unpublished",
-    className: "border-slate-200 bg-slate-100 text-slate-700",
+    className: "border-adm-line bg-adm-fill text-adm-fg-2",
   },
   modified: {
     label: "Modified Draft",
-    className: "border-amber-200 bg-amber-50 text-amber-800",
+    className:
+      "border border-amber-500/30 bg-amber-500/15 text-amber-800 [[data-theme=dark]_&]:text-amber-300",
   },
   published: {
     label: "Published",
-    className: "border-emerald-200 bg-emerald-50 text-emerald-800",
+    className:
+      "border border-emerald-500/30 bg-emerald-500/15 text-emerald-800 [[data-theme=dark]_&]:text-emerald-300",
   },
 };
 
@@ -50,8 +52,8 @@ export function ContentEnvelopeBar({
   const badge = STATE_BADGE_MAP[state];
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 text-xs">
-      <div className="flex flex-wrap items-center gap-2 text-slate-600">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-adm-line bg-adm-fill px-3.5 py-2.5 text-xs">
+      <div className="flex flex-wrap items-center gap-2 text-adm-fg-2">
         <Badge variant="outline" className={badge.className}>
           {state === "published" ? (
             <CheckCircle2 className="mr-1 size-3" />
@@ -62,19 +64,19 @@ export function ContentEnvelopeBar({
         </Badge>
 
         {revision !== undefined ? (
-          <span className="font-mono text-[11px] text-slate-500">
+          <span className="font-mono text-[11px] text-adm-muted">
             rev {revision}
           </span>
         ) : null}
 
         {updatedAt ? (
-          <span className="text-[11px] text-slate-500">
+          <span className="text-[11px] text-adm-muted">
             Updated {new Date(updatedAt).toLocaleString()}
           </span>
         ) : null}
 
         {publishedAt ? (
-          <span className="text-[11px] text-slate-500">
+          <span className="text-[11px] text-adm-muted">
             · Live {new Date(publishedAt).toLocaleString()}
           </span>
         ) : null}
@@ -82,7 +84,7 @@ export function ContentEnvelopeBar({
 
       <div className="flex items-center gap-2">
         {!publishable ? (
-          <span className="text-[11px] text-amber-700">
+          <span className="text-[11px] text-amber-700 [[data-theme=dark]_&]:text-amber-300">
             Fill required fields to publish
           </span>
         ) : null}
@@ -99,7 +101,7 @@ export function ContentEnvelopeBar({
                 ? "Required fields must be filled before publishing"
                 : "Publish draft to live site"
           }
-          className="bg-[#16314A] text-[#E8EFF3] transition-transform hover:scale-[1.01] hover:bg-[#2E4F6B]"
+          className="rounded-full bg-cobalt text-white transition-transform hover:scale-[1.01] hover:bg-cobalt-hover"
         >
           {isPublishing ? (
             <Loader2 className="mr-1.5 size-3.5 animate-spin" />

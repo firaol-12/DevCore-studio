@@ -133,12 +133,12 @@ export function CalendarEventFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="bg-white p-6 sm:max-w-md">
+      <DialogContent className="bg-adm-card p-6 sm:max-w-md">
         <DialogHeader className="pr-6">
-          <DialogTitle className="text-base font-semibold text-slate-900">
+          <DialogTitle className="text-base font-semibold text-adm-fg">
             {mode === "edit" ? "Edit Calendar Event" : "Create Calendar Event"}
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500">
+          <DialogDescription className="text-xs text-adm-muted">
             {mode === "edit"
               ? "Update event details, date, or linked project."
               : "Schedule a project deadline, team event, or milestone."}
@@ -296,7 +296,7 @@ export function CalendarEventFormDialog({
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="gap-1.5 bg-teal-700 text-white hover:bg-teal-800"
+              className="gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
             >
               {isSubmitting && <Loader2 className="size-3.5 animate-spin" />}
               <span>{mode === "edit" ? "Save Changes" : "Create Event"}</span>

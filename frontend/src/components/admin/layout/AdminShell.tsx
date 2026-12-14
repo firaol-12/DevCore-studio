@@ -15,6 +15,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useTheme } from "@/components/providers/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAdminSession } from "@/hooks/useAdminSession";
@@ -39,6 +40,7 @@ export function AdminShell({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const pathname = usePathname();
+  const { resolved } = useTheme();
 
   const { user: sessionUser, isLoggingOut, logout } = useAdminSession();
   const activeUser = propUser !== undefined ? propUser : sessionUser;
@@ -60,7 +62,10 @@ export function AdminShell({
   return (
     <TooltipProvider delay={150}>
       <AdminIntroSplash />
-      <div className="flex min-h-screen w-full bg-[#E8EFF3]/75 text-[#08131F]">
+      <div
+        data-admin-root=""
+        className="flex min-h-screen w-full bg-adm-page text-adm-fg"
+      >
         {/* Desktop Persistent Collapsible Sidebar */}
         <AdminSidebar
           collapsed={sidebarCollapsed}
@@ -104,7 +109,7 @@ export function AdminShell({
             if (!isLoggingOut) setLogoutConfirmOpen(open);
           }}
         >
-          <AlertDialogContent className="bg-white">
+          <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Sign out of Admin Dashboard?</AlertDialogTitle>
               <AlertDialogDescription>
@@ -129,7 +134,7 @@ export function AdminShell({
           </AlertDialogContent>
         </AlertDialog>
 
-        <Toaster richColors position="top-right" theme="light" />
+        <Toaster richColors position="top-right" theme={resolved} />
       </div>
     </TooltipProvider>
   );

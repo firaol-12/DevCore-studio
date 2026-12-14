@@ -15,7 +15,7 @@ import { getTechOverflow } from "./project-utils";
 const MAX_TECH = 4;
 
 const ICON_LINK_CLASS =
-  "inline-flex size-11 items-center justify-center rounded-md text-slate-600 outline-none transition-colors hover:text-[#1D4ED8] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+  "inline-flex size-11 items-center justify-center rounded-md text-pub-muted outline-none transition-colors hover:text-pub-fg focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2";
 
 function GithubMark({ className }: { className?: string }) {
   return (
@@ -55,10 +55,10 @@ export function ProjectCard({ project }: { project: Project }) {
   const inView = useInView(frameRef, { margin: "0px 0px -10% 0px" });
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#1D4ED8]/35 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-pub-line bg-pub-card transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-pub-line-hover hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div
         ref={frameRef}
-        className="relative aspect-[16/10] overflow-hidden bg-[#0B1120]"
+        className="relative aspect-[16/10] overflow-hidden bg-ah-midnight"
       >
         {project.thumbnail_url ? (
           <div className={`absolute inset-0 ${HOVER_SCALE}`}>
@@ -84,7 +84,7 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
         <span
           aria-hidden="true"
-          className="absolute left-3 top-3 z-10 rounded-full bg-[#0B1120]/80 px-2.5 py-0.5 font-mono text-[11px] text-slate-200"
+          className="absolute left-3 top-3 z-10 rounded-full bg-ah-midnight/80 px-2.5 py-0.5 font-mono text-[11px] text-ah-frost"
         >
           {project.category}
         </span>
@@ -94,16 +94,16 @@ export function ProjectCard({ project }: { project: Project }) {
         <div className="flex flex-wrap items-center gap-2">
           <ProjectStatusBadge status={project.status} />
           {project.is_featured && (
-            <span className="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-[#1D4ED8]">
+            <span className="inline-flex items-center rounded-full border border-pub-line bg-pub-alt px-2 py-0.5 text-xs font-medium text-pub-fg-2">
               Featured
             </span>
           )}
-          <span className="text-xs text-slate-600">{project.category}</span>
+          <span className="text-xs text-pub-muted">{project.category}</span>
         </div>
 
-        <h3 className="text-lg font-bold text-slate-900">{project.title}</h3>
+        <h3 className="text-lg font-bold text-pub-fg">{project.title}</h3>
 
-        <p className="line-clamp-3 text-sm text-slate-600">
+        <p className="line-clamp-3 text-sm text-pub-fg-2">
           {project.short_description}
         </p>
 
@@ -112,13 +112,13 @@ export function ProjectCard({ project }: { project: Project }) {
             {visible.map((tech) => (
               <li
                 key={tech}
-                className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs text-slate-700"
+                className="rounded border border-pub-line bg-pub-alt px-2 py-0.5 font-mono text-xs text-pub-fg-2"
               >
                 {tech}
               </li>
             ))}
             {overflow > 0 && (
-              <li className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-xs text-slate-700">
+              <li className="rounded border border-pub-line bg-pub-alt px-2 py-0.5 font-mono text-xs text-pub-fg-2">
                 <span aria-hidden="true">+{overflow}</span>
                 <span className="sr-only">and {overflow} more</span>
               </li>
@@ -130,10 +130,10 @@ export function ProjectCard({ project }: { project: Project }) {
           <ProgressBar value={project.progress} />
         )}
 
-        <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
+        <div className="mt-auto flex items-center justify-between border-t border-pub-line pt-4">
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-[#1D4ED8] outline-none transition-colors hover:text-[#1E40AF] focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2"
+            className="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-pub-fg outline-none transition-colors hover:text-pub-accent focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2"
           >
             <span aria-hidden="true">View Details →</span>
             <span className="sr-only">View Details: {project.title}</span>

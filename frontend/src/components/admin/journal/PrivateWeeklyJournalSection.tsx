@@ -210,11 +210,11 @@ export function PrivateWeeklyJournalSection({
   return (
     <div className="space-y-5">
       {/* Strict Privacy Banner */}
-      <div className="flex flex-col justify-between gap-3 rounded-xl border border-teal-200/80 bg-teal-50/70 px-4 py-3 text-teal-950 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-3 rounded-xl border border-adm-line bg-adm-fill px-4 py-3 text-adm-fg-2 sm:flex-row sm:items-center">
         <div className="flex items-start gap-2.5 sm:items-center">
-          <Lock className="mt-0.5 size-4 shrink-0 text-teal-700 sm:mt-0" />
+          <Lock className="mt-0.5 size-4 shrink-0 text-adm-accent sm:mt-0" />
           <div className="text-xs">
-            <span className="font-semibold">Private Weekly Journal:</span>{" "}
+            <span className="font-semibold text-adm-fg">Private Weekly Journal:</span>{" "}
             Entries belong strictly to your authenticated account and are never
             visible to other team members or on the public website.
           </div>
@@ -224,7 +224,7 @@ export function PrivateWeeklyJournalSection({
           type="button"
           size="sm"
           onClick={openCreate}
-          className="shrink-0 gap-1.5 bg-teal-700 text-xs text-white hover:bg-teal-800"
+          className="shrink-0 gap-1.5 rounded-full bg-cobalt text-xs text-white hover:bg-cobalt-hover"
         >
           <Plus className="size-3.5" />
           <span>New Journal Entry</span>
@@ -232,11 +232,11 @@ export function PrivateWeeklyJournalSection({
       </div>
 
       {/* Search & Filter Toolbar */}
-      <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
+      <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
         <CardContent className="pt-1">
           <div className="flex flex-col gap-3 md:flex-row md:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-adm-icon" />
               <Input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -249,7 +249,7 @@ export function PrivateWeeklyJournalSection({
                   type="button"
                   onClick={() => setSearchQuery("")}
                   aria-label="Clear journal search"
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded p-0.5 text-adm-icon hover:bg-adm-fill hover:text-adm-fg"
                 >
                   <X className="size-3.5" />
                 </button>
@@ -312,7 +312,7 @@ export function PrivateWeeklyJournalSection({
                     setSearchQuery("");
                     setMonthFilter(ALL_MONTHS);
                   }}
-                  className="text-xs text-slate-600"
+                  className="text-xs text-adm-fg-2"
                 >
                   Clear
                 </Button>
@@ -332,13 +332,13 @@ export function PrivateWeeklyJournalSection({
           <Skeleton className="h-96 w-full rounded-xl lg:col-span-7" />
         </div>
       ) : error && journals.length === 0 ? (
-        <Card className="border border-dashed border-slate-200 bg-white shadow-xs ring-0">
+        <Card className="rounded-2xl border border-dashed border-adm-line bg-adm-card ring-0">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <AlertCircle className="size-8 text-slate-400" />
-            <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <AlertCircle className="size-8 text-adm-icon" />
+            <p className="mt-2.5 text-sm font-medium text-adm-fg">
               Unable to load private journals from `/api/admin/journals/`
             </p>
-            <p className="mt-1 max-w-md text-xs text-slate-500">
+            <p className="mt-1 max-w-md text-xs text-adm-muted">
               {error.message}
             </p>
             <Button
@@ -354,15 +354,15 @@ export function PrivateWeeklyJournalSection({
           </CardContent>
         </Card>
       ) : filteredJournals.length === 0 ? (
-        <Card className="border border-dashed border-slate-200 bg-white shadow-xs ring-0">
+        <Card className="rounded-2xl border border-dashed border-adm-line bg-adm-card ring-0">
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <BookOpen className="size-8 text-slate-400" />
-            <p className="mt-2.5 text-sm font-medium text-slate-900">
+            <BookOpen className="size-8 text-adm-icon" />
+            <p className="mt-2.5 text-sm font-medium text-adm-fg">
               {hasFilters
                 ? "No journal entries match your search or filter"
                 : "Your weekly journal is empty"}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-adm-muted">
               {hasFilters
                 ? "Try clearing your search terms or month filter."
                 : "Capture your weekly activities, wins, challenges, and plans privately."}
@@ -385,7 +385,7 @@ export function PrivateWeeklyJournalSection({
                 type="button"
                 size="sm"
                 onClick={openCreate}
-                className="mt-4 gap-1.5 bg-teal-700 text-white hover:bg-teal-800"
+                className="mt-4 gap-1.5 rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
               >
                 <Plus className="size-3.5" />
                 Write First Entry
@@ -407,25 +407,25 @@ export function PrivateWeeklyJournalSection({
                   className={cn(
                     "w-full rounded-xl border p-4 text-left transition-colors",
                     isSelected
-                      ? "border-teal-500/70 bg-teal-50/40 shadow-xs ring-1 ring-teal-500/30"
-                      : "border-slate-200/90 bg-white hover:border-slate-300"
+                      ? "border-cobalt/40 bg-cobalt/10 ring-1 ring-cobalt/30"
+                      : "border-adm-line bg-adm-card hover:border-adm-line-strong"
                   )}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="line-clamp-1 text-sm font-semibold text-slate-900">
+                    <p className="line-clamp-1 text-sm font-semibold text-adm-fg">
                       {entry.title}
                     </p>
                     <Badge
                       variant="outline"
-                      className="shrink-0 border-slate-200 bg-white text-[10px] text-slate-600"
+                      className="shrink-0 border-adm-line bg-adm-fill text-[10px] text-adm-muted"
                     >
                       {entry.week_range}
                     </Badge>
                   </div>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-adm-fg-2">
                     {entry.activities_completed}
                   </p>
-                  <p className="mt-2.5 flex items-center gap-1.5 text-[11px] text-slate-400">
+                  <p className="mt-2.5 flex items-center gap-1.5 text-[11px] text-adm-muted">
                     <Calendar className="size-3" />
                     <span>Created {formatTimestamp(entry.created_at)}</span>
                   </p>
@@ -436,25 +436,25 @@ export function PrivateWeeklyJournalSection({
 
           {/* Active Entry Reader */}
           {activeEntry && (
-            <Card className="border border-slate-200/90 bg-white shadow-xs ring-0 lg:col-span-7">
-              <CardHeader className="border-b border-slate-100 pb-4">
+            <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0 lg:col-span-7">
+              <CardHeader className="border-b border-adm-line pb-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge
                         variant="outline"
-                        className="border-teal-200 bg-teal-50 text-xs text-teal-800"
+                        className="border-cobalt/30 bg-cobalt/10 text-xs text-adm-accent"
                       >
                         {activeEntry.week_range}
                       </Badge>
-                      <span className="text-xs text-slate-400">
+                      <span className="text-xs text-adm-muted">
                         Created {formatTimestamp(activeEntry.created_at)}
                       </span>
                     </div>
-                    <CardTitle className="text-base font-semibold text-slate-900">
+                    <CardTitle className="text-base font-semibold text-adm-fg">
                       {activeEntry.title}
                     </CardTitle>
-                    <CardDescription className="text-xs text-slate-500">
+                    <CardDescription className="text-xs text-adm-muted">
                       Last updated {formatTimestamp(activeEntry.updated_at)}
                     </CardDescription>
                   </div>
@@ -489,12 +489,12 @@ export function PrivateWeeklyJournalSection({
                   label="Activities Completed"
                   content={activeEntry.activities_completed}
                 />
-                <Separator className="bg-slate-100" />
+                <Separator className="bg-adm-line" />
                 <JournalFieldBlock
                   label="Progress & Accomplishments"
                   content={activeEntry.accomplishments}
                 />
-                <Separator className="bg-slate-100" />
+                <Separator className="bg-adm-line" />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <JournalFieldBlock
                     label="Challenges Encountered"
@@ -507,7 +507,7 @@ export function PrivateWeeklyJournalSection({
                     emptyText="No lessons recorded."
                   />
                 </div>
-                <Separator className="bg-slate-100" />
+                <Separator className="bg-adm-line" />
                 <JournalFieldBlock
                   label="Next Week's Plans"
                   content={activeEntry.next_week_plans}
@@ -533,7 +533,7 @@ export function PrivateWeeklyJournalSection({
           if (!open && !isDeleting) setDeleteTarget(null);
         }}
       >
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-adm-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete journal entry?</AlertDialogTitle>
             <AlertDialogDescription>
@@ -570,10 +570,10 @@ function JournalFieldBlock({
 }) {
   return (
     <div className="space-y-1">
-      <h4 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
+      <h4 className="font-mono text-xs uppercase tracking-wider text-adm-muted">
         {label}
       </h4>
-      <p className="text-sm leading-relaxed whitespace-pre-line text-slate-700">
+      <p className="text-sm leading-relaxed whitespace-pre-line text-adm-fg-2">
         {content?.trim() ? content : emptyText}
       </p>
     </div>

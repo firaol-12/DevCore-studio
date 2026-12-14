@@ -140,12 +140,12 @@ export function SiteSettingsEditorCard({
   };
 
   return (
-    <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-      <CardHeader className="border-b border-slate-100 pb-4">
-        <CardTitle className="text-base font-semibold text-slate-900">
+    <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+      <CardHeader className="border-b border-adm-line pb-4">
+        <CardTitle className="text-base font-semibold text-adm-fg">
           Site Settings &amp; Logo
         </CardTitle>
-        <CardDescription className="text-xs text-slate-500">
+        <CardDescription className="text-xs text-adm-muted">
           Team name, contact details, social links, footer text, and brand logo.
         </CardDescription>
       </CardHeader>
@@ -164,9 +164,9 @@ export function SiteSettingsEditorCard({
         />
 
         {/* Logo uploader */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200 bg-slate-50/60 p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-adm-line bg-adm-fill p-3.5">
           <div className="flex items-center gap-3">
-            <div className="flex size-14 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white">
+            <div className="flex size-14 items-center justify-center overflow-hidden rounded-lg border border-adm-line bg-adm-card">
               {envelope?.draft?.logo_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -175,12 +175,12 @@ export function SiteSettingsEditorCard({
                   className="h-full w-full object-contain"
                 />
               ) : (
-                <ImageIcon className="size-5 text-slate-400" />
+                <ImageIcon className="size-5 text-adm-icon" />
               )}
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-800">Draft Logo</p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs font-medium text-adm-fg">Draft Logo</p>
+              <p className="text-[11px] text-adm-muted">
                 JPEG, PNG, or WebP · Max 2 MB (no SVG)
               </p>
             </div>
@@ -200,6 +200,7 @@ export function SiteSettingsEditorCard({
               size="sm"
               disabled={isLogoBusy}
               onClick={() => fileInputRef.current?.click()}
+              className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
             >
               {isLogoBusy ? (
                 <Loader2 className="mr-1.5 size-3.5 animate-spin" />
@@ -215,7 +216,7 @@ export function SiteSettingsEditorCard({
                 size="sm"
                 disabled={isLogoBusy}
                 onClick={() => void onRemoveLogo()}
-                className="text-red-600 hover:bg-red-50 hover:text-red-700"
+                className="rounded-full border-adm-line-strong text-red-600 hover:bg-red-500/10 hover:text-red-600"
               >
                 <Trash2 className="mr-1.5 size-3.5" />
                 Clear
@@ -271,6 +272,7 @@ export function SiteSettingsEditorCard({
                 size="sm"
                 disabled={socialLinks.length >= 10}
                 onClick={addSocialLink}
+                className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
               >
                 <Plus className="mr-1 size-3.5" />
                 Add Link
@@ -278,7 +280,7 @@ export function SiteSettingsEditorCard({
             </div>
 
             {socialLinks.length === 0 ? (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-adm-muted">
                 No social links added yet.
               </p>
             ) : (
@@ -318,7 +320,7 @@ export function SiteSettingsEditorCard({
                       onClick={() => removeSocialLink(index)}
                       aria-label="Remove social link"
                     >
-                      <Trash2 className="size-4 text-slate-500" />
+                      <Trash2 className="size-4 text-adm-icon" />
                     </Button>
                   </div>
                 ))}
@@ -338,7 +340,12 @@ export function SiteSettingsEditorCard({
           </div>
 
           <div className="flex justify-end">
-            <Button type="submit" disabled={isSaving}>
+            <Button
+              type="submit"
+              disabled={isSaving}
+              variant="outline"
+              className="rounded-full border-adm-line-strong text-adm-fg hover:bg-adm-fill"
+            >
               {isSaving ? (
                 <Loader2 className="mr-1.5 size-4 animate-spin" />
               ) : (

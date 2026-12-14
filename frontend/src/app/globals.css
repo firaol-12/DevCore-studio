@@ -24,6 +24,48 @@
   --color-status-ongoing-text: var(--status-ongoing-text);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ah-void: var(--ah-void);
+  --color-ah-midnight: var(--ah-midnight);
+  --color-ah-steel: var(--ah-steel);
+  --color-ah-marine: var(--ah-marine);
+  --color-ah-muted: var(--ah-muted);
+  --color-ah-muted-text: var(--ah-muted-text);
+  --color-ah-frost: var(--ah-frost);
+  --color-ah-ice: var(--ah-ice);
+  --color-cobalt: var(--accent-cobalt);
+  --color-cobalt-hover: var(--accent-cobalt-hover);
+  --color-pub-page: var(--surface-page);
+  --color-pub-alt: var(--surface-alt);
+  --color-pub-card: var(--surface-card);
+  --color-pub-line: var(--border-subtle);
+  --color-pub-line-strong: var(--border-strong);
+  --color-pub-line-hover: var(--border-hover);
+  --color-pub-fg: var(--text-primary);
+  --color-pub-fg-2: var(--text-secondary);
+  --color-pub-muted: var(--text-muted);
+  --color-pub-icon: var(--icon-muted);
+  --color-pub-accent: var(--accent-text);
+  --color-pub-band: var(--band-dark);
+  --color-pub-band-elev: var(--band-dark-elev);
+  --color-pub-inverse: var(--inverse-bg);
+  --color-pub-on-inverse: var(--inverse-fg);
+  --color-pub-inverse-hover: var(--inverse-hover);
+  --color-pub-nav: var(--nav-surface);
+  --color-pub-nav-line: var(--nav-border);
+  --color-adm-page: var(--adm-page);
+  --color-adm-chrome: var(--adm-chrome);
+  --color-adm-header: var(--adm-header);
+  --color-adm-card: var(--adm-card);
+  --color-adm-fill: var(--adm-fill);
+  --color-adm-active: var(--adm-active);
+  --color-adm-line: var(--adm-line);
+  --color-adm-line-strong: var(--adm-line-strong);
+  --color-adm-input-line: var(--adm-input-line);
+  --color-adm-fg: var(--adm-fg);
+  --color-adm-fg-2: var(--adm-fg-2);
+  --color-adm-muted: var(--adm-muted);
+  --color-adm-icon: var(--adm-icon);
+  --color-adm-accent: var(--adm-accent);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-sans);
@@ -87,6 +129,21 @@
   --destructive: #DC2626;
   --border: #E2E8F0;
 
+  /* Arctic Harbor palette + Royal Cobalt accent (public site).
+     --ah-muted-text (#4F6E86) is the text-safe muted: WCAG AA >= 4.5:1 on
+     #FFFFFF and #E8EFF3. --ah-muted (#5F7F98) is for icons, dividers and
+     large text only. */
+  --ah-void: #000000;
+  --ah-midnight: #08131F;
+  --ah-steel: #16314A;
+  --ah-marine: #2E4F6B;
+  --ah-muted: #5F7F98;
+  --ah-muted-text: #4F6E86;
+  --ah-frost: #A9BDC9;
+  --ah-ice: #E8EFF3;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-hover: #1E40AF;
+
   /* shadcn mapping */
   --background: var(--surface);
   --foreground: var(--text-primary);
@@ -118,6 +175,134 @@
   --sidebar-accent-foreground: var(--brand);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--brand);
+}
+
+/* Public-site light/dark theme tokens.
+   Scoped to [data-public-root] (set on the (public) layout wrapper and on
+   portaled public UI such as the navbar Sheet) so admin, login and the root
+   404 keep the :root values above. The theme itself is `data-theme` on <html>
+   (not the `.dark` class, which shadcn/admin use via @custom-variant dark).
+   Names such as --surface-alt and --text-* intentionally shadow the :root
+   values inside this scope only.
+   Contrast deviations from the original brief: #5F7F98 fails AA for small
+   text (4.2:1 on white), so small muted text is #4F6E86 (light) / #8EA8BC
+   (dark); #5F7F98 stays for icons. Cobalt #1D4ED8 is 2.8:1 on #08131F, so
+   text accents and focus rings use --accent-text (#60A5FA in dark, 7.4:1).
+   Filled cobalt buttons with white text are unchanged in both themes. */
+[data-public-root] {
+  color-scheme: light;
+  --surface-page: #FFFFFF;
+  --surface-alt: #E8EFF3;
+  --surface-card: #FFFFFF;
+  --border-subtle: rgba(169, 189, 201, 0.5);
+  --border-strong: rgba(169, 189, 201, 0.7);
+  --border-hover: rgba(95, 127, 152, 0.6);
+  --text-primary: #08131F;
+  --text-secondary: #2E4F6B;
+  --text-muted: #4F6E86;
+  --icon-muted: #5F7F98;
+  --accent-text: #1D4ED8;
+  --band-dark: #08131F;
+  --band-dark-elev: #16314A;
+  --inverse-bg: #08131F;
+  --inverse-fg: #FFFFFF;
+  --inverse-hover: #16314A;
+  --nav-surface: rgba(255, 255, 255, 0.9);
+  --nav-border: rgba(169, 189, 201, 0.45);
+}
+
+html[data-theme="dark"] [data-public-root] {
+  color-scheme: dark;
+  --surface-page: #08131F;
+  --surface-alt: #0D1C2E;
+  --surface-card: #16314A;
+  --border-subtle: rgba(169, 189, 201, 0.2);
+  --border-strong: rgba(169, 189, 201, 0.35);
+  --border-hover: rgba(169, 189, 201, 0.45);
+  --text-primary: #E8EFF3;
+  --text-secondary: #A9BDC9;
+  --text-muted: #8EA8BC;
+  --icon-muted: #8EA8BC;
+  --accent-text: #60A5FA;
+  --band-dark: #050C14;
+  --band-dark-elev: #16314A;
+  --inverse-bg: #E8EFF3;
+  --inverse-fg: #08131F;
+  --inverse-hover: #FFFFFF;
+  --nav-surface: rgba(8, 19, 31, 0.85);
+  --nav-border: rgba(169, 189, 201, 0.2);
+  --accent-cobalt-hover: #2563EB;
+}
+
+/* Admin portal (/login, /admin/*) light/dark theme tokens.
+   Handoff for Zikra: see .kiro/specs/admin-arctic-harbor/design.md.
+   Scoped with :has([data-admin-root]) on <html> rather than on a wrapper,
+   because shadcn dialogs, selects, popovers and dropdowns portal to <body>
+   and must inherit these values too. Pages without a [data-admin-root]
+   element (the public site) never match, and no existing :root value is
+   changed outside this scope. Same `data-theme` attribute and
+   "devcore-theme" storage key as the public site; the `.dark` class is not
+   used. Small muted text is #4F6E86 / #8EA8BC (AA on every admin surface);
+   #5F7F98 is for icons only. Accent text and focus rings are #60A5FA in dark
+   because cobalt is 2.8:1 on #08131F. */
+:root:has([data-admin-root]) {
+  color-scheme: light;
+  --adm-page: #F4F7F9;
+  --adm-chrome: #FFFFFF;
+  --adm-header: rgba(255, 255, 255, 0.9);
+  --adm-card: #FFFFFF;
+  --adm-fill: #E8EFF3;
+  --adm-active: #E8EFF3;
+  --adm-line: rgba(169, 189, 201, 0.5);
+  --adm-line-strong: rgba(169, 189, 201, 0.7);
+  /* Form field borders need 3:1 against the card (WCAG 1.4.11). */
+  --adm-input-line: #7E98AC;
+  --input: #7E98AC;
+  --adm-fg: #08131F;
+  --adm-fg-2: #2E4F6B;
+  --adm-muted: #4F6E86;
+  --adm-icon: #5F7F98;
+  --adm-accent: #1D4ED8;
+}
+
+html[data-theme="dark"]:has([data-admin-root]) {
+  color-scheme: dark;
+  --adm-page: #08131F;
+  --adm-chrome: #0D1C2E;
+  --adm-header: rgba(8, 19, 31, 0.9);
+  --adm-card: #16314A;
+  --adm-fill: #0D1C2E;
+  --adm-active: #16314A;
+  --adm-line: rgba(169, 189, 201, 0.2);
+  --adm-line-strong: rgba(169, 189, 201, 0.35);
+  --adm-input-line: #5F7F98;
+  --adm-fg: #E8EFF3;
+  --adm-fg-2: #A9BDC9;
+  --adm-muted: #8EA8BC;
+  --adm-icon: #8EA8BC;
+  --adm-accent: #60A5FA;
+  --accent-cobalt-hover: #2563EB;
+  /* shadcn primitives (Input, Select, Dialog, DropdownMenu, Tabs, Skeleton,
+     Sonner) read these, so they follow the admin dark theme without edits
+     to src/components/ui. */
+  --background: #08131F;
+  --foreground: #E8EFF3;
+  --card: #16314A;
+  --card-foreground: #E8EFF3;
+  --popover: #16314A;
+  --popover-foreground: #E8EFF3;
+  --primary: #1D4ED8;
+  --primary-foreground: #FFFFFF;
+  --secondary: #0D1C2E;
+  --secondary-foreground: #E8EFF3;
+  --muted: #0D1C2E;
+  --muted-foreground: #8EA8BC;
+  --accent: #1B3854;
+  --accent-foreground: #E8EFF3;
+  --destructive: #F87171;
+  --border: rgba(169, 189, 201, 0.2);
+  --input: #5F7F98;
+  --ring: #60A5FA;
 }
 
 .dark {
@@ -158,8 +343,39 @@
   * {
     border-color: var(--border);
   }
+  /* Tailwind registers --tw-ring-offset-color with inherits:false and a white
+     initial value, so it must be set on every element in the public scope.
+     ring-offset-* utilities (utilities layer) still override it. */
+  [data-public-root],
+  [data-public-root] * {
+    --tw-ring-offset-color: var(--surface-page);
+  }
+  /* Same fix for the admin portal, including portaled dialogs and menus. */
+  :root:has([data-admin-root]) * {
+    --tw-ring-offset-color: var(--adm-card);
+  }
   html {
     scroll-behavior: smooth;
+  }
+  html {
+    scrollbar-color: #94A3B8 transparent;
+    scrollbar-width: thin;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #CBD5E1;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #94A3B8;
   }
   body {
     background: var(--background);

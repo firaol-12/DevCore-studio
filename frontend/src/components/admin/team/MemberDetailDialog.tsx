@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { TagListInput } from "@/components/admin/profile/TagListInput";
+import { STATUS_TONE } from "@/components/admin/ui/status-tone";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -124,42 +125,42 @@ export function MemberDetailDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto bg-white p-6 sm:max-w-2xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto bg-adm-card p-6 sm:max-w-2xl">
         {/* Header / Personal Identity */}
         <DialogHeader className="pr-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Avatar size="lg" className="size-16 border border-slate-200">
+            <Avatar size="lg" className="size-16 border border-adm-line">
               {member.avatar_url ? (
                 <AvatarImage src={member.avatar_url} alt={member.full_name} />
               ) : null}
-              <AvatarFallback className="bg-teal-700/10 text-base font-semibold text-teal-800">
+              <AvatarFallback className="bg-cobalt/10 text-base font-semibold text-adm-accent">
                 {getInitials(member.full_name)}
               </AvatarFallback>
             </Avatar>
 
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <DialogTitle className="text-lg font-semibold text-slate-900">
+                <DialogTitle className="text-lg font-semibold text-adm-fg">
                   {member.full_name}
                 </DialogTitle>
                 <Badge
                   variant="outline"
                   className={
                     member.is_active
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                      : "border-slate-200 bg-slate-100 text-slate-600"
+                      ? STATUS_TONE.success
+                      : "border-adm-line bg-adm-fill text-adm-muted"
                   }
                 >
                   {member.is_active ? "Active Member" : "Inactive"}
                 </Badge>
               </div>
-              <DialogDescription className="text-sm font-medium text-teal-800">
+              <DialogDescription className="text-sm font-medium text-adm-accent">
                 {member.role}
               </DialogDescription>
               {member.email && (
                 <a
                   href={`mailto:${member.email}`}
-                  className="inline-flex items-center gap-1.5 text-xs text-slate-500 transition-colors hover:text-slate-900"
+                  className="inline-flex items-center gap-1.5 text-xs text-adm-muted transition-colors hover:text-adm-fg"
                 >
                   <Mail className="size-3.5" />
                   <span>{member.email}</span>
@@ -171,33 +172,33 @@ export function MemberDetailDialog({
 
         <div className="space-y-5 pt-1">
           {/* 1. Personal Information */}
-          <section className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-              <User className="size-3.5 text-teal-700" />
+          <section className="rounded-2xl border border-adm-line bg-adm-fill p-4">
+            <h3 className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-adm-muted">
+              <User className="size-3.5 text-adm-accent" />
               Personal Information
             </h3>
             <dl className="mt-3 grid gap-3 sm:grid-cols-2">
               <div>
-                <dt className="text-[11px] font-medium text-slate-500">
+                <dt className="text-[11px] font-medium text-adm-muted">
                   Full Name
                 </dt>
-                <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                <dd className="mt-0.5 text-sm font-medium text-adm-fg">
                   {member.full_name}
                 </dd>
               </div>
               <div>
-                <dt className="text-[11px] font-medium text-slate-500">
+                <dt className="text-[11px] font-medium text-adm-muted">
                   Email Address
                 </dt>
-                <dd className="mt-0.5 text-sm text-slate-800">
+                <dd className="mt-0.5 text-sm text-adm-fg-2">
                   {member.email || "Not provided"}
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-[11px] font-medium text-slate-500">
+                <dt className="text-[11px] font-medium text-adm-muted">
                   Biography
                 </dt>
-                <dd className="mt-0.5 text-sm leading-relaxed text-slate-700">
+                <dd className="mt-0.5 text-sm leading-relaxed text-adm-fg-2">
                   {member.bio || member.short_bio || "No biography available."}
                 </dd>
               </div>
@@ -205,45 +206,45 @@ export function MemberDetailDialog({
           </section>
 
           {/* 2. Professional Information */}
-          <section className="space-y-3 rounded-xl border border-slate-200/80 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-              <Briefcase className="size-3.5 text-teal-700" />
+          <section className="space-y-3 rounded-2xl border border-adm-line p-4">
+            <h3 className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-adm-muted">
+              <Briefcase className="size-3.5 text-adm-accent" />
               Professional Information
             </h3>
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
-                <p className="text-[11px] font-medium text-slate-500">Title / Role</p>
-                <p className="mt-0.5 text-sm font-medium text-slate-900">
+                <p className="text-[11px] font-medium text-adm-muted">Title / Role</p>
+                <p className="mt-0.5 text-sm font-medium text-adm-fg">
                   {member.title || member.role}
                 </p>
               </div>
               <div>
-                <p className="text-[11px] font-medium text-slate-500">
+                <p className="text-[11px] font-medium text-adm-muted">
                   Main Responsibilities
                 </p>
-                <p className="mt-0.5 text-sm text-slate-700">
+                <p className="mt-0.5 text-sm text-adm-fg-2">
                   {member.responsibilities || "Not specified"}
                 </p>
               </div>
             </div>
 
-            <Separator className="bg-slate-100" />
+            <Separator className="bg-adm-line" />
 
             <div className="space-y-3">
               <div>
-                <p className="mb-1.5 text-[11px] font-medium text-slate-500">
+                <p className="mb-1.5 text-[11px] font-medium text-adm-muted">
                   Skills
                 </p>
                 {member.skills.length === 0 ? (
-                  <p className="text-xs text-slate-400">No skills listed.</p>
+                  <p className="text-xs text-adm-muted">No skills listed.</p>
                 ) : (
                   <div className="flex flex-wrap gap-1.5">
                     {member.skills.map((skill) => (
                       <Badge
                         key={skill}
                         variant="secondary"
-                        className="border border-slate-200/70 bg-slate-100 text-xs font-medium text-slate-700"
+                        className="border border-adm-line bg-adm-fill text-xs font-medium text-adm-fg-2"
                       >
                         {skill}
                       </Badge>
@@ -254,19 +255,19 @@ export function MemberDetailDialog({
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                  <p className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-adm-muted">
                     <Wrench className="size-3" />
                     Tools
                   </p>
                   {tools.length === 0 ? (
-                    <p className="text-xs text-slate-400">No tools listed.</p>
+                    <p className="text-xs text-adm-muted">No tools listed.</p>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {tools.map((tool) => (
                         <Badge
                           key={tool}
                           variant="outline"
-                          className="border-slate-200 bg-white text-xs text-slate-700"
+                          className="border-adm-line bg-adm-card text-xs text-adm-fg-2"
                         >
                           {tool}
                         </Badge>
@@ -276,12 +277,12 @@ export function MemberDetailDialog({
                 </div>
 
                 <div>
-                  <p className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
+                  <p className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-adm-muted">
                     <Sparkles className="size-3" />
                     Expertise
                   </p>
                   {expertise.length === 0 ? (
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-adm-muted">
                       No expertise listed.
                     </p>
                   ) : (
@@ -290,7 +291,7 @@ export function MemberDetailDialog({
                         <Badge
                           key={area}
                           variant="outline"
-                          className="border-teal-200 bg-teal-50/70 text-xs text-teal-800"
+                          className="border-cobalt/30 bg-cobalt/10 text-xs text-adm-accent"
                         >
                           {area}
                         </Badge>
@@ -303,18 +304,18 @@ export function MemberDetailDialog({
           </section>
 
           {/* 3. Contributions & Activities */}
-          <section className="space-y-3 rounded-xl border border-slate-200/80 p-4">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-slate-500 uppercase">
-              <FolderKanban className="size-3.5 text-teal-700" />
-              Contributions & Activities
+          <section className="space-y-3 rounded-2xl border border-adm-line p-4">
+            <h3 className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-adm-muted">
+              <FolderKanban className="size-3.5 text-adm-accent" />
+              Contributions &amp; Activities
             </h3>
 
             <div>
-              <p className="mb-2 text-[11px] font-medium text-slate-500">
+              <p className="mb-2 text-[11px] font-medium text-adm-muted">
                 Projects Worked On ({workedProjects.length})
               </p>
               {workedProjects.length === 0 ? (
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-adm-muted">
                   No projects linked yet.
                 </p>
               ) : (
@@ -322,13 +323,13 @@ export function MemberDetailDialog({
                   {workedProjects.map(({ id, project }) => (
                     <div
                       key={String(id)}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-slate-200/80 bg-slate-50/50 px-3 py-2"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-adm-line bg-adm-fill px-3 py-2"
                     >
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-medium text-slate-900">
+                        <p className="truncate text-xs font-medium text-adm-fg">
                           {project ? project.title : `Project #${id}`}
                         </p>
-                        <p className="truncate text-[11px] text-slate-500">
+                        <p className="truncate text-[11px] text-adm-muted">
                           {project ? project.category : "Linked project"}
                         </p>
                       </div>
@@ -337,8 +338,8 @@ export function MemberDetailDialog({
                           variant="outline"
                           className={
                             project.status === "Completed"
-                              ? "shrink-0 border-emerald-200 bg-emerald-50 text-[10px] text-emerald-700"
-                              : "shrink-0 border-amber-200 bg-amber-50 text-[10px] text-amber-800"
+                              ? `shrink-0 text-[10px] ${STATUS_TONE.success}`
+                              : `shrink-0 text-[10px] ${STATUS_TONE.warning}`
                           }
                         >
                           {project.status}
@@ -351,21 +352,21 @@ export function MemberDetailDialog({
             </div>
 
             <div>
-              <p className="mb-1 text-[11px] font-medium text-slate-500">
+              <p className="mb-1 text-[11px] font-medium text-adm-muted">
                 Project Responsibilities
               </p>
-              <p className="text-xs leading-relaxed text-slate-700">
+              <p className="text-xs leading-relaxed text-adm-fg-2">
                 {member.responsibilities || "Not specified."}
               </p>
             </div>
 
             <div>
-              <p className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-slate-500">
+              <p className="mb-1.5 flex items-center gap-1 text-[11px] font-medium text-adm-muted">
                 <Award className="size-3" />
                 Achievements
               </p>
               {achievements.length === 0 ? (
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-adm-muted">
                   No achievements recorded yet.
                 </p>
               ) : (
@@ -373,9 +374,9 @@ export function MemberDetailDialog({
                   {achievements.map((achievement, idx) => (
                     <li
                       key={`${achievement}-${idx}`}
-                      className="flex items-start gap-2 text-xs text-slate-700"
+                      className="flex items-start gap-2 text-xs text-adm-fg-2"
                     >
-                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-teal-600" />
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-cobalt" />
                       <span>{achievement}</span>
                     </li>
                   ))}
@@ -385,12 +386,12 @@ export function MemberDetailDialog({
           </section>
 
           {/* 4. Social & Professional Links */}
-          <section className="space-y-2.5 rounded-xl border border-slate-200/80 p-4">
-            <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-              Social & Professional Links
+          <section className="space-y-2.5 rounded-2xl border border-adm-line p-4">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-adm-muted">
+              Social &amp; Professional Links
             </h3>
             {!hasSocialLinks ? (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-adm-muted">
                 No external links added yet.
               </p>
             ) : (
@@ -401,11 +402,11 @@ export function MemberDetailDialog({
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-adm-line bg-adm-card px-3 py-1.5 text-xs font-medium text-adm-fg-2 transition-colors hover:bg-adm-fill hover:text-adm-fg"
                   >
                     <Link2 className="size-3.5" />
                     <span className="capitalize">{link.platform}</span>
-                    <ExternalLink className="size-3 text-slate-400" />
+                    <ExternalLink className="size-3 text-adm-icon" />
                   </a>
                 ))}
                 {member.github_url && (
@@ -413,11 +414,11 @@ export function MemberDetailDialog({
                     href={member.github_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-adm-line bg-adm-card px-3 py-1.5 text-xs font-medium text-adm-fg-2 transition-colors hover:bg-adm-fill hover:text-adm-fg"
                   >
                     <FolderGit2 className="size-3.5" />
                     <span>GitHub</span>
-                    <ExternalLink className="size-3 text-slate-400" />
+                    <ExternalLink className="size-3 text-adm-icon" />
                   </a>
                 )}
                 {member.linkedin_url && (
@@ -425,11 +426,11 @@ export function MemberDetailDialog({
                     href={member.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-adm-line bg-adm-card px-3 py-1.5 text-xs font-medium text-adm-fg-2 transition-colors hover:bg-adm-fill hover:text-adm-fg"
                   >
                     <Link2 className="size-3.5" />
                     <span>LinkedIn</span>
-                    <ExternalLink className="size-3 text-slate-400" />
+                    <ExternalLink className="size-3 text-adm-icon" />
                   </a>
                 )}
                 {member.portfolio_url && (
@@ -437,11 +438,11 @@ export function MemberDetailDialog({
                     href={member.portfolio_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-adm-line bg-adm-card px-3 py-1.5 text-xs font-medium text-adm-fg-2 transition-colors hover:bg-adm-fill hover:text-adm-fg"
                   >
                     <Globe className="size-3.5" />
                     <span>Portfolio</span>
-                    <ExternalLink className="size-3 text-slate-400" />
+                    <ExternalLink className="size-3 text-adm-icon" />
                   </a>
                 )}
               </div>
@@ -449,15 +450,15 @@ export function MemberDetailDialog({
           </section>
 
           {/* Read-only authorization boundary notice */}
-          <div className="flex items-start gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-teal-700" />
+          <div className="flex items-start gap-2.5 rounded-lg border border-adm-line bg-adm-fill px-3.5 py-2.5 text-xs text-adm-fg-2">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-adm-accent" />
             <p>
               Directory views are read-only. You can update your own information
               in{" "}
               <Link
                 href="/admin/profile"
                 onClick={() => onOpenChange(false)}
-                className="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800"
+                className="font-medium text-adm-accent underline underline-offset-2 hover:opacity-80"
               >
                 My Profile
               </Link>
@@ -507,9 +508,9 @@ export function MemberDetailDialog({
         {isEditing && (
           <form
             onSubmit={(e) => void handleSaveEdit(e)}
-            className="mt-4 space-y-4 border-t border-slate-200 pt-4"
+            className="mt-4 space-y-4 border-t border-adm-line pt-4"
           >
-            <p className="text-xs font-semibold text-slate-900">
+            <p className="text-xs font-semibold text-adm-fg">
               Admin Edit Member Profile
             </p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -537,8 +538,8 @@ export function MemberDetailDialog({
                 onChange={(e) => setEditBio(e.target.value)}
               />
             </div>
-            <div className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2">
-              <span className="text-xs font-medium text-slate-700">
+            <div className="flex items-center justify-between rounded-lg border border-adm-line px-3 py-2">
+              <span className="text-xs font-medium text-adm-fg-2">
                 Public Profile
               </span>
               <Switch checked={editPublic} onCheckedChange={setEditPublic} />
@@ -565,7 +566,7 @@ export function MemberDetailDialog({
                 type="submit"
                 size="sm"
                 disabled={isSaving}
-                className="bg-teal-700 text-white hover:bg-teal-800"
+                className="rounded-full bg-cobalt text-white hover:bg-cobalt-hover"
               >
                 {isSaving && <Loader2 className="mr-1.5 size-3.5 animate-spin" />}
                 Save Member Profile

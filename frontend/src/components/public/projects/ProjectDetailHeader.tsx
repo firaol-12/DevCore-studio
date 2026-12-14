@@ -7,7 +7,7 @@ import { ProjectMedia } from "./ProjectMedia";
 import { ProjectStatusBadge } from "./ProjectStatusBadge";
 
 const FOCUS =
-  "outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2";
+  "outline-none focus-visible:ring-2 focus-visible:ring-pub-accent focus-visible:ring-offset-2";
 
 function GitHubIcon() {
   return (
@@ -25,11 +25,11 @@ function GitHubIcon() {
 export function ProjectDetailHeader({ project }: { project: Project }) {
   return (
     <>
-      <section className="border-b border-slate-200 bg-slate-50 py-10 lg:py-14">
+      <section className="border-b border-pub-line bg-pub-alt py-10 lg:py-14">
         <div className="container-page">
           <Link
             href="/projects"
-            className={`inline-flex min-h-[44px] items-center rounded-md text-sm font-medium text-slate-600 transition-colors hover:text-[#1D4ED8] ${FOCUS}`}
+            className={`inline-flex min-h-[44px] items-center rounded-md text-sm font-medium text-pub-muted transition-colors hover:text-pub-fg ${FOCUS}`}
           >
             <span aria-hidden="true" className="mr-1">
               ←
@@ -38,21 +38,21 @@ export function ProjectDetailHeader({ project }: { project: Project }) {
           </Link>
 
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <span className="text-sm font-semibold uppercase tracking-wide text-slate-600">
+            <span className="text-sm font-semibold uppercase tracking-wide text-pub-muted">
               {project.category}
             </span>
             <ProjectStatusBadge status={project.status} />
             {project.is_featured && (
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-pub-muted">
                 ★ Featured
               </span>
             )}
           </div>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-pub-fg sm:text-4xl lg:text-5xl">
             {project.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-lg text-slate-600">
+          <p className="mt-5 max-w-3xl text-lg text-pub-fg-2">
             {project.short_description}
           </p>
 
@@ -60,7 +60,7 @@ export function ProjectDetailHeader({ project }: { project: Project }) {
             {project.live_demo_url && (
               <Button
                 asChild
-                className={`h-11 bg-[#1D4ED8] px-5 text-white hover:bg-[#1E40AF] ${FOCUS}`}
+                className={`h-11 bg-cobalt px-5 text-white hover:bg-cobalt-hover ${FOCUS}`}
               >
                 <a
                   href={project.live_demo_url}
@@ -76,7 +76,7 @@ export function ProjectDetailHeader({ project }: { project: Project }) {
               <Button
                 asChild
                 variant="outline"
-                className={`h-11 px-5 text-slate-900 ${FOCUS}`}
+                className={`h-11 border-pub-line-strong bg-pub-card px-5 text-pub-fg hover:bg-pub-alt ${FOCUS}`}
               >
                 <a
                   href={project.github_url}
@@ -91,7 +91,7 @@ export function ProjectDetailHeader({ project }: { project: Project }) {
             <Button
               asChild
               variant="outline"
-              className={`h-11 px-5 text-slate-900 ${FOCUS}`}
+              className={`h-11 border-pub-line-strong bg-pub-card px-5 text-pub-fg hover:bg-pub-alt ${FOCUS}`}
             >
               <Link href="/contact">Start a Similar Project</Link>
             </Button>
@@ -100,7 +100,7 @@ export function ProjectDetailHeader({ project }: { project: Project }) {
       </section>
 
       <div className="container-page pt-8 lg:pt-10">
-        <div className="w-full overflow-hidden rounded-2xl border border-slate-200">
+        <div className="w-full overflow-hidden rounded-2xl border border-pub-line">
           <ProjectMedia
             project={project}
             priority

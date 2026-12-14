@@ -16,7 +16,7 @@ const SIZE_CLASS: Record<AvatarSize, string> = {
   xl: "size-32 text-4xl",
 };
 
-const BG_COLORS = ["bg-[#1D4ED8]", "bg-[#0F172A]"] as const;
+const BG_COLORS = ["bg-[#1D4ED8]", "bg-[#08131F]"] as const;
 
 function hashSeed(seed: string): number {
   let h = 0;

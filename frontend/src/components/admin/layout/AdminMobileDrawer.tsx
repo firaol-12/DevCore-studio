@@ -27,10 +27,10 @@ export function AdminMobileDrawer({
       <SheetContent
         side="left"
         showCloseButton={true}
-        className="w-72 border-r border-slate-200 bg-white p-0 sm:max-w-72"
+        className="w-72 border-r border-adm-line bg-adm-chrome p-0 text-adm-fg sm:max-w-72"
       >
-        <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
-        <SheetDescription className="sr-only">
+        <SheetTitle className="sr-only text-adm-fg">Admin Navigation</SheetTitle>
+        <SheetDescription className="sr-only text-adm-muted">
           Navigate between admin dashboard sections
         </SheetDescription>
         <SidebarContent

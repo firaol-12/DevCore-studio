@@ -13,6 +13,7 @@ import {
   UserCheck,
 } from "lucide-react";
 
+import { STATUS_TONE } from "@/components/admin/ui/status-tone";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -75,15 +76,15 @@ export function AccountOverviewCard({
 
   return (
     <>
-      <Card className="border border-slate-200/90 bg-white shadow-xs ring-0">
-        <CardHeader className="border-b border-slate-100 pb-4">
+      <Card className="rounded-2xl border border-adm-line bg-adm-card ring-0">
+        <CardHeader className="border-b border-adm-line pb-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <UserCheck className="size-4 text-teal-700" />
+              <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+                <UserCheck className="size-4 text-adm-accent" />
                 <span>Account Information</span>
               </CardTitle>
-              <CardDescription className="text-xs text-slate-500">
+              <CardDescription className="text-xs text-adm-muted">
                 Active session details from `/api/auth/me/` and
                 `/api/admin/profile/`
               </CardDescription>
@@ -127,14 +128,14 @@ export function AccountOverviewCard({
               </div>
             </div>
           ) : error && !isAuthenticated ? (
-            <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-dashed border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col items-start justify-between gap-3 rounded-lg border border-dashed border-adm-line bg-adm-fill p-4 sm:flex-row sm:items-center">
               <div className="flex items-start gap-2.5">
-                <AlertCircle className="mt-0.5 size-4 shrink-0 text-slate-400" />
+                <AlertCircle className="mt-0.5 size-4 shrink-0 text-adm-icon" />
                 <div className="text-xs">
-                  <p className="font-medium text-slate-900">
+                  <p className="font-medium text-adm-fg">
                     No active session loaded from `/api/auth/me/`
                   </p>
-                  <p className="mt-0.5 text-slate-500">{error.message}</p>
+                  <p className="mt-0.5 text-adm-muted">{error.message}</p>
                 </div>
               </div>
               <Button
@@ -151,52 +152,52 @@ export function AccountOverviewCard({
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="flex items-center gap-3 sm:col-span-2">
-                <Avatar size="lg" className="size-12 border border-slate-200">
+                <Avatar size="lg" className="size-12 border border-adm-line">
                   {profile?.avatar_url ? (
                     <AvatarImage src={profile.avatar_url} alt={displayName} />
                   ) : null}
-                  <AvatarFallback className="bg-teal-700/10 text-sm font-semibold text-teal-800">
+                  <AvatarFallback className="bg-cobalt/10 text-sm font-semibold text-adm-accent">
                     {getInitials(displayName)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="truncate text-sm font-semibold text-slate-900">
+                    <p className="truncate text-sm font-semibold text-adm-fg">
                       {displayName}
                     </p>
                     <Badge
                       variant="outline"
                       className={
                         isActive
-                          ? "border-emerald-200 bg-emerald-50 text-[10px] text-emerald-700"
-                          : "border-slate-200 bg-slate-100 text-[10px] text-slate-600"
+                          ? `text-[10px] ${STATUS_TONE.success}`
+                          : "border-adm-line bg-adm-fill text-[10px] text-adm-muted"
                       }
                     >
                       {isActive ? "Active" : "Inactive"}
                     </Badge>
                   </div>
-                  <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-slate-500">
+                  <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-adm-muted">
                     <Mail className="size-3.5 shrink-0" />
                     <span>{displayEmail}</span>
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5">
-                <p className="text-[11px] font-medium text-slate-500">
+              <div className="rounded-lg border border-adm-line bg-adm-fill px-3.5 py-2.5">
+                <p className="text-[11px] font-medium text-adm-muted">
                   Assigned Role
                 </p>
-                <p className="mt-0.5 truncate text-sm font-medium text-slate-900">
+                <p className="mt-0.5 truncate text-sm font-medium text-adm-fg">
                   {displayRole}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5">
-                <p className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
+              <div className="rounded-lg border border-adm-line bg-adm-fill px-3.5 py-2.5">
+                <p className="flex items-center gap-1 text-[11px] font-medium text-adm-muted">
                   <Shield className="size-3" />
                   <span>Access Tier</span>
                 </p>
-                <p className="mt-0.5 text-sm font-medium text-slate-900">
+                <p className="mt-0.5 text-sm font-medium text-adm-fg">
                   {authUser?.is_staff || authUser?.is_superuser
                     ? "Authorized Admin"
                     : "Team Member"}
@@ -208,7 +209,7 @@ export function AccountOverviewCard({
       </Card>
 
       <AlertDialog open={confirmLogoutOpen} onOpenChange={setConfirmLogoutOpen}>
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-adm-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Sign out of Admin Dashboard?</AlertDialogTitle>
             <AlertDialogDescription>
