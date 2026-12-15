@@ -12,8 +12,8 @@ export interface Project {
   technologies: string[];
   category: string;
   status: ProjectStatus;
-  /** 0-100 */
-  progress: number;
+  /** 0-100, or null when the progress is not tracked. */
+  progress: number | null;
   start_date: string | null;
   completion_date: string | null;
   github_url: string | null;

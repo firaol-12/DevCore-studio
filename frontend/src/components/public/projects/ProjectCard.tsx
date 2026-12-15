@@ -126,7 +126,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </ul>
         )}
 
-        {project.status === "Ongoing" && (
+        {project.status === "Ongoing" && project.progress !== null && (
           <ProgressBar value={project.progress} />
         )}
 
