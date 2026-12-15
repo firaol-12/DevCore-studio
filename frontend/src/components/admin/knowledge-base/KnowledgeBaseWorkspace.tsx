@@ -1,12 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Bot,
+  Eye,
   FileText,
   Globe,
   Loader2,
   RefreshCw,
+  Replace,
+  Search,
   Trash2,
   Upload,
 } from "lucide-react";
@@ -38,12 +41,20 @@ import {
   deleteKnowledgeDocument,
   getKnowledgeStatus,
   listKnowledgeDocuments,
+  replaceKnowledgeDocument,
   syncWebsiteKnowledge,
-  uploadKnowledgePdf,
+  uploadKnowledgeDocument,
 } from "@/lib/api/knowledge";
 import type { KnowledgeDocument, KnowledgeStatus } from "@/types/admin-models";
 
+import { DocumentViewerDialog } from "./DocumentViewerDialog";
+
 const CARD_CLASS = "rounded-2xl border border-adm-line bg-adm-card ring-0";
+const DEFAULT_EXTENSIONS = ["pdf", "docx", "txt", "md"];
+const DEFAULT_MAX_BYTES = 10 * 1024 * 1024;
+/** Uploaded files not updated for this long get a "Review" badge. */
+const STALE_AFTER_DAYS = 180;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -52,10 +63,21 @@ function formatBytes(bytes: number): string {
 }
 
 function formatDate(value: string): string {
-  return new Date(value).toLocaleString(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
+  return new Date(value).toLocaleDateString(undefined, { dateStyle: "medium" });
+}
+
+function fileType(doc: KnowledgeDocument): string {
+  const ext = doc.original_filename.split(".").pop()?.toUpperCase();
+  return ext && ext !== doc.original_filename.toUpperCase() ? ext : "FILE";
+}
+
+function fileError(file: File, extensions: string[], maxBytes: number): string | null {
+  const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+  if (!extensions.includes(ext)) {
+    return `Use one of: ${extensions.map((e) => `.${e}`).join(", ")}.`;
+  }
+  if (file.size > maxBytes) return `Files must be ${formatBytes(maxBytes)} or smaller.`;
+  return null;
 }
 
 export function KnowledgeBaseWorkspace() {
@@ -63,14 +85,26 @@ export function KnowledgeBaseWorkspace() {
   const [documents, setDocuments] = useState<KnowledgeDocument[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  // Captured once on mount; Date.now() must not run during render.
+  const [now] = useState(() => Date.now());
 
   const [file, setFile] = useState<File | null>(null);
   const [title, setTitle] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [isSyncing, setIsSyncing] = useState(false);
+  const [query, setQuery] = useState("");
+  const [viewing, setViewing] = useState<KnowledgeDocument | null>(null);
   const [pendingDelete, setPendingDelete] = useState<KnowledgeDocument | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [replacingId, setReplacingId] = useState<number | null>(null);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const replaceInputRef = useRef<HTMLInputElement>(null);
+  const replaceTargetRef = useRef<KnowledgeDocument | null>(null);
+
+  const extensions = status?.upload_extensions ?? DEFAULT_EXTENSIONS;
+  const maxBytes = status?.upload_max_bytes ?? DEFAULT_MAX_BYTES;
+  const accept = extensions.map((e) => `.${e}`).join(",");
 
   const load = useCallback(async () => {
     try {
@@ -85,7 +119,7 @@ export function KnowledgeBaseWorkspace() {
       const info = normalizeApiError(error);
       setLoadError(
         info.status === 403
-          ? "Only admins can manage the chatbot knowledge base."
+          ? "Only admins can manage the chatbot documents."
           : info.message,
       );
     } finally {
@@ -100,15 +134,24 @@ export function KnowledgeBaseWorkspace() {
     return () => window.clearTimeout(timer);
   }, [load]);
 
-  const pdfs = documents.filter((d) => d.source === "pdf");
+  const uploads = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return documents
+      .filter((d) => d.source === "pdf")
+      .filter(
+        (d) =>
+          !term ||
+          d.title.toLowerCase().includes(term) ||
+          d.original_filename.toLowerCase().includes(term),
+      );
+  }, [documents, query]);
   const pages = documents.filter((d) => d.source === "site");
-  const maxBytes = status?.pdf_max_bytes ?? 10 * 1024 * 1024;
+  const uploadCount = documents.filter((d) => d.source === "pdf").length;
 
   function chooseFile(next: File | null) {
-    if (next && next.size > maxBytes) {
-      toast.error("File too large", {
-        description: `PDFs must be ${formatBytes(maxBytes)} or smaller.`,
-      });
+    const problem = next ? fileError(next, extensions, maxBytes) : null;
+    if (problem) {
+      toast.error("Can't use this file", { description: problem });
       if (fileInputRef.current) fileInputRef.current.value = "";
       setFile(null);
       return;
@@ -121,9 +164,9 @@ export function KnowledgeBaseWorkspace() {
     if (!file || isUploading) return;
     setIsUploading(true);
     try {
-      const doc = await uploadKnowledgePdf(file, title);
-      toast.success("PDF added to the chatbot", {
-        description: `${doc.title}: ${doc.page_count} pages, ${doc.chunk_count} chunks indexed.`,
+      const doc = await uploadKnowledgeDocument(file, title);
+      toast.success("Document added to the chatbot", {
+        description: `${doc.title}: ${doc.chunk_count} chunks indexed.`,
       });
       setFile(null);
       setTitle("");
@@ -136,6 +179,40 @@ export function KnowledgeBaseWorkspace() {
       });
     } finally {
       setIsUploading(false);
+    }
+  }
+
+  function startReplace(doc: KnowledgeDocument) {
+    replaceTargetRef.current = doc;
+    if (replaceInputRef.current) {
+      replaceInputRef.current.value = "";
+      replaceInputRef.current.click();
+    }
+  }
+
+  async function handleReplaceFile(next: File | null) {
+    const target = replaceTargetRef.current;
+    if (!next || !target) return;
+    const problem = fileError(next, extensions, maxBytes);
+    if (problem) {
+      toast.error("Can't use this file", { description: problem });
+      return;
+    }
+    setReplacingId(target.id);
+    try {
+      const doc = await replaceKnowledgeDocument(target.id, next);
+      toast.success("Document updated", {
+        description: `${doc.title} now uses ${next.name} (${doc.chunk_count} chunks).`,
+      });
+      await load();
+    } catch (error) {
+      const info = normalizeApiError(error);
+      toast.error("Replace failed", {
+        description: info.fieldErrors?.file?.[0] ?? info.message,
+      });
+    } finally {
+      setReplacingId(null);
+      replaceTargetRef.current = null;
     }
   }
 
@@ -160,8 +237,8 @@ export function KnowledgeBaseWorkspace() {
     setIsDeleting(true);
     try {
       await deleteKnowledgeDocument(pendingDelete.id);
-      toast.success("PDF removed", {
-        description: "The chatbot no longer uses this document.",
+      toast.success("Document deleted", {
+        description: "The chatbot no longer uses it.",
       });
       setPendingDelete(null);
       await load();
@@ -202,12 +279,13 @@ export function KnowledgeBaseWorkspace() {
             <span>Ask AI chatbot</span>
           </CardTitle>
           <CardDescription className="text-xs text-adm-muted">
-            The chatbot answers only from the published website content and the PDFs below.
+            The chatbot answers only from the documents below and the published
+            website content.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 pt-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs text-adm-muted">Answer model</p>
+            <p className="text-xs text-adm-muted">Answer model (free)</p>
             {isLoading && !status ? (
               <Loader2 className="mt-1 size-4 animate-spin text-adm-muted" />
             ) : status?.llm_configured ? (
@@ -225,9 +303,11 @@ export function KnowledgeBaseWorkspace() {
             </p>
           </div>
           <div>
-            <p className="text-xs text-adm-muted">Documents</p>
+            <p className="text-xs text-adm-muted">Sources</p>
             <p className="mt-1 text-adm-fg">
-              {status ? `${status.documents.site} website, ${status.documents.pdf} PDF` : "…"}
+              {status
+                ? `${status.documents.pdf} documents, ${status.documents.site} website pages`
+                : "…"}
             </p>
           </div>
           <div>
@@ -241,12 +321,14 @@ export function KnowledgeBaseWorkspace() {
         <CardHeader className="border-b border-adm-line pb-4">
           <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
             <FileText className="size-4 text-adm-accent" />
-            <span>Company PDFs</span>
+            <span>Documents</span>
           </CardTitle>
           <CardDescription className="text-xs text-adm-muted">
-            Upload PDFs with selectable text (up to {formatBytes(maxBytes)}). Scanned
-            image-only PDFs can&apos;t be read. Anything in these files can be quoted to
-            website visitors, so don&apos;t upload private information.
+            Upload {extensions.map((e) => `.${e}`).join(", ")} files up to{" "}
+            {formatBytes(maxBytes)}. PDFs need selectable text (scanned images can&apos;t be
+            read). Anything in these files can be quoted to website visitors, so don&apos;t
+            upload private information. Replace or delete documents when they go out of
+            date.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-5 pt-5">
@@ -256,13 +338,13 @@ export function KnowledgeBaseWorkspace() {
           >
             <div className="space-y-1.5">
               <Label htmlFor="kb-file" className="text-xs font-medium">
-                PDF file
+                File
               </Label>
               <Input
                 id="kb-file"
                 ref={fileInputRef}
                 type="file"
-                accept="application/pdf,.pdf"
+                accept={accept}
                 disabled={isUploading}
                 onChange={(e) => chooseFile(e.target.files?.[0] ?? null)}
               />
@@ -290,47 +372,102 @@ export function KnowledgeBaseWorkspace() {
             </Button>
           </form>
 
-          {pdfs.length === 0 ? (
+          {uploadCount > 0 && (
+            <div className="relative max-w-sm">
+              <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-adm-muted" />
+              <Input
+                aria-label="Search documents"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search documents"
+                className="pl-8"
+              />
+            </div>
+          )}
+
+          {/* Shared hidden picker for "Replace". */}
+          <input
+            ref={replaceInputRef}
+            type="file"
+            accept={accept}
+            className="hidden"
+            aria-hidden="true"
+            tabIndex={-1}
+            onChange={(e) => void handleReplaceFile(e.target.files?.[0] ?? null)}
+          />
+
+          {uploads.length === 0 ? (
             <p className="text-sm text-adm-muted">
-              {isLoading ? "Loading…" : "No PDFs uploaded yet."}
+              {isLoading
+                ? "Loading…"
+                : uploadCount === 0
+                  ? "No documents uploaded yet."
+                  : "No documents match your search."}
             </p>
           ) : (
             <ul className="divide-y divide-adm-line rounded-lg border border-adm-line">
-              {pdfs.map((doc) => (
-                <li key={doc.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-adm-fg">
-                      {doc.file_url ? (
-                        <a
-                          href={doc.file_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:underline"
-                        >
-                          {doc.title}
-                        </a>
-                      ) : (
-                        doc.title
-                      )}
-                    </p>
-                    <p className="text-xs text-adm-muted">
-                      {doc.original_filename} · {formatBytes(doc.file_size)} ·{" "}
-                      {doc.page_count} pages · {doc.chunk_count} chunks · added{" "}
-                      {formatDate(doc.created_at)}
-                      {doc.uploaded_by ? ` by ${doc.uploaded_by}` : ""}
-                    </p>
-                  </div>
-                  <Button
-                    variant="destructive"
-                    size="icon-sm"
-                    title={`Remove ${doc.title}`}
-                    aria-label={`Remove ${doc.title}`}
-                    onClick={() => setPendingDelete(doc)}
+              {uploads.map((doc) => {
+                const ageDays = Math.floor((now - new Date(doc.updated_at).getTime()) / DAY_MS);
+                const stale = ageDays >= STALE_AFTER_DAYS;
+                const busy = replacingId === doc.id;
+                return (
+                  <li
+                    key={doc.id}
+                    className="flex flex-wrap items-center justify-between gap-3 px-4 py-3"
                   >
-                    <Trash2 className="size-3.5" />
-                  </Button>
-                </li>
-              ))}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant="outline" className="font-mono text-[10px]">
+                          {fileType(doc)}
+                        </Badge>
+                        <p className="truncate text-sm font-medium text-adm-fg">{doc.title}</p>
+                        {stale && (
+                          <Badge
+                            variant="secondary"
+                            title={`Last updated ${ageDays} days ago`}
+                          >
+                            Review: {Math.floor(ageDays / 30)} months old
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="mt-0.5 text-xs text-adm-muted">
+                        {doc.original_filename} · {formatBytes(doc.file_size)} ·{" "}
+                        {fileType(doc) === "PDF" ? `${doc.page_count} pages · ` : ""}
+                        {doc.chunk_count} chunks · updated {formatDate(doc.updated_at)}
+                        {doc.uploaded_by ? ` by ${doc.uploaded_by}` : ""}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <Button variant="outline" size="sm" onClick={() => setViewing(doc)}>
+                        <Eye className="size-3.5" /> View
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={busy}
+                        title="Upload a newer version of this document"
+                        onClick={() => startReplace(doc)}
+                      >
+                        {busy ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : (
+                          <Replace className="size-3.5" />
+                        )}
+                        {busy ? "Replacing…" : "Replace"}
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        disabled={busy}
+                        aria-label={`Delete ${doc.title}`}
+                        onClick={() => setPendingDelete(doc)}
+                      >
+                        <Trash2 className="size-3.5" /> Delete
+                      </Button>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </CardContent>
@@ -345,9 +482,10 @@ export function KnowledgeBaseWorkspace() {
                 <span>Website content</span>
               </CardTitle>
               <CardDescription className="text-xs text-adm-muted">
-                Published sections, services, public projects and public team profiles.
-                Changes are picked up automatically within a minute of the next chat
-                message; use Sync now to update immediately.
+                Published sections, services, public projects and public team profiles
+                are added automatically within a minute of the next chat message. To
+                remove one, unpublish it on the website. Use Sync now to update
+                immediately.
               </CardDescription>
             </div>
             <Button variant="outline" size="sm" disabled={isSyncing} onClick={() => void handleSync()}>
@@ -371,17 +509,29 @@ export function KnowledgeBaseWorkspace() {
             <ul className="divide-y divide-adm-line rounded-lg border border-adm-line">
               {pages.map((doc) => (
                 <li key={doc.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                  <p className="min-w-0 truncate text-sm text-adm-fg">{doc.title}</p>
-                  <div className="flex shrink-0 items-center gap-2 text-xs text-adm-muted">
-                    <code className="font-mono text-[11px]">{doc.url}</code>
-                    <span>· {doc.chunk_count} chunks</span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm text-adm-fg">{doc.title}</p>
+                    <p className="text-xs text-adm-muted">
+                      <code className="font-mono text-[11px]">{doc.url}</code> ·{" "}
+                      {doc.chunk_count} chunks
+                    </p>
                   </div>
+                  <Button variant="ghost" size="sm" onClick={() => setViewing(doc)}>
+                    <Eye className="size-3.5" /> View
+                  </Button>
                 </li>
               ))}
             </ul>
           )}
         </CardContent>
       </Card>
+
+      <DocumentViewerDialog
+        document={viewing}
+        onOpenChange={(open) => {
+          if (!open) setViewing(null);
+        }}
+      />
 
       <AlertDialog
         open={pendingDelete !== null}
@@ -391,10 +541,10 @@ export function KnowledgeBaseWorkspace() {
       >
         <AlertDialogContent className="bg-adm-card">
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove this PDF?</AlertDialogTitle>
+            <AlertDialogTitle>Delete this document?</AlertDialogTitle>
             <AlertDialogDescription>
-              &ldquo;{pendingDelete?.title}&rdquo; and its indexed chunks will be deleted. The
-              chatbot will stop using it right away.
+              &ldquo;{pendingDelete?.title}&rdquo;, its file and its indexed text will be
+              deleted. The chatbot stops using it right away. This can&apos;t be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -406,7 +556,7 @@ export function KnowledgeBaseWorkspace() {
                 void confirmDelete();
               }}
             >
-              {isDeleting ? "Removing…" : "Remove"}
+              {isDeleting ? "Deleting…" : "Delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -22,7 +22,10 @@ export function ProjectSidebar({
   const started = formatProjectDate(project.start_date) ?? "Not specified";
   const completed = project.completion_date
     ? (formatProjectDate(project.completion_date) ?? "Not specified")
-    : "In Progress";
+    : project.status === "Completed"
+      ? "Not specified"
+      : "In Progress";
+  const hasTimeline = Boolean(project.start_date || project.completion_date);
   const hasLinks = Boolean(project.live_demo_url || project.github_url);
 
   return (
@@ -33,22 +36,25 @@ export function ProjectSidebar({
       <section className="space-y-3">
         <h3 className={LABEL}>Status &amp; Progress</h3>
         <ProjectStatusBadge status={project.status} />
-        <ProgressBar value={project.progress} />
+        {project.progress !== null && <ProgressBar value={project.progress} />}
       </section>
 
-      <section className="space-y-3">
-        <h3 className={LABEL}>Timeline</h3>
-        <dl className="space-y-2 text-sm">
-          <div className="flex justify-between gap-4">
-            <dt className="text-pub-fg-2">Started</dt>
-            <dd className="font-medium text-pub-fg">{started}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt className="text-pub-fg-2">Completed</dt>
-            <dd className="font-medium text-pub-fg">{completed}</dd>
-          </div>
-        </dl>
-      </section>
+      {/* Backend projects have no dates, so the timeline only shows when one is set. */}
+      {hasTimeline && (
+        <section className="space-y-3">
+          <h3 className={LABEL}>Timeline</h3>
+          <dl className="space-y-2 text-sm">
+            <div className="flex justify-between gap-4">
+              <dt className="text-pub-fg-2">Started</dt>
+              <dd className="font-medium text-pub-fg">{started}</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-pub-fg-2">Completed</dt>
+              <dd className="font-medium text-pub-fg">{completed}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
 
       <section className="space-y-3">
         <h3 className={LABEL}>Category</h3>

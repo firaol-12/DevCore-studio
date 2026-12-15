@@ -1,5 +1,6 @@
 """Knowledge base of the RAG chatbot: source documents and their embedded chunks."""
 import uuid
+from pathlib import Path
 
 from django.conf import settings
 from django.db import models
@@ -10,15 +11,25 @@ from pgvector.django import VectorField
 EMBEDDING_DIMENSIONS = 384
 
 
+UPLOAD_EXTENSIONS = ["pdf", "docx", "txt", "md"]
+
+
 def knowledge_pdf_path(instance, filename):
-    # Random name: never echoes the client's file name into storage paths.
+    # Kept because migration 0001 references it; new uploads use knowledge_file_path.
     return f"knowledge/pdfs/{uuid.uuid4().hex}.pdf"
+
+
+def knowledge_file_path(instance, filename):
+    # Random name: never echoes the client's file name into storage paths.
+    ext = Path(filename).suffix.lower().lstrip(".")
+    return f"knowledge/files/{uuid.uuid4().hex}.{ext if ext in UPLOAD_EXTENSIONS else 'bin'}"
 
 
 class KnowledgeDocument(models.Model):
     class Source(models.TextChoices):
         SITE = "site", "Website content"
-        PDF = "pdf", "Uploaded PDF"
+        # Stored value stays "pdf" for existing rows; covers every uploaded file type.
+        PDF = "pdf", "Uploaded document"
 
     source = models.CharField(max_length=10, choices=Source.choices)
     title = models.CharField(max_length=255)
@@ -26,7 +37,7 @@ class KnowledgeDocument(models.Model):
     site_key = models.CharField(max_length=100, unique=True, null=True, blank=True)
     # Public page the content comes from (e.g. "/projects/my-app"); blank for PDFs.
     url = models.CharField(max_length=300, blank=True)
-    file = models.FileField(upload_to=knowledge_pdf_path, null=True, blank=True)
+    file = models.FileField(upload_to=knowledge_file_path, null=True, blank=True)
     original_filename = models.CharField(max_length=255, blank=True)
     file_size = models.PositiveIntegerField(default=0)
     content_hash = models.CharField(max_length=64)

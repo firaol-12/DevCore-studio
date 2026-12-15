@@ -243,14 +243,27 @@ export interface KnowledgeDocument {
   updated_at: string;
 }
 
+export interface KnowledgeChunk {
+  index: number;
+  /** PDF page number; null for other file types and website content. */
+  page: number | null;
+  content: string;
+}
+
+export interface KnowledgeDocumentDetail extends KnowledgeDocument {
+  chunks: KnowledgeChunk[];
+}
+
 export interface KnowledgeStatus {
   llm_configured: boolean;
   model: string;
   fallback_models: string[];
   embedding_model: string;
+  /** "pdf" counts every uploaded file (PDF, DOCX, TXT, MD). */
   documents: Record<KnowledgeSource, number>;
   chunks: number;
-  pdf_max_bytes: number;
+  upload_max_bytes: number;
+  upload_extensions: string[];
 }
 
 export interface KnowledgeSyncResult {

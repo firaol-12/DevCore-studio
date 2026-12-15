@@ -203,8 +203,52 @@ def sync_site_content() -> dict:
 
 
 # ---------------------------------------------------------------------------
-# PDF uploads
+# Uploaded documents (PDF, Word .docx, plain text, Markdown)
 # ---------------------------------------------------------------------------
+
+
+def _extract_text_file(data: bytes) -> list[tuple[int | None, str]]:
+    if b"\x00" in data[:8192]:
+        raise IngestError("The file looks binary, not plain text.")
+    try:
+        text = data.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise IngestError("Text files must be UTF-8 encoded.") from exc
+    text = text.replace("\r\n", "\n").strip()
+    return [(None, text)] if text else []
+
+
+def _extract_docx(data: bytes) -> list[tuple[int | None, str]]:
+    from docx import Document
+    from docx.opc.exceptions import PackageNotFoundError
+
+    try:
+        doc = Document(io.BytesIO(data))
+    except (PackageNotFoundError, KeyError, ValueError) as exc:
+        logger.info("Unreadable DOCX upload: %s", exc)
+        raise IngestError("The file could not be read as a Word (.docx) document.") from exc
+    except Exception as exc:  # noqa: BLE001 - zip/xml errors vary; all mean "not a valid docx"
+        logger.info("Unreadable DOCX upload: %s", exc)
+        raise IngestError("The file could not be read as a Word (.docx) document.") from exc
+    parts = [p.text.strip() for p in doc.paragraphs if p.text.strip()]
+    for table in doc.tables:
+        for row in table.rows:
+            cells = [c.text.strip() for c in row.cells if c.text.strip()]
+            if cells:
+                parts.append(" | ".join(dict.fromkeys(cells)))  # merged cells repeat their text
+    text = "\n\n".join(parts)
+    return [(None, text)] if text else []
+
+
+def extract_pages(data: bytes, extension: str) -> list[tuple[int | None, str]]:
+    """Text of an uploaded file as (page number or None, text) pairs."""
+    if extension == "pdf":
+        return _extract_pdf_pages(data)
+    if extension == "docx":
+        return _extract_docx(data)
+    if extension in ("txt", "md"):
+        return _extract_text_file(data)
+    raise IngestError("Unsupported file type.")
 
 
 def _extract_pdf_pages(data: bytes) -> list[tuple[int, str]]:
@@ -225,52 +269,69 @@ def _extract_pdf_pages(data: bytes) -> list[tuple[int, str]]:
         return pages
     except IngestError:
         raise
-    except (PdfReadError, ValueError, KeyError, TypeError) as exc:
+    except (PdfReadError, ValueError, KeyError, TypeError, OSError) as exc:
         logger.info("Unreadable PDF upload: %s", exc)
         raise IngestError("The file could not be read as a PDF.") from exc
 
 
-def ingest_pdf(uploaded_file, title: str, user) -> KnowledgeDocument:
+def ingest_document(uploaded_file, title: str, user, replace: KnowledgeDocument | None = None) -> KnowledgeDocument:
+    """Index an uploaded file. With ``replace``, the old version is removed once the new one is stored."""
+    original = (getattr(uploaded_file, "name", "") or "document")[:255]
+    extension = original.rsplit(".", 1)[-1].lower() if "." in original else ""
     data = uploaded_file.read()
     digest = _sha256(data)
-    if KnowledgeDocument.objects.filter(source=KnowledgeDocument.Source.PDF, content_hash=digest).exists():
-        raise IngestError("This PDF is already in the knowledge base.")
-    pages = _extract_pdf_pages(data)
+    duplicate = KnowledgeDocument.objects.filter(source=KnowledgeDocument.Source.PDF, content_hash=digest)
+    if replace is not None:
+        duplicate = duplicate.exclude(pk=replace.pk)
+    if duplicate.exists():
+        raise IngestError("This file is already in the knowledge base.")
+    if replace is not None and replace.content_hash == digest:
+        raise IngestError("This file is identical to the current version.")
+    pages = extract_pages(data, extension)
     if not pages:
-        raise IngestError(
-            "No text could be extracted. Scanned (image-only) PDFs are not supported; "
-            "use a PDF with selectable text."
-        )
-    original = (getattr(uploaded_file, "name", "") or "document.pdf")[:255]
+        if extension == "pdf":
+            raise IngestError(
+                "No text could be extracted. Scanned (image-only) PDFs are not supported; "
+                "use a PDF with selectable text."
+            )
+        raise IngestError("The file contains no text.")
     uploaded_file.seek(0)
-    document = KnowledgeDocument(
-        source=KnowledgeDocument.Source.PDF,
-        title=(title.strip() or original.rsplit(".", 1)[0])[:255],
-        original_filename=original,
-        file_size=len(data),
-        content_hash=digest,
-        page_count=len(pages),
-        uploaded_by=user,
-        file=uploaded_file,
-    )
+    old_file = replace.file.name if replace is not None and replace.file else ""
+    document = replace or KnowledgeDocument(source=KnowledgeDocument.Source.PDF, uploaded_by=user)
+    default_title = original.rsplit(".", 1)[0]
+    document.title = (title.strip() or (replace.title if replace else default_title))[:255]
+    document.original_filename = original
+    document.file_size = len(data)
+    document.content_hash = digest
+    # PDFs report real pages; other formats count as one page.
+    document.page_count = len(pages) if extension == "pdf" else 1
+    if replace is not None:
+        document.uploaded_by = user
+    document.file = uploaded_file
     try:
         with transaction.atomic():
             document.save()
             document.chunk_count = _write_chunks(document, pages)
             document.save(update_fields=["chunk_count", "updated_at"])
     except Exception:
-        # The file reached storage before the rollback; remove it.
-        if document.file and document.file.name:
+        # The new file reached storage before the rollback; remove it.
+        if document.file and document.file.name and document.file.name != old_file:
             document.file.storage.delete(document.file.name)
         raise
+    if old_file and old_file != document.file.name:
+        _delete_stored_file(document.file.storage, old_file)
     return document
+
+
+def _delete_stored_file(storage, name: str) -> None:
+    try:
+        storage.delete(name)
+    except Exception:  # noqa: BLE001 - the row is already updated; a leftover file is harmless
+        logger.exception("Could not delete knowledge file %s", name)
 
 
 def delete_document(document: KnowledgeDocument) -> None:
     file = document.file
     document.delete()
     if file and file.name:
-        try:
-            file.storage.delete(file.name)
-        except Exception:  # noqa: BLE001 - the row is gone; a leftover file is harmless
-            logger.exception("Could not delete knowledge PDF %s", file.name)
+        _delete_stored_file(file.storage, file.name)

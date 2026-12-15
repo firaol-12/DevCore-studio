@@ -64,10 +64,10 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   },
   {
     id: "knowledge-base",
-    label: "Chatbot Knowledge",
+    label: "Chatbot Documents",
     href: "/admin/knowledge-base",
     icon: Bot,
-    description: "PDFs and website content the Ask AI chatbot answers from",
+    description: "Upload, view, replace and delete the files the Ask AI chatbot answers from",
   },
   {
     id: "settings",

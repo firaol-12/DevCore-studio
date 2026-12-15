@@ -5,7 +5,8 @@ from django.conf import settings
 from django.db.models import Count
 from drf_spectacular.utils import extend_schema, inline_serializer
 from rest_framework import serializers, status
-from rest_framework.generics import DestroyAPIView, ListCreateAPIView
+from rest_framework.exceptions import ValidationError
+from rest_framework.generics import GenericAPIView, ListCreateAPIView, RetrieveDestroyAPIView
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -14,12 +15,13 @@ from rest_framework.views import APIView
 from accounts.permissions import IsAdmin
 
 from . import ingest, rag
-from .models import KnowledgeChunk, KnowledgeDocument
+from .models import UPLOAD_EXTENSIONS, KnowledgeChunk, KnowledgeDocument
 from .serializers import (
     ChatRequestSerializer,
     ChatResponseSerializer,
+    DocumentUploadSerializer,
+    KnowledgeDocumentDetailSerializer,
     KnowledgeDocumentSerializer,
-    PdfUploadSerializer,
 )
 from .throttles import ChatBurstThrottle, ChatThrottle
 
@@ -58,7 +60,7 @@ class ChatView(APIView):
 
 
 class KnowledgeDocumentListView(ListCreateAPIView):
-    """List knowledge documents (``?source=pdf|site``) or upload a PDF (multipart ``file``)."""
+    """List knowledge documents (``?source=pdf|site``) or upload a file (multipart ``file``)."""
 
     permission_classes = [IsAdmin]
     serializer_class = KnowledgeDocumentSerializer
@@ -72,29 +74,53 @@ class KnowledgeDocumentListView(ListCreateAPIView):
             qs = qs.filter(source=source)
         return qs
 
-    @extend_schema(request=PdfUploadSerializer, responses={201: KnowledgeDocumentSerializer})
+    @extend_schema(request=DocumentUploadSerializer, responses={201: KnowledgeDocumentSerializer})
     def post(self, request, *args, **kwargs):
-        upload = PdfUploadSerializer(data=request.data)
-        upload.is_valid(raise_exception=True)
-        try:
-            document = ingest.ingest_pdf(
-                upload.validated_data["file"], upload.validated_data["title"], request.user
-            )
-        except ingest.IngestError as exc:
-            return Response({"file": [str(exc)]}, status=status.HTTP_400_BAD_REQUEST)
-        data = KnowledgeDocumentSerializer(document, context=self.get_serializer_context()).data
-        return Response(data, status=status.HTTP_201_CREATED)
+        return _ingest_upload(request, self.get_serializer_context(), replace=None)
 
 
-class KnowledgeDocumentDetailView(DestroyAPIView):
-    """Delete an uploaded PDF. Website documents follow the published content instead."""
+def _ingest_upload(request, context, replace):
+    upload = DocumentUploadSerializer(data=request.data)
+    upload.is_valid(raise_exception=True)
+    try:
+        document = ingest.ingest_document(
+            upload.validated_data["file"], upload.validated_data["title"], request.user, replace=replace
+        )
+    except ingest.IngestError as exc:
+        return Response({"file": [str(exc)]}, status=status.HTTP_400_BAD_REQUEST)
+    data = KnowledgeDocumentSerializer(document, context=context).data
+    return Response(data, status=status.HTTP_200_OK if replace else status.HTTP_201_CREATED)
+
+
+class KnowledgeDocumentDetailView(RetrieveDestroyAPIView):
+    """View a document with the text the chatbot reads from it, or delete an uploaded file.
+
+    Website documents can be viewed but not deleted: they follow the published content.
+    """
 
     permission_classes = [IsAdmin]
-    serializer_class = KnowledgeDocumentSerializer
-    queryset = KnowledgeDocument.objects.filter(source=KnowledgeDocument.Source.PDF)
+    serializer_class = KnowledgeDocumentDetailSerializer
+    queryset = KnowledgeDocument.objects.select_related("uploaded_by").prefetch_related("chunks")
 
     def perform_destroy(self, instance):
+        if instance.source != KnowledgeDocument.Source.PDF:
+            raise ValidationError(
+                {"detail": "Website content can't be deleted here. Unpublish it on the website instead."}
+            )
         ingest.delete_document(instance)
+
+
+class KnowledgeDocumentReplaceView(GenericAPIView):
+    """Upload a new version of an outdated file. The old file and its chunks are replaced."""
+
+    permission_classes = [IsAdmin]
+    serializer_class = DocumentUploadSerializer
+    parser_classes = [MultiPartParser, FormParser]
+    queryset = KnowledgeDocument.objects.filter(source=KnowledgeDocument.Source.PDF)
+
+    @extend_schema(request=DocumentUploadSerializer, responses={200: KnowledgeDocumentSerializer})
+    def post(self, request, *args, **kwargs):
+        return _ingest_upload(request, self.get_serializer_context(), replace=self.get_object())
 
 
 class KnowledgeSyncView(APIView):
@@ -128,7 +154,8 @@ class KnowledgeStatusView(APIView):
                 "embedding_model": serializers.CharField(),
                 "documents": serializers.DictField(child=serializers.IntegerField()),
                 "chunks": serializers.IntegerField(),
-                "pdf_max_bytes": serializers.IntegerField(),
+                "upload_max_bytes": serializers.IntegerField(),
+                "upload_extensions": serializers.ListField(child=serializers.CharField()),
             },
         )
     )
@@ -144,5 +171,6 @@ class KnowledgeStatusView(APIView):
             "embedding_model": settings.RAG_EMBEDDING_MODEL,
             "documents": {s: per_source.get(s, 0) for s in KnowledgeDocument.Source.values},
             "chunks": KnowledgeChunk.objects.count(),
-            "pdf_max_bytes": settings.RAG_PDF_MAX_BYTES,
+            "upload_max_bytes": settings.RAG_UPLOAD_MAX_BYTES,
+            "upload_extensions": UPLOAD_EXTENSIONS,
         })

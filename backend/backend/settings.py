@@ -182,7 +182,7 @@ RAG_CHUNK_OVERLAP = env.int("RAG_CHUNK_OVERLAP", default=150)
 RAG_TOP_K = env.int("RAG_TOP_K", default=6)
 # Website content is re-indexed on chat requests at most this often (changed parts only).
 RAG_SITE_SYNC_SECONDS = env.int("RAG_SITE_SYNC_SECONDS", default=60)
-RAG_PDF_MAX_BYTES = env.int("RAG_PDF_MAX_BYTES", default=10 * 1024 * 1024)
+RAG_UPLOAD_MAX_BYTES = env.int("RAG_UPLOAD_MAX_BYTES", default=10 * 1024 * 1024)
 RAG_PDF_MAX_PAGES = env.int("RAG_PDF_MAX_PAGES", default=300)
 
 # Internationalization -------------------------------------------------------

@@ -15,6 +15,7 @@ gunicorn==27.0.1
 # RAG chatbot (all free: local embeddings, pgvector, OpenRouter free models)
 pgvector==0.5.1
 pypdf==7.3.1
+python-docx==1.2.0
 fastembed==0.9.1
 langchain-core==1.9.4
 langchain-text-splitters==1.2.0

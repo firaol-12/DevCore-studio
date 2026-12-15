@@ -1,5 +1,14 @@
 import { SERVICES_LIST, SITE_INFO } from "@/config/site";
 import { MOCK_PROJECTS, MOCK_TEAM_MEMBERS } from "@/lib/mock-data";
+import {
+  toBackendContact,
+  toProject,
+  toTeamMember,
+  type BackendMemberDetail,
+  type BackendMemberListItem,
+  type BackendProjectDetail,
+  type BackendProjectListItem,
+} from "@/lib/public-api-mappers";
 import type {
   ChatRequest,
   ChatResponse,
@@ -38,6 +47,10 @@ async function extractErrorMessage(response: Response): Promise<string> {
       for (const key of ["detail", "message", "error"]) {
         const value = record[key];
         if (typeof value === "string" && value.length > 0) return value;
+      }
+      // DRF validation errors: { field: ["message", ...] }
+      for (const value of Object.values(record)) {
+        if (Array.isArray(value) && typeof value[0] === "string") return value[0];
       }
     }
   } catch {
@@ -143,36 +156,55 @@ async function nullOn404<T>(request: () => Promise<T>): Promise<T | null> {
 // Public API (SRS 8.2)
 // ---------------------------------------------------------------------------
 
+// The list endpoints omit fields the cards show (bio, skills, links), so each
+// list is completed with the detail records. A failed detail falls back to the
+// list row.
+async function withDetails<L extends { slug: string }, D>(
+  rows: L[],
+  loadDetail: (slug: string) => Promise<D>,
+): Promise<{ row: L; detail: D | null }[]> {
+  return Promise.all(
+    rows.map(async (row) => {
+      try {
+        return { row, detail: await loadDetail(row.slug) };
+      } catch {
+        return { row, detail: null };
+      }
+    }),
+  );
+}
+
+const projectPath = (slug: string) => `/api/public/projects/${encodeURIComponent(slug)}/`;
+const memberPath = (slug: string) => `/api/public/team/${encodeURIComponent(slug)}/`;
+
 export async function getPublicProjects(): Promise<Project[]> {
   if (USE_MOCK_DATA) return publishedOnly(MOCK_PROJECTS);
-  const data = await apiFetch<Project[]>("/api/public/projects/");
-  return publishedOnly(data);
+  const rows = await apiFetch<BackendProjectListItem[]>("/api/public/projects/");
+  const full = await withDetails(rows, (slug) => apiFetch<BackendProjectDetail>(projectPath(slug)));
+  return full.map(({ row, detail }) => toProject(row, detail));
 }
 
 export async function getPublicProjectBySlug(slug: string): Promise<Project | null> {
   if (USE_MOCK_DATA) {
     return publishedOnly(MOCK_PROJECTS).find((p) => p.slug === slug) ?? null;
   }
-  const project = await nullOn404(() =>
-    apiFetch<Project>(`/api/public/projects/${encodeURIComponent(slug)}/`),
-  );
-  return project && project.is_published === true ? project : null;
+  const detail = await nullOn404(() => apiFetch<BackendProjectDetail>(projectPath(slug)));
+  return detail ? toProject(detail, detail) : null;
 }
 
 export async function getPublicTeam(): Promise<TeamMember[]> {
   if (USE_MOCK_DATA) return publicMembers(MOCK_TEAM_MEMBERS);
-  const data = await apiFetch<TeamMember[]>("/api/public/team/");
-  return publicMembers(data);
+  const rows = await apiFetch<BackendMemberListItem[]>("/api/public/team/");
+  const full = await withDetails(rows, (slug) => apiFetch<BackendMemberDetail>(memberPath(slug)));
+  return full.map(({ row, detail }) => toTeamMember(row, detail));
 }
 
 export async function getPublicTeamMemberBySlug(slug: string): Promise<TeamMember | null> {
   if (USE_MOCK_DATA) {
     return publicMembers(MOCK_TEAM_MEMBERS).find((m) => m.slug === slug) ?? null;
   }
-  const member = await nullOn404(() =>
-    apiFetch<TeamMember>(`/api/public/team/${encodeURIComponent(slug)}/`),
-  );
-  return member && member.is_active === true ? stripEmail(member) : null;
+  const detail = await nullOn404(() => apiFetch<BackendMemberDetail>(memberPath(slug)));
+  return detail ? toTeamMember(detail, detail) : null;
 }
 
 export async function submitContactInquiry(payload: ContactPayload): Promise<ContactResponse> {
@@ -180,10 +212,19 @@ export async function submitContactInquiry(payload: ContactPayload): Promise<Con
     await wait(500);
     return { success: true, message: "Thank you! Your inquiry has been received." };
   }
-  return apiFetch<ContactResponse>("/api/public/contact/", {
-    method: "POST",
-    body: JSON.stringify(payload),
-  });
+  try {
+    const data = await apiFetch<{ detail?: string }>("/api/public/contact/", {
+      method: "POST",
+      body: JSON.stringify(toBackendContact(payload)),
+    });
+    return { success: true, message: data?.detail || "Thank you! Your inquiry has been received." };
+  } catch (error) {
+    // Validation (400) and rate-limit (429) messages are written for visitors.
+    if (error instanceof ApiError && (error.status === 400 || error.status === 429)) {
+      return { success: false, message: error.message };
+    }
+    throw error;
+  }
 }
 
 export async function sendChatMessage(
