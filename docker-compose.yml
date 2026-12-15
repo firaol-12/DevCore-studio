@@ -1,6 +1,7 @@
 services:
   db:
-    image: postgres:16-alpine
+    # PostgreSQL 16 with the pgvector extension (vector store for the chatbot).
+    image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-lp_db}
@@ -32,6 +33,9 @@ services:
       FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-http://localhost:3000}
       MEDIA_STORAGE: ${MEDIA_STORAGE:-filesystem}
       EMAIL_BACKEND: ${EMAIL_BACKEND:-django.core.mail.backends.console.EmailBackend}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-google/gemma-4-31b-it:free}
+      OPENROUTER_FALLBACK_MODELS: ${OPENROUTER_FALLBACK_MODELS:-nvidia/nemotron-3.5-lightning:free,openrouter/free}
     volumes:
       - backend_media:/app/media
 

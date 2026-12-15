@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "profiles",
     "projects",
     "content",
+    "chatbot",
 ]
 
 MIDDLEWARE = [
@@ -102,6 +103,8 @@ REST_FRAMEWORK = {
         "password_reset": "5/hour",
         "contact": "5/hour",
         "contact_burst": "2/minute",
+        "chat": env("CHAT_RATE", default="60/hour"),
+        "chat_burst": env("CHAT_BURST_RATE", default="6/minute"),
     },
     "EXCEPTION_HANDLER": "backend.exceptions.api_exception_handler",
 }
@@ -149,6 +152,38 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@example.com")
 CONTACT_NOTIFICATION_EMAILS = env.list("CONTACT_NOTIFICATION_EMAILS", default=[])
 CONTENT_HOME_CACHE_SECONDS = env.int("CONTENT_HOME_CACHE_SECONDS", default=30)
 LOGO_MAX_BYTES = env.int("LOGO_MAX_BYTES", default=2 * 1024 * 1024)
+
+# RAG chatbot ------------------------------------------------------------------
+# Answer model: OpenRouter, free models only (ids ending in ":free", or the
+# "openrouter/free" router). The chat endpoint returns 503 until a key is set.
+OPENROUTER_API_KEY = env("OPENROUTER_API_KEY", default="")
+OPENROUTER_BASE_URL = env("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v1")
+OPENROUTER_MODEL = env("OPENROUTER_MODEL", default="google/gemma-4-31b-it:free")
+# Tried in order when the main model is rate-limited or down.
+OPENROUTER_FALLBACK_MODELS = env.list(
+    "OPENROUTER_FALLBACK_MODELS",
+    default=["nvidia/nemotron-3.5-lightning:free", "openrouter/free"],
+)
+OPENROUTER_TIMEOUT_SECONDS = env.int("OPENROUTER_TIMEOUT_SECONDS", default=45)
+
+for _model_id in [OPENROUTER_MODEL, *OPENROUTER_FALLBACK_MODELS]:
+    if not (_model_id.endswith(":free") or _model_id == "openrouter/free"):
+        raise ImproperlyConfigured(
+            f"OpenRouter model {_model_id!r} is not a free model. Use an id ending in "
+            "':free' or 'openrouter/free'."
+        )
+
+# Embeddings run locally with fastembed (ONNX, CPU), so they cost nothing.
+# The vector column is fixed at 384 dimensions; another model needs a migration.
+RAG_EMBEDDING_MODEL = env("RAG_EMBEDDING_MODEL", default="BAAI/bge-small-en-v1.5")
+RAG_EMBEDDING_CACHE_DIR = env("RAG_EMBEDDING_CACHE_DIR", default=str(BASE_DIR / ".cache" / "fastembed"))
+RAG_CHUNK_SIZE = env.int("RAG_CHUNK_SIZE", default=1000)
+RAG_CHUNK_OVERLAP = env.int("RAG_CHUNK_OVERLAP", default=150)
+RAG_TOP_K = env.int("RAG_TOP_K", default=6)
+# Website content is re-indexed on chat requests at most this often (changed parts only).
+RAG_SITE_SYNC_SECONDS = env.int("RAG_SITE_SYNC_SECONDS", default=60)
+RAG_PDF_MAX_BYTES = env.int("RAG_PDF_MAX_BYTES", default=10 * 1024 * 1024)
+RAG_PDF_MAX_PAGES = env.int("RAG_PDF_MAX_PAGES", default=300)
 
 # Internationalization -------------------------------------------------------
 LANGUAGE_CODE = "en-us"

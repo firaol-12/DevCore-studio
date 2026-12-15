@@ -10,5 +10,6 @@ __pycache__/
 .hypothesis/
 media/
 staticfiles/
+.cache/
 db.sqlite3
 .git/

@@ -3,6 +3,8 @@ from django.conf.urls.static import static
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+from chatbot import urls as chatbot_urls
+
 urlpatterns = [
     path("api/auth/", include("accounts.urls.auth")),
     path("api/admin/", include("accounts.urls.admin")),
@@ -13,6 +15,8 @@ urlpatterns = [
     path("api/public/", include("profiles.urls.public")),
     path("api/public/", include("projects.urls.public")),
     path("api/public/", include("content.urls.public")),
+    path("api/chat/", include(chatbot_urls.public_urlpatterns)),
+    path("api/admin/", include(chatbot_urls.admin_urlpatterns)),
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="docs"),
 ]

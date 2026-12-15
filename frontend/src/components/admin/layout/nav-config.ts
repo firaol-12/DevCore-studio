@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  Bot,
   Globe,
   LayoutDashboard,
   Settings,
@@ -8,7 +9,13 @@ import {
 } from "lucide-react";
 
 export interface AdminNavItem {
-  id: "overview" | "team" | "profile" | "landing-page" | "settings";
+  id:
+    | "overview"
+    | "team"
+    | "profile"
+    | "landing-page"
+    | "knowledge-base"
+    | "settings";
   label: string;
   href: string;
   icon: LucideIcon;
@@ -54,6 +61,13 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     href: "/admin/landing-page",
     icon: Globe,
     description: "Manage projects published to the public website",
+  },
+  {
+    id: "knowledge-base",
+    label: "Chatbot Knowledge",
+    href: "/admin/knowledge-base",
+    icon: Bot,
+    description: "PDFs and website content the Ask AI chatbot answers from",
   },
   {
     id: "settings",

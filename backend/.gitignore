@@ -6,3 +6,5 @@ db.sqlite3
 .venv/
 venv/
 media/
+# Downloaded embedding model files
+.cache/

@@ -220,3 +220,42 @@ export function extractListResults<T>(payload: ApiListResponse<T>): T[] {
   }
   return [];
 }
+
+// ---------------------------------------------------------------------------
+// Chatbot knowledge base (/api/admin/knowledge/)
+// ---------------------------------------------------------------------------
+
+export type KnowledgeSource = "site" | "pdf";
+
+export interface KnowledgeDocument {
+  id: number;
+  source: KnowledgeSource;
+  title: string;
+  /** Public page the content comes from (website documents only). */
+  url: string;
+  file_url: string | null;
+  original_filename: string;
+  file_size: number;
+  page_count: number;
+  chunk_count: number;
+  uploaded_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface KnowledgeStatus {
+  llm_configured: boolean;
+  model: string;
+  fallback_models: string[];
+  embedding_model: string;
+  documents: Record<KnowledgeSource, number>;
+  chunks: number;
+  pdf_max_bytes: number;
+}
+
+export interface KnowledgeSyncResult {
+  created: number;
+  updated: number;
+  removed: number;
+  total: number;
+}

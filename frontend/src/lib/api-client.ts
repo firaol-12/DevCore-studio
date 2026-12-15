@@ -16,6 +16,7 @@ export const API_BASE_URL = (
 export const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA === "true";
 
 const DEFAULT_TIMEOUT_MS = 10000;
+const CHAT_TIMEOUT_MS = 90000;
 
 export class ApiError extends Error {
   status: number;
@@ -197,6 +198,8 @@ export async function sendChatMessage(
     method: "POST",
     body: JSON.stringify(payload),
     signal: options.signal,
+    // Free models can be slow; the backend gives up after ~45 s per model.
+    timeoutMs: CHAT_TIMEOUT_MS,
   });
 }
 
