@@ -43,7 +43,7 @@ import {
 } from "@/lib/api/knowledge";
 import type { KnowledgeDocument, KnowledgeStatus } from "@/types/admin-models";
 
-const CARD_CLASS = "border border-slate-200/90 bg-white shadow-xs ring-0";
+const CARD_CLASS = "rounded-2xl border border-adm-line bg-adm-card ring-0";
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -175,7 +175,7 @@ export function KnowledgeBaseWorkspace() {
   if (loadError) {
     return (
       <Card className={CARD_CLASS}>
-        <CardContent className="flex flex-col items-start gap-3 pt-6 text-sm text-slate-600">
+        <CardContent className="flex flex-col items-start gap-3 pt-6 text-sm text-adm-fg-2">
           <p>{loadError}</p>
           <Button
             variant="outline"
@@ -196,22 +196,22 @@ export function KnowledgeBaseWorkspace() {
   return (
     <div className="space-y-6">
       <Card className={CARD_CLASS}>
-        <CardHeader className="border-b border-slate-100 pb-4">
-          <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Bot className="size-4 text-teal-700" />
+        <CardHeader className="border-b border-adm-line pb-4">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+            <Bot className="size-4 text-adm-accent" />
             <span>Ask AI chatbot</span>
           </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          <CardDescription className="text-xs text-adm-muted">
             The chatbot answers only from the published website content and the PDFs below.
           </CardDescription>
         </CardHeader>
         <CardContent className="grid gap-4 pt-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-xs text-slate-500">Answer model</p>
+            <p className="text-xs text-adm-muted">Answer model</p>
             {isLoading && !status ? (
-              <Loader2 className="mt-1 size-4 animate-spin text-slate-400" />
+              <Loader2 className="mt-1 size-4 animate-spin text-adm-muted" />
             ) : status?.llm_configured ? (
-              <p className="mt-1 break-all font-mono text-xs text-slate-800">{status.model}</p>
+              <p className="mt-1 break-all font-mono text-xs text-adm-fg">{status.model}</p>
             ) : (
               <Badge variant="destructive" className="mt-1">
                 OPENROUTER_API_KEY not set
@@ -219,31 +219,31 @@ export function KnowledgeBaseWorkspace() {
             )}
           </div>
           <div>
-            <p className="text-xs text-slate-500">Embedding model (local)</p>
-            <p className="mt-1 break-all font-mono text-xs text-slate-800">
+            <p className="text-xs text-adm-muted">Embedding model (local)</p>
+            <p className="mt-1 break-all font-mono text-xs text-adm-fg">
               {status?.embedding_model ?? "…"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Documents</p>
-            <p className="mt-1 text-slate-800">
+            <p className="text-xs text-adm-muted">Documents</p>
+            <p className="mt-1 text-adm-fg">
               {status ? `${status.documents.site} website, ${status.documents.pdf} PDF` : "…"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-slate-500">Indexed chunks</p>
-            <p className="mt-1 text-slate-800">{status?.chunks ?? "…"}</p>
+            <p className="text-xs text-adm-muted">Indexed chunks</p>
+            <p className="mt-1 text-adm-fg">{status?.chunks ?? "…"}</p>
           </div>
         </CardContent>
       </Card>
 
       <Card className={CARD_CLASS}>
-        <CardHeader className="border-b border-slate-100 pb-4">
-          <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <FileText className="size-4 text-teal-700" />
+        <CardHeader className="border-b border-adm-line pb-4">
+          <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+            <FileText className="size-4 text-adm-accent" />
             <span>Company PDFs</span>
           </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
+          <CardDescription className="text-xs text-adm-muted">
             Upload PDFs with selectable text (up to {formatBytes(maxBytes)}). Scanned
             image-only PDFs can&apos;t be read. Anything in these files can be quoted to
             website visitors, so don&apos;t upload private information.
@@ -291,15 +291,15 @@ export function KnowledgeBaseWorkspace() {
           </form>
 
           {pdfs.length === 0 ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-adm-muted">
               {isLoading ? "Loading…" : "No PDFs uploaded yet."}
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+            <ul className="divide-y divide-adm-line rounded-lg border border-adm-line">
               {pdfs.map((doc) => (
                 <li key={doc.id} className="flex items-center justify-between gap-3 px-4 py-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-slate-900">
+                    <p className="truncate text-sm font-medium text-adm-fg">
                       {doc.file_url ? (
                         <a
                           href={doc.file_url}
@@ -313,7 +313,7 @@ export function KnowledgeBaseWorkspace() {
                         doc.title
                       )}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-adm-muted">
                       {doc.original_filename} · {formatBytes(doc.file_size)} ·{" "}
                       {doc.page_count} pages · {doc.chunk_count} chunks · added{" "}
                       {formatDate(doc.created_at)}
@@ -337,14 +337,14 @@ export function KnowledgeBaseWorkspace() {
       </Card>
 
       <Card className={CARD_CLASS}>
-        <CardHeader className="border-b border-slate-100 pb-4">
+        <CardHeader className="border-b border-adm-line pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-1">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                <Globe className="size-4 text-teal-700" />
+              <CardTitle className="flex items-center gap-2 text-base font-semibold text-adm-fg">
+                <Globe className="size-4 text-adm-accent" />
                 <span>Website content</span>
               </CardTitle>
-              <CardDescription className="text-xs text-slate-500">
+              <CardDescription className="text-xs text-adm-muted">
                 Published sections, services, public projects and public team profiles.
                 Changes are picked up automatically within a minute of the next chat
                 message; use Sync now to update immediately.
@@ -362,17 +362,17 @@ export function KnowledgeBaseWorkspace() {
         </CardHeader>
         <CardContent className="pt-5">
           {pages.length === 0 ? (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-adm-muted">
               {isLoading
                 ? "Loading…"
                 : "Nothing indexed yet. Publish website content, then press Sync now."}
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+            <ul className="divide-y divide-adm-line rounded-lg border border-adm-line">
               {pages.map((doc) => (
                 <li key={doc.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
-                  <p className="min-w-0 truncate text-sm text-slate-800">{doc.title}</p>
-                  <div className="flex shrink-0 items-center gap-2 text-xs text-slate-500">
+                  <p className="min-w-0 truncate text-sm text-adm-fg">{doc.title}</p>
+                  <div className="flex shrink-0 items-center gap-2 text-xs text-adm-muted">
                     <code className="font-mono text-[11px]">{doc.url}</code>
                     <span>· {doc.chunk_count} chunks</span>
                   </div>
@@ -389,7 +389,7 @@ export function KnowledgeBaseWorkspace() {
           if (!open && !isDeleting) setPendingDelete(null);
         }}
       >
-        <AlertDialogContent className="bg-white">
+        <AlertDialogContent className="bg-adm-card">
           <AlertDialogHeader>
             <AlertDialogTitle>Remove this PDF?</AlertDialogTitle>
             <AlertDialogDescription>
