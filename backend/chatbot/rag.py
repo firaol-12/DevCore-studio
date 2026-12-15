@@ -43,6 +43,7 @@ class RetrievedChunk:
     source: str
     page: int | None
     content: str
+    distance: float = 0.0
 
 
 def maybe_sync_site() -> None:
@@ -77,6 +78,7 @@ def retrieve(query: str, k: int | None = None) -> list[RetrievedChunk]:
             source=row.document.source,
             page=row.page,
             content=row.content,
+            distance=float(row.distance),
         )
         for row in rows
     ]
@@ -99,9 +101,19 @@ def _format_context(chunks: list[RetrievedChunk]) -> str:
     return "\n\n".join(parts)
 
 
+_SOURCE_DISTANCE_MARGIN = 0.06
+_MAX_SOURCES = 3
+
+
 def _sources(chunks: list[RetrievedChunk]) -> list[str]:
+    """Pages/documents close to the best match. All chunks still go to the model as context."""
+    if not chunks:
+        return []
+    cutoff = chunks[0].distance + _SOURCE_DISTANCE_MARGIN
     seen: list[str] = []
     for chunk in chunks:
+        if chunk.distance > cutoff or len(seen) >= _MAX_SOURCES:
+            break
         label = chunk.url if chunk.source == KnowledgeDocument.Source.SITE and chunk.url else chunk.title
         if label not in seen:
             seen.append(label)
@@ -124,24 +136,44 @@ def _clean_reply(text: str) -> str:
     return text.strip()
 
 
-def _llm():
+def _llm(model: str):
     from langchain_openai import ChatOpenAI
 
     return ChatOpenAI(
-        model=settings.OPENROUTER_MODEL,
+        model=model,
         api_key=settings.OPENROUTER_API_KEY,
         base_url=settings.OPENROUTER_BASE_URL,
         temperature=0.2,
-        max_tokens=700,
+        # Room for "thinking" models: their reasoning tokens count against this limit.
+        max_tokens=2000,
         timeout=settings.OPENROUTER_TIMEOUT_SECONDS,
-        max_retries=1,
+        max_retries=0,
         default_headers={
             "HTTP-Referer": settings.FRONTEND_BASE_URL,
             "X-Title": "Company website assistant",
         },
-        # OpenRouter tries these in order if the main model fails.
-        extra_body={"models": [settings.OPENROUTER_MODEL, *settings.OPENROUTER_FALLBACK_MODELS]},
+        # Keep reasoning short and out of the reply; ignored by models without reasoning.
+        extra_body={"reasoning": {"effort": "low", "exclude": True}},
     )
+
+
+def _invoke_with_fallbacks(messages) -> str:
+    """Try the main model, then each fallback, until one returns a non-empty answer."""
+    for model in [settings.OPENROUTER_MODEL, *settings.OPENROUTER_FALLBACK_MODELS]:
+        try:
+            result = _llm(model).invoke(messages)
+        except Exception as exc:  # noqa: BLE001 - rate limits and outages: try the next model
+            logger.warning("OpenRouter model %s failed: %s", model, exc)
+            continue
+        content = result.content if isinstance(result.content, str) else str(result.content)
+        reply = _clean_reply(content)
+        if reply:
+            return reply
+        logger.warning(
+            "OpenRouter model %s returned an empty answer (finish_reason=%s)",
+            model, result.response_metadata.get("finish_reason"),
+        )
+    raise ChatUnavailable("The assistant is busy right now. Please try again in a moment.")
 
 
 def answer(message: str, history: list[dict]) -> dict:
@@ -159,13 +191,5 @@ def answer(message: str, history: list[dict]) -> dict:
         messages.append(cls(content=turn["content"]))
     messages.append(HumanMessage(content=message))
 
-    try:
-        result = _llm().invoke(messages)
-    except Exception as exc:  # noqa: BLE001 - provider errors are logged, not shown
-        logger.warning("OpenRouter request failed: %s", exc)
-        raise ChatUnavailable("The assistant is busy right now. Please try again in a moment.") from exc
-
-    reply = _clean_reply(result.content if isinstance(result.content, str) else str(result.content))
-    if not reply:
-        raise ChatUnavailable("The assistant returned an empty answer. Please try again.")
+    reply = _invoke_with_fallbacks(messages)
     return {"reply": reply, "sources": _sources(chunks)}
