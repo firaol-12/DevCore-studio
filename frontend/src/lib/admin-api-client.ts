@@ -1,9 +1,10 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 
-const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "").replace(
-  /\/+$/,
-  ""
-);
+// Same normalization as lib/api-client.ts: no trailing slash, no trailing "/api".
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_BASE_URL ?? "")
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api$/, "");
 
 export const isApiBaseConfigured = Boolean(API_BASE_URL);
 

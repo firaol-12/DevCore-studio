@@ -23,9 +23,51 @@ SECRET_KEY = env("SECRET_KEY")
 DATABASES = {"default": env.db("DATABASE_URL")}
 
 DEBUG = env.bool("DEBUG", default=False)
-ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=[])
 
-FRONTEND_BASE_URL = env("FRONTEND_BASE_URL")
+# Hosts and origins ----------------------------------------------------------
+# Values are normalized so common mistakes in the dashboard ("https://host/",
+# spaces after commas, quotes) don't turn into a silent "Bad Request (400)".
+ON_VERCEL = bool(env("VERCEL", default=""))
+
+
+def _bare_host(value: str) -> str:
+    """'https://Example.com/path ' -> 'example.com' (ALLOWED_HOSTS form)."""
+    value = value.strip().strip("\"'").strip()
+    if "://" in value:
+        value = value.split("://", 1)[1]
+    return value.split("/", 1)[0].strip().lower()
+
+
+def _origin(value: str) -> str:
+    """'example.com/' or 'https://example.com/x' -> 'https://example.com' (CORS/CSRF form)."""
+    value = value.strip().strip("\"'").strip().rstrip("/")
+    if not value:
+        return ""
+    if "://" not in value:
+        value = f"https://{value}"
+    scheme, rest = value.split("://", 1)
+    return f"{scheme.lower()}://{rest.split('/', 1)[0].lower()}"
+
+
+def _unique(items):
+    return list(dict.fromkeys(i for i in items if i))
+
+
+FRONTEND_BASE_URL = env("FRONTEND_BASE_URL").strip().rstrip("/")
+
+ALLOWED_HOSTS = _unique(_bare_host(h) for h in env.list("ALLOWED_HOSTS", default=[]))
+if ON_VERCEL:
+    # Vercel system variables: the deployment, branch and production hostnames
+    # (no scheme). ".vercel.app" also covers preview deployments.
+    ALLOWED_HOSTS = _unique([
+        *ALLOWED_HOSTS,
+        *(_bare_host(env(name, default="")) for name in (
+            "VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL",
+        )),
+        ".vercel.app",
+    ])
+if "*" in ALLOWED_HOSTS and not DEBUG:
+    raise ImproperlyConfigured("ALLOWED_HOSTS must list real hostnames in production, not '*'.")
 
 # Applications ---------------------------------------------------------------
 INSTALLED_APPS = [
@@ -43,6 +85,7 @@ INSTALLED_APPS = [
     "profiles",
     "projects",
     "content",
+    "chatbot",
 ]
 
 MIDDLEWARE = [
@@ -102,6 +145,8 @@ REST_FRAMEWORK = {
         "password_reset": "5/hour",
         "contact": "5/hour",
         "contact_burst": "2/minute",
+        "chat": env("CHAT_RATE", default="60/hour"),
+        "chat_burst": env("CHAT_BURST_RATE", default="6/minute"),
     },
     "EXCEPTION_HANDLER": "backend.exceptions.api_exception_handler",
 }
@@ -131,8 +176,19 @@ SPECTACULAR_SETTINGS = {
 }
 
 # CORS -----------------------------------------------------------------------
-CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
+# The frontend origin (FRONTEND_BASE_URL) is always allowed; list extra origins
+# such as preview URLs in CORS_ALLOWED_ORIGINS. Origins need a scheme and no path.
+CORS_ALLOWED_ORIGINS = _unique([
+    _origin(FRONTEND_BASE_URL),
+    *(_origin(o) for o in env.list("CORS_ALLOWED_ORIGINS", default=[])),
+])
 CORS_ALLOW_HEADERS = (*default_headers, "authorization", "content-type")
+# Only needed for cookie/session POSTs (e.g. the Django admin); the API uses JWT.
+CSRF_TRUSTED_ORIGINS = _unique([
+    *CORS_ALLOWED_ORIGINS,
+    *(_origin(o) for o in env.list("CSRF_TRUSTED_ORIGINS", default=[])),
+    *(f"https://{h}" for h in ALLOWED_HOSTS if not h.startswith(".")),
+])
 
 # Email ----------------------------------------------------------------------
 EMAIL_BACKEND = env(
@@ -149,6 +205,42 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@example.com")
 CONTACT_NOTIFICATION_EMAILS = env.list("CONTACT_NOTIFICATION_EMAILS", default=[])
 CONTENT_HOME_CACHE_SECONDS = env.int("CONTENT_HOME_CACHE_SECONDS", default=30)
 LOGO_MAX_BYTES = env.int("LOGO_MAX_BYTES", default=2 * 1024 * 1024)
+
+# RAG chatbot ------------------------------------------------------------------
+# Answer model: OpenRouter, free models only (ids ending in ":free", or the
+# "openrouter/free" router). The chat endpoint returns 503 until a key is set.
+OPENROUTER_API_KEY = env("OPENROUTER_API_KEY", default="")
+OPENROUTER_BASE_URL = env("OPENROUTER_BASE_URL", default="https://openrouter.ai/api/v1")
+OPENROUTER_MODEL = env("OPENROUTER_MODEL", default="google/gemma-4-31b-it:free")
+# Tried in order when the main model is rate-limited or down.
+OPENROUTER_FALLBACK_MODELS = env.list(
+    "OPENROUTER_FALLBACK_MODELS",
+    default=["nvidia/nemotron-3.5-lightning:free", "openrouter/free"],
+)
+OPENROUTER_TIMEOUT_SECONDS = env.int("OPENROUTER_TIMEOUT_SECONDS", default=45)
+
+for _model_id in [OPENROUTER_MODEL, *OPENROUTER_FALLBACK_MODELS]:
+    if not (_model_id.endswith(":free") or _model_id == "openrouter/free"):
+        raise ImproperlyConfigured(
+            f"OpenRouter model {_model_id!r} is not a free model. Use an id ending in "
+            "':free' or 'openrouter/free'."
+        )
+
+# Embeddings run locally with fastembed (ONNX, CPU), so they cost nothing.
+# The vector column is fixed at 384 dimensions; another model needs a migration.
+RAG_EMBEDDING_MODEL = env("RAG_EMBEDDING_MODEL", default="BAAI/bge-small-en-v1.5")
+# Vercel's filesystem is read-only except /tmp.
+RAG_EMBEDDING_CACHE_DIR = env(
+    "RAG_EMBEDDING_CACHE_DIR",
+    default="/tmp/fastembed" if ON_VERCEL else str(BASE_DIR / ".cache" / "fastembed"),
+)
+RAG_CHUNK_SIZE = env.int("RAG_CHUNK_SIZE", default=1000)
+RAG_CHUNK_OVERLAP = env.int("RAG_CHUNK_OVERLAP", default=150)
+RAG_TOP_K = env.int("RAG_TOP_K", default=6)
+# Website content is re-indexed on chat requests at most this often (changed parts only).
+RAG_SITE_SYNC_SECONDS = env.int("RAG_SITE_SYNC_SECONDS", default=60)
+RAG_UPLOAD_MAX_BYTES = env.int("RAG_UPLOAD_MAX_BYTES", default=10 * 1024 * 1024)
+RAG_PDF_MAX_PAGES = env.int("RAG_PDF_MAX_PAGES", default=300)
 
 # Internationalization -------------------------------------------------------
 LANGUAGE_CODE = "en-us"
