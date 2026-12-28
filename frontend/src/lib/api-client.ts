@@ -19,9 +19,14 @@ import type {
 } from "@/types/models";
 
 // Literal property access so Next.js inlines NEXT_PUBLIC_* values at build time.
+// Endpoints already start with /api/, so a trailing "/api" in the variable is dropped
+// to avoid /api/api/ URLs.
 export const API_BASE_URL = (
   process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8000"
-).replace(/\/+$/, "");
+)
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api$/, "");
 export const USE_MOCK_DATA = process.env.NEXT_PUBLIC_USE_MOCK_DATA === "true";
 
 const DEFAULT_TIMEOUT_MS = 10000;
